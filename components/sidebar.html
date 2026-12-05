@@ -1,96 +1,123 @@
-<aside class="navbar navbar-vertical navbar-expand-lg cp-sidebar" aria-label="Primary Sidebar">
-  <div class="container-fluid">
+<div class="cp-sidebar-backdrop" id="cp-sidebar-backdrop" aria-hidden="true"></div>
+
+<aside class="navbar navbar-vertical navbar-expand-lg cp-sidebar" id="cp-sidebar" aria-label="Primary Navigation">
+  <div class="cp-sidebar-header">
+    <a href="./dashboard.html" class="cp-brand">
+      <img src="./assets/icons/campuspilot-mark.svg" width="30" height="30" alt="CampusPilot" />
+      <span class="d-flex flex-column lh-sm cp-sidebar-brand-text">
+        <span>CampusPilot</span>
+        <span class="cp-brand-tagline">Academic OS</span>
+      </span>
+    </a>
+
     <button
-      class="navbar-toggler"
       type="button"
-      data-bs-toggle="collapse"
-      data-bs-target="#cp-sidebar-menu"
-      aria-controls="cp-sidebar-menu"
-      aria-expanded="false"
-      aria-label="Toggle navigation"
+      class="cp-icon-btn cp-icon-btn-sm d-none d-lg-inline-flex"
+      data-cp-sidebar-toggle
+      aria-label="Collapse sidebar"
+      aria-expanded="true"
+      title="Collapse sidebar"
     >
-      <span class="navbar-toggler-icon"></span>
+      <i class="ti ti-layout-sidebar-left-collapse" data-cp-sidebar-icon="collapse" aria-hidden="true"></i>
+      <i class="ti ti-layout-sidebar-left-expand d-none" data-cp-sidebar-icon="expand" aria-hidden="true"></i>
     </button>
 
-    <h1 class="navbar-brand navbar-brand-autodark py-2">
-      <a href="./dashboard.html" class="cp-brand">
-        <img src="./assets/icons/campuspilot-mark.svg" width="32" height="32" alt="CampusPilot" />
-        <span class="d-flex flex-column lh-sm">
-          <span>CampusPilot</span>
-          <span class="cp-brand-tagline">Academic OS</span>
-        </span>
-      </a>
-    </h1>
+    <button
+      type="button"
+      class="cp-icon-btn cp-icon-btn-sm d-lg-none"
+      data-cp-drawer-close
+      aria-label="Close navigation menu"
+    >
+      <i class="ti ti-x" aria-hidden="true"></i>
+    </button>
+  </div>
 
-    <div class="collapse navbar-collapse" id="cp-sidebar-menu">
-      <ul class="navbar-nav pt-lg-2">
-        <li class="cp-sidebar-section-label">Overview</li>
-        <li class="nav-item">
-          <a class="nav-link" href="./dashboard.html" data-cp-nav="dashboard">
-            <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="ti ti-layout-dashboard"></i></span>
-            <span class="nav-link-title">Command Center</span>
-          </a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="./radar.html" data-cp-nav="radar">
-            <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="ti ti-radar-2"></i></span>
-            <span class="nav-link-title">Deadline Radar</span>
-          </a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="./planner.html" data-cp-nav="planner">
-            <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="ti ti-calendar-event"></i></span>
-            <span class="nav-link-title">Study Planner</span>
-          </a>
-        </li>
+  <nav class="cp-sidebar-scroll" aria-label="Workspace Sections">
+    <ul class="navbar-nav">
+      <li class="cp-sidebar-section-label">Workspace</li>
+      <li class="nav-item">
+        <a class="nav-link" href="./dashboard.html" data-cp-nav="dashboard" title="Mission Control">
+          <span class="nav-link-icon"><i class="ti ti-layout-dashboard" aria-hidden="true"></i></span>
+          <span class="nav-link-title">Mission Control</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="./radar.html" data-cp-nav="radar" title="Academic Radar">
+          <span class="nav-link-icon"><i class="ti ti-radar-2" aria-hidden="true"></i></span>
+          <span class="nav-link-title">Academic Radar</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="./courses.html" data-cp-nav="courses" title="My Courses">
+          <span class="nav-link-icon"><i class="ti ti-books" aria-hidden="true"></i></span>
+          <span class="nav-link-title">My Courses</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="./notebooks.html" data-cp-nav="notebooks" title="Academic Notebooks">
+          <span class="nav-link-icon"><i class="ti ti-notebook" aria-hidden="true"></i></span>
+          <span class="nav-link-title">Academic Notebooks</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="./planner.html" data-cp-nav="planner" title="Smart Planner">
+          <span class="nav-link-icon"><i class="ti ti-calendar-event" aria-hidden="true"></i></span>
+          <span class="nav-link-title">Smart Planner</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="./learning.html" data-cp-nav="learning" title="Learning Hub">
+          <span class="nav-link-icon"><i class="ti ti-chart-dots" aria-hidden="true"></i></span>
+          <span class="nav-link-title">Learning Hub</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="./knowledge-map.html" data-cp-nav="knowledge-map" title="Knowledge Map">
+          <span class="nav-link-icon"><i class="ti ti-topology-star-3" aria-hidden="true"></i></span>
+          <span class="nav-link-title">Knowledge Map</span>
+        </a>
+      </li>
 
-        <li class="cp-sidebar-section-label">Academic Workspace</li>
-        <li class="nav-item">
-          <a class="nav-link" href="./courses.html" data-cp-nav="courses">
-            <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="ti ti-books"></i></span>
-            <span class="nav-link-title">Courses</span>
-          </a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="./notebooks.html" data-cp-nav="notebooks">
-            <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="ti ti-notebook"></i></span>
-            <span class="nav-link-title">Notebooks</span>
-          </a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="./learning.html" data-cp-nav="learning">
-            <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="ti ti-chart-dots"></i></span>
-            <span class="nav-link-title">Learning Gaps</span>
-          </a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="./knowledge-map.html" data-cp-nav="knowledge-map">
-            <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="ti ti-topology-star-3"></i></span>
-            <span class="nav-link-title">Knowledge Map</span>
-          </a>
-        </li>
+      <li class="cp-sidebar-section-label">Intelligence</li>
+      <li class="nav-item">
+        <button type="button" class="nav-link w-100 text-start" data-cp-copilot-open title="AI Copilot">
+          <span class="nav-link-icon"><i class="ti ti-sparkles" aria-hidden="true"></i></span>
+          <span class="nav-link-title">AI Copilot</span>
+        </button>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="./agent-activity.html" data-cp-nav="agent-activity" title="Agent Activity">
+          <span class="nav-link-icon"><i class="ti ti-activity" aria-hidden="true"></i></span>
+          <span class="nav-link-title">Agent Activity</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="./privacy.html" data-cp-nav="privacy" title="Privacy Shield">
+          <span class="nav-link-icon"><i class="ti ti-shield-lock" aria-hidden="true"></i></span>
+          <span class="nav-link-title">Privacy Shield</span>
+        </a>
+      </li>
 
-        <li class="cp-sidebar-section-label">Trust &amp; Governance</li>
-        <li class="nav-item">
-          <a class="nav-link" href="./privacy.html" data-cp-nav="privacy">
-            <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="ti ti-shield-lock"></i></span>
-            <span class="nav-link-title">Privacy Vault</span>
-          </a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="./agent-activity.html" data-cp-nav="agent-activity">
-            <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="ti ti-activity"></i></span>
-            <span class="nav-link-title">Agent Activity</span>
-          </a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="./settings.html" data-cp-nav="settings">
-            <span class="nav-link-icon d-md-none d-lg-inline-block"><i class="ti ti-settings"></i></span>
-            <span class="nav-link-title">Settings</span>
-          </a>
-        </li>
-      </ul>
+      <li class="cp-sidebar-section-label">Account</li>
+      <li class="nav-item">
+        <a class="nav-link" href="./settings.html" data-cp-nav="settings" title="Settings">
+          <span class="nav-link-icon"><i class="ti ti-settings" aria-hidden="true"></i></span>
+          <span class="nav-link-title">Settings</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <button type="button" class="nav-link w-100 text-start text-danger" data-cp-signout title="Logout">
+          <span class="nav-link-icon"><i class="ti ti-logout" aria-hidden="true"></i></span>
+          <span class="nav-link-title">Logout</span>
+        </button>
+      </li>
+    </ul>
+  </nav>
+
+  <div class="cp-sidebar-footer">
+    <div class="d-flex align-items-center gap-2 px-2 py-1">
+      <span class="cp-status-dot text-success" aria-hidden="true"></span>
+      <span class="small cp-text-secondary cp-sidebar-collapse-label">Privacy-First Shell</span>
     </div>
   </div>
 </aside>
-

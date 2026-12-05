@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "data": {
+    "connected": false,
+    "status": "awaiting_backend",
+    "message": "Copilot endpoint (/api/v1/copilot/query) is wired in mock mode and awaiting the FastAPI + Gemini backend service. No synthetic AI answer was fabricated."
+  },
+  "meta": {
+    "synthetic": true,
+    "source": "mock",
+    "provisional": true,
+    "notice": "DEVELOPMENT SHELL RESPONSE - NO FABRICATED AI OUTPUT"
+  },
+  "error": null
+}
+

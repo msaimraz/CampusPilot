@@ -1,0 +1,85 @@
+<aside
+  class="offcanvas offcanvas-end cp-copilot-drawer"
+  tabindex="-1"
+  id="cp-copilot-drawer"
+  aria-labelledby="cp-copilot-title"
+>
+  <div class="cp-copilot-header">
+    <div class="d-flex align-items-center gap-2 min-w-0">
+      <span class="cp-stat-icon">
+        <i class="ti ti-sparkles" aria-hidden="true"></i>
+      </span>
+      <div class="min-w-0">
+        <h2 class="h4 mb-0" id="cp-copilot-title">AI Copilot</h2>
+        <div class="small cp-text-muted text-truncate" id="cp-copilot-context-label">Context: Mission Control</div>
+      </div>
+    </div>
+
+    <div class="d-flex align-items-center gap-2">
+      <span class="cp-status-pill cp-status-pill--muted" id="cp-copilot-connection-pill">
+        <span class="cp-status-dot" aria-hidden="true"></span>
+        <span>Awaiting API</span>
+      </span>
+      <button
+        type="button"
+        class="cp-icon-btn cp-icon-btn-sm"
+        data-bs-dismiss="offcanvas"
+        aria-label="Close AI Copilot drawer"
+      >
+        <i class="ti ti-x" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+
+  <div class="cp-copilot-body">
+    <div class="cp-alert-card cp-alert-card--info" role="status">
+      <i class="ti ti-plug-connected-x cp-alert-card-icon" aria-hidden="true"></i>
+      <div class="small">
+        <strong>Development Shell:</strong>
+        <span class="cp-text-secondary">
+          Copilot UI is API-ready (<code class="cp-mono">POST /api/v1/copilot/query</code>) and does not fabricate AI answers locally.
+        </span>
+      </div>
+    </div>
+
+    <div class="cp-copilot-messages" id="cp-copilot-messages" aria-live="polite"></div>
+
+    <div class="cp-copilot-bubble cp-copilot-bubble--system d-none" id="cp-copilot-loading" aria-busy="true">
+      <div class="small cp-text-secondary mb-2">Contacting backend Copilot endpoint...</div>
+      <div class="d-flex flex-column gap-2">
+        <div class="cp-skeleton cp-skeleton-line"></div>
+        <div class="cp-skeleton cp-skeleton-line cp-skeleton-line-md"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cp-copilot-footer">
+    <div class="d-flex flex-wrap gap-2 mb-2" aria-label="Suggested context prompts">
+      <button type="button" class="cp-copilot-prompt-chip" data-cp-copilot-chip="Summarize active context scope">
+        Context scope
+      </button>
+      <button type="button" class="cp-copilot-prompt-chip" data-cp-copilot-chip="Check backend Copilot readiness">
+        API readiness
+      </button>
+    </div>
+
+    <form id="cp-copilot-form" class="d-flex flex-column gap-2">
+      <label class="visually-hidden" for="cp-copilot-input">Ask CampusPilot Copilot</label>
+      <textarea
+        id="cp-copilot-input"
+        class="cp-input"
+        rows="2"
+        placeholder="Send a scoped query via FastAPI backend..."
+        required
+      ></textarea>
+      <div class="d-flex align-items-center justify-content-between gap-2">
+        <span class="small cp-text-muted">Server-mediated &bull; Zero credential forwarding</span>
+        <button type="submit" class="cp-btn cp-btn-primary cp-btn-sm" id="cp-copilot-send-btn">
+          <i class="ti ti-send" aria-hidden="true"></i>
+          <span>Send</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</aside>
+

@@ -1,18 +1,87 @@
 <header class="navbar navbar-expand-md cp-topbar d-print-none">
   <div class="container-xl">
-    <div class="d-flex align-items-center gap-2">
-      <span class="cp-privacy-pill" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Student credentials and AI inference remain strictly server-side">
-        <i class="ti ti-shield-check" aria-hidden="true"></i>
-        <span class="cp-privacy-pill-label">Privacy-First Mode</span>
-      </span>
-      <span class="cp-mock-pill d-none" data-cp-mock-indicator>
-        <i class="ti ti-flask" aria-hidden="true"></i>
-        <span>Synthetic Mock Data</span>
-      </span>
-    </div>
+    <div class="cp-topbar-inner">
+      <!-- Left: Mobile Drawer Trigger + Breadcrumb / Current Page Title -->
+      <div class="d-flex align-items-center gap-2 min-w-0">
+        <button
+          type="button"
+          class="cp-icon-btn d-lg-none"
+          data-cp-drawer-open
+          aria-controls="cp-sidebar"
+          aria-expanded="false"
+          aria-label="Open navigation menu"
+        >
+          <i class="ti ti-menu-2" aria-hidden="true"></i>
+        </button>
 
-    <div class="navbar-nav flex-row order-md-last align-items-center gap-2">
-      <div class="nav-item">
+        <nav class="cp-breadcrumb" aria-label="Breadcrumb">
+          <span class="cp-breadcrumb-section" id="cp-topbar-breadcrumb-section">Workspace</span>
+          <i class="ti ti-chevron-right cp-text-muted small cp-breadcrumb-sep" aria-hidden="true"></i>
+          <span class="cp-breadcrumb-current" id="cp-topbar-breadcrumb-title">CampusPilot</span>
+        </nav>
+
+        <span class="cp-mock-pill d-none d-sm-inline-flex" data-cp-mock-indicator>
+          <i class="ti ti-flask" aria-hidden="true"></i>
+          <span>Mock Mode</span>
+        </span>
+      </div>
+
+      <!-- Center: Global Search -->
+      <div class="cp-global-search mx-lg-3">
+        <div class="cp-search-field">
+          <i class="ti ti-search cp-search-field-icon" aria-hidden="true"></i>
+          <input
+            type="search"
+            id="cp-global-search-input"
+            class="cp-input"
+            placeholder="Jump to module or search..."
+            aria-label="Global workspace search"
+            autocomplete="off"
+          />
+          <span class="cp-kbd cp-search-field-kbd">Ctrl+K</span>
+        </div>
+        <div class="cp-search-results d-none" id="cp-global-search-results" role="listbox" aria-label="Search results"></div>
+      </div>
+
+      <!-- Right: Contextual AI Copilot, Notifications, Theme Toggle, Profile -->
+      <div class="navbar-nav flex-row align-items-center gap-2">
+        <button
+          type="button"
+          class="cp-btn cp-btn-secondary cp-btn-sm"
+          data-cp-copilot-open
+          data-bs-toggle="tooltip"
+          data-bs-placement="bottom"
+          title="Open contextual AI Copilot (Ctrl+J)"
+          aria-label="Open AI Copilot drawer"
+        >
+          <i class="ti ti-sparkles text-primary" aria-hidden="true"></i>
+          <span class="cp-copilot-label">AI Copilot</span>
+        </button>
+
+        <div class="nav-item dropdown">
+          <button
+            type="button"
+            class="cp-icon-btn cp-notif-trigger"
+            id="cp-notif-toggle"
+            data-bs-toggle="dropdown"
+            data-bs-auto-close="outside"
+            aria-expanded="false"
+            aria-label="Open notifications"
+          >
+            <i class="ti ti-bell" aria-hidden="true"></i>
+            <span class="cp-notif-badge d-none" id="cp-notif-badge" aria-hidden="true"></span>
+          </button>
+          <div class="dropdown-menu dropdown-menu-end cp-dropdown-menu cp-notif-menu" aria-labelledby="cp-notif-toggle">
+            <div class="d-flex align-items-center justify-content-between px-3 py-2 border-bottom">
+              <span class="fw-semibold small">Notifications</span>
+              <button type="button" class="cp-btn cp-btn-ghost cp-btn-sm" id="cp-notif-mark-read">Mark all read</button>
+            </div>
+            <div id="cp-notif-list">
+              <div class="p-3 small cp-text-secondary">Loading notifications...</div>
+            </div>
+          </div>
+        </div>
+
         <button
           type="button"
           class="cp-icon-btn"
@@ -25,35 +94,35 @@
           <i class="ti ti-moon" data-cp-theme-icon="moon" aria-hidden="true"></i>
           <i class="ti ti-sun d-none" data-cp-theme-icon="sun" aria-hidden="true"></i>
         </button>
-      </div>
 
-      <div class="nav-item dropdown">
-        <a
-          href="#"
-          class="nav-link d-flex lh-1 text-reset p-0"
-          data-bs-toggle="dropdown"
-          aria-label="Open student account menu"
-        >
-          <span class="avatar avatar-sm bg-primary-lt text-primary fw-semibold" data-cp-user-initials>DS</span>
-          <div class="d-none d-xl-block ps-2">
-            <div class="fw-medium" data-cp-user-name>Demo Student</div>
-            <div class="mt-1 small cp-text-secondary" data-cp-user-email>student.demo@example.edu</div>
+        <div class="nav-item dropdown">
+          <a
+            href="#"
+            class="nav-link d-flex lh-1 text-reset p-0"
+            data-bs-toggle="dropdown"
+            aria-label="Open student account menu"
+          >
+            <span class="avatar avatar-sm bg-primary-lt text-primary fw-semibold" data-cp-user-initials>DS</span>
+            <div class="d-none d-xl-block ps-2">
+              <div class="fw-medium small" data-cp-user-name>Demo Student</div>
+              <div class="small cp-text-muted" data-cp-user-email>student.demo@example.edu</div>
+            </div>
+          </a>
+          <div class="dropdown-menu dropdown-menu-end cp-dropdown-menu">
+            <a href="./onboarding.html" class="dropdown-item">
+              <i class="ti ti-sparkles me-2" aria-hidden="true"></i>Onboarding Setup
+            </a>
+            <a href="./privacy.html" class="dropdown-item">
+              <i class="ti ti-shield-lock me-2" aria-hidden="true"></i>Privacy Shield
+            </a>
+            <a href="./settings.html" class="dropdown-item">
+              <i class="ti ti-settings me-2" aria-hidden="true"></i>Settings
+            </a>
+            <div class="dropdown-divider"></div>
+            <button type="button" class="dropdown-item text-danger" data-cp-signout>
+              <i class="ti ti-logout me-2" aria-hidden="true"></i>Logout
+            </button>
           </div>
-        </a>
-        <div class="dropdown-menu dropdown-menu-end cp-dropdown-menu">
-          <a href="./onboarding.html" class="dropdown-item">
-            <i class="ti ti-sparkles me-2" aria-hidden="true"></i>Onboarding Setup
-          </a>
-          <a href="./privacy.html" class="dropdown-item">
-            <i class="ti ti-shield-lock me-2" aria-hidden="true"></i>Privacy Controls
-          </a>
-          <a href="./settings.html" class="dropdown-item">
-            <i class="ti ti-settings me-2" aria-hidden="true"></i>Settings
-          </a>
-          <div class="dropdown-divider"></div>
-          <a href="./login.html" class="dropdown-item text-danger" data-cp-signout>
-            <i class="ti ti-logout me-2" aria-hidden="true"></i>Sign out
-          </a>
         </div>
       </div>
     </div>

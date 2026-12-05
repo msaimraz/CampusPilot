@@ -1,24 +1,104 @@
 /* ==========================================================================
-   CampusPilot Design System — Responsive Rules
+   CampusPilot Design System — Responsive Shell & Layout Rules
    ========================================================================== */
 
+.page,
+.page-wrapper {
+  overflow-x: clip;
+}
+
+/* Desktop Sidebar (~240px) & Collapsible Rail (68px) */
 @media (min-width: 992px) {
   .navbar-vertical.navbar-expand-lg.cp-sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    inset-inline-start: 0;
     width: var(--cp-sidebar-width);
+    display: flex;
+    flex-direction: column;
+    z-index: 1030;
+    padding: 0;
   }
 
   .navbar-vertical.navbar-expand-lg.cp-sidebar ~ .page-wrapper {
     margin-inline-start: var(--cp-sidebar-width);
+    transition: margin-inline-start var(--cp-transition-base);
+  }
+
+  /* Collapsed Sidebar State */
+  html[data-cp-sidebar="collapsed"] .navbar-vertical.navbar-expand-lg.cp-sidebar {
+    width: var(--cp-sidebar-collapsed-width);
+  }
+
+  html[data-cp-sidebar="collapsed"] .navbar-vertical.navbar-expand-lg.cp-sidebar ~ .page-wrapper {
+    margin-inline-start: var(--cp-sidebar-collapsed-width);
+  }
+
+  html[data-cp-sidebar="collapsed"] .cp-sidebar-brand-text,
+  html[data-cp-sidebar="collapsed"] .cp-sidebar-section-label,
+  html[data-cp-sidebar="collapsed"] .cp-sidebar .nav-link-title,
+  html[data-cp-sidebar="collapsed"] .cp-sidebar-collapse-label {
+    display: none !important;
+  }
+
+  html[data-cp-sidebar="collapsed"] .cp-sidebar-header {
+    justify-content: center;
+    padding: 0.75rem 0.5rem;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  html[data-cp-sidebar="collapsed"] .cp-sidebar .nav-link {
+    justify-content: center;
+    padding: 0.625rem;
+    margin: 0.2rem 0.5rem;
+  }
+
+  .cp-sidebar-backdrop {
+    display: none;
   }
 }
 
+/* Tablet & Mobile (< 992px): Accessible Slide-Over Drawer */
 @media (max-width: 991.98px) {
-  .cp-topbar {
-    min-height: 3.25rem;
+  .navbar-vertical.navbar-expand-lg.cp-sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    inset-inline-start: 0;
+    width: min(272px, 84vw);
+    display: flex;
+    flex-direction: column;
+    z-index: 1045;
+    padding: 0;
+    transform: translateX(-100%);
+    visibility: hidden;
+  }
+
+  .navbar-vertical.navbar-expand-lg.cp-sidebar.cp-drawer-open {
+    transform: translateX(0);
+    visibility: visible;
+    box-shadow: var(--cp-shadow-md);
   }
 
   .cp-sidebar .nav-link {
-    margin: 0.125rem 0;
+    min-height: 2.75rem;
+    padding: 0.625rem 0.875rem;
+    margin: 0.125rem 0.5rem;
+  }
+
+  .cp-icon-btn {
+    min-width: 2.5rem;
+    min-height: 2.5rem;
+  }
+
+  .cp-topbar {
+    min-height: 3.5rem;
+  }
+
+  .cp-global-search {
+    display: none;
   }
 
   .cp-bento-4,
@@ -50,6 +130,9 @@
     font-size: 1.25rem;
   }
 
+  .cp-breadcrumb-section,
+  .cp-breadcrumb-sep,
+  .cp-copilot-label,
   .cp-privacy-pill-label {
     display: none;
   }

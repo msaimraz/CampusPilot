@@ -72,8 +72,10 @@
   --cp-focus-ring: 0 0 0 3px rgba(99, 102, 241, 0.28);
 
   /* Layout Dimensions */
-  --cp-sidebar-width: 15.75rem;
+  --cp-sidebar-width: 240px;
+  --cp-sidebar-collapsed-width: 68px;
   --cp-topbar-height: 3.75rem;
+  --cp-copilot-width: 400px;
 
   /* Motion */
   --cp-ease: cubic-bezier(0.2, 0.8, 0.2, 1);

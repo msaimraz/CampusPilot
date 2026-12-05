@@ -1,0 +1,29 @@
+{
+  "ok": true,
+  "data": {
+    "notifications": [
+      {
+        "id": "notif-demo-001",
+        "title": "Synthetic Radar Check",
+        "message": "1 overlapping deadline window detected in mock schedule.",
+        "read": false,
+        "timestamp": "2026-12-05T11:30:00Z"
+      },
+      {
+        "id": "notif-demo-002",
+        "title": "Privacy Vault Isolated",
+        "message": "Zero client-side AI provider keys or student PII present.",
+        "read": true,
+        "timestamp": "2026-12-05T09:15:00Z"
+      }
+    ]
+  },
+  "meta": {
+    "synthetic": true,
+    "source": "mock",
+    "provisional": true,
+    "notice": "SYNTHETIC DEVELOPMENT DATA ONLY - NO REAL STUDENT PII"
+  },
+  "error": null
+}
+

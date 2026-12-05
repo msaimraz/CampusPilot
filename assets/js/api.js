@@ -28,6 +28,8 @@
     '/privacy/controls': 'privacy.json',
     '/agents/activity': 'agent-activity.json',
     '/settings/preferences': 'settings.json',
+    '/notifications': 'notifications.json',
+    '/copilot/query': 'copilot.json',
   };
 
   function sleep(ms) {
@@ -108,7 +110,7 @@
     }
 
     const method = (options && options.method ? options.method : 'GET').toUpperCase();
-    if (method !== 'GET') {
+    if (method !== 'GET' && !(options && options.readMockFile)) {
       // Simulate acknowledged mutation in mock mode without persisting sensitive data
       return {
         ok: true,
@@ -244,6 +246,8 @@
     getPrivacyControls: () => request('/privacy/controls'),
     getAgentActivity: () => request('/agents/activity'),
     getSettings: () => request('/settings/preferences'),
+    getNotifications: () => request('/notifications'),
+    queryCopilot: (payload) => request('/copilot/query', { method: 'POST', body: payload, readMockFile: true }),
   });
 })(window);
 

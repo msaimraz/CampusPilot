@@ -1,7 +1,8 @@
 /**
  * CampusPilot UI Primitives Helper
  *
- * Provides programmatic Toast notifications, Confirmation dialogs, and Tooltip initialization.
+ * Provides programmatic Toast notifications, Confirmation dialogs,
+ * Notification center rendering, and Tooltip initialization.
  * All user-supplied text is rendered via escapeHtml / textContent to prevent XSS.
  */
 (function (global) {
@@ -44,7 +45,7 @@
       <i class="ti ${icon} mt-1 text-${variant === 'primary' ? 'primary' : variant}" aria-hidden="true"></i>
       <div class="flex-fill min-w-0">
         <div class="fw-semibold small">${utils.escapeHtml(opts.title || 'Notification')}</div>
-        <div class="text-secondary small mt-1">${utils.escapeHtml(opts.message || '')}</div>
+        <div class="cp-text-secondary small mt-1">${utils.escapeHtml(opts.message || '')}</div>
       </div>
       <button type="button" class="cp-icon-btn cp-icon-btn-sm" aria-label="Dismiss notification">
         <i class="ti ti-x" aria-hidden="true"></i>
@@ -84,7 +85,7 @@
               <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-              <p class="text-secondary mb-0" data-cp-confirm-message></p>
+              <p class="cp-text-secondary mb-0" data-cp-confirm-message></p>
             </div>
             <div class="modal-footer">
               <button type="button" class="cp-btn cp-btn-secondary" data-bs-dismiss="modal" data-cp-confirm-cancel>Cancel</button>
@@ -104,8 +105,9 @@
     utils.setSafeText(acceptBtn, opts.confirmLabel || 'Confirm');
     acceptBtn.className = opts.danger ? 'cp-btn cp-btn-danger' : 'cp-btn cp-btn-primary';
 
-    const bsModal = global.bootstrap && global.bootstrap.Modal
-      ? global.bootstrap.Modal.getOrCreateInstance(modalEl)
+    const bs = (global.tabler && (global.tabler.bootstrap || global.tabler)) || global.bootstrap;
+    const bsModal = bs && bs.Modal
+      ? bs.Modal.getOrCreateInstance(modalEl)
       : null;
 
     if (!bsModal) {
@@ -137,12 +139,46 @@
     });
   }
 
+  function renderNotifications(items) {
+    const listEl = document.getElementById('cp-notif-list');
+    const badgeEl = document.getElementById('cp-notif-badge');
+    const utils = global.CampusPilot.Utils;
+    if (!listEl) return;
+
+    const notifications = Array.isArray(items) ? items : [];
+    const hasUnread = notifications.some((item) => !item.read);
+    if (badgeEl) {
+      badgeEl.classList.toggle('d-none', !hasUnread);
+    }
+
+    if (notifications.length === 0) {
+      listEl.innerHTML = '<div class="p-3 small cp-text-secondary">No notifications right now.</div>';
+      return;
+    }
+
+    listEl.innerHTML = notifications
+      .map((item) => {
+        const dotClass = item.read ? 'cp-text-muted' : 'text-info';
+        return `
+          <div class="cp-notif-item">
+            <span class="cp-status-dot mt-2 ${dotClass}" aria-hidden="true"></span>
+            <div class="min-w-0 flex-fill">
+              <div class="fw-medium small">${utils.escapeHtml(item.title || 'Update')}</div>
+              <div class="cp-text-secondary small">${utils.escapeHtml(item.message || '')}</div>
+            </div>
+          </div>
+        `;
+      })
+      .join('');
+  }
+
   function initTooltips(root) {
-    if (!global.bootstrap || !global.bootstrap.Tooltip) return;
+    const bs = (global.tabler && (global.tabler.bootstrap || global.tabler)) || global.bootstrap;
+    if (!bs || !bs.Tooltip) return;
     const scope = root || document;
     const triggers = scope.querySelectorAll('[data-bs-toggle="tooltip"]');
     triggers.forEach((el) => {
-      global.bootstrap.Tooltip.getOrCreateInstance(el);
+      bs.Tooltip.getOrCreateInstance(el);
     });
   }
 
@@ -150,7 +186,7 @@
   global.CampusPilot.UI = Object.freeze({
     toast,
     confirm,
+    renderNotifications,
     initTooltips,
   });
 })(window);
-

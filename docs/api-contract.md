@@ -140,6 +140,26 @@ Response `data`:
 | `/api/v1/agents/activity` | `GET` | Bearer JWT | Provisional | `mocks/agent-activity.json` |
 | `/api/v1/settings/preferences` | `GET` | Bearer JWT | Provisional | `mocks/settings.json` |
 | `/api/v1/settings/preferences` | `PATCH` | Bearer JWT | Provisional | — |
+| `/api/v1/notifications` | `GET` | Bearer JWT | Provisional | `mocks/notifications.json` |
+| `/api/v1/copilot/query` | `POST` | Bearer JWT | Provisional | `mocks/copilot.json` |
+
+#### `POST /api/v1/copilot/query` *(Provisional)*
+Request body:
+```json
+{
+  "page": "dashboard",
+  "contextLabel": "Mission Control",
+  "prompt": "Summarize active context scope"
+}
+```
+Response `data`:
+```json
+{
+  "connected": true,
+  "status": "ok",
+  "message": "Plain-text contextual response from controlled backend agent."
+}
+```
 
 ---
 
