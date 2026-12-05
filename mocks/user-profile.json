@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "data": {
+    "id": "student-demo-0001",
+    "displayName": "Demo Student",
+    "email": "student.demo@example.edu",
+    "institution": "Example University (Synthetic)",
+    "activeTerm": "Fall 2026",
+    "onboardingComplete": false
+  },
+  "meta": {
+    "synthetic": true,
+    "source": "mock",
+    "provisional": true,
+    "notice": "SYNTHETIC DEVELOPMENT DATA ONLY - NO REAL STUDENT PII"
+  },
+  "error": null
+}
+

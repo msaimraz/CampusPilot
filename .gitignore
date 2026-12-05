@@ -1,0 +1,37 @@
+# OS & Editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# Local environment & secrets (never commit credentials)
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Optional local tooling / dependencies (not used by static frontend)
+node_modules/
+npm-debug.log*
+pnpm-debug.log*
+yarn-error.log*
+.cache/
+dist/
+build/
+
+# Temporary / scratch files
+tmp/
+temp/
+*.tmp
+*.log
+
+# Reference template build/dependency outputs if inspected locally
+reference-template
+reference-template/node_modules/
+reference-template/**/dist/
+reference-template/.turbo/

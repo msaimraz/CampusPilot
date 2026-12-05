@@ -1,0 +1,62 @@
+/* ==========================================================================
+   CampusPilot Design System — Responsive Rules
+   ========================================================================== */
+
+@media (min-width: 992px) {
+  .navbar-vertical.navbar-expand-lg.cp-sidebar {
+    width: var(--cp-sidebar-width);
+  }
+
+  .navbar-vertical.navbar-expand-lg.cp-sidebar ~ .page-wrapper {
+    margin-inline-start: var(--cp-sidebar-width);
+  }
+}
+
+@media (max-width: 991.98px) {
+  .cp-topbar {
+    min-height: 3.25rem;
+  }
+
+  .cp-sidebar .nav-link {
+    margin: 0.125rem 0;
+  }
+
+  .cp-bento-4,
+  .cp-bento-5,
+  .cp-bento-7,
+  .cp-bento-8 {
+    grid-column: span 12;
+  }
+
+  .cp-bento-6 {
+    grid-column: span 6;
+  }
+
+  .cp-graph-container {
+    min-height: 300px;
+  }
+
+  .cp-calendar-container {
+    min-height: 360px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .cp-bento-6 {
+    grid-column: span 12;
+  }
+
+  .page-header .page-title {
+    font-size: 1.25rem;
+  }
+
+  .cp-privacy-pill-label {
+    display: none;
+  }
+
+  .cp-toast-stack {
+    right: 0.75rem;
+    bottom: 0.75rem;
+    width: calc(100vw - 1.5rem);
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "ok": true,
+  "data": {
+    "courses": [
+      {
+        "id": "crs-demo-001",
+        "code": "CS-DEMO-201",
+        "title": "Data Structures & Algorithms (Synthetic)",
+        "credits": 4,
+        "instructor": "Synthetic Instructor A",
+        "progressPercent": 64
+      },
+      {
+        "id": "crs-demo-002",
+        "code": "MATH-DEMO-240",
+        "title": "Linear Algebra & Proofs (Synthetic)",
+        "credits": 3,
+        "instructor": "Synthetic Instructor B",
+        "progressPercent": 72
+      }
+    ]
+  },
+  "meta": {
+    "synthetic": true,
+    "source": "mock",
+    "provisional": true,
+    "notice": "SYNTHETIC DEVELOPMENT DATA ONLY - NO REAL STUDENT PII"
+  },
+  "error": null
+}
+

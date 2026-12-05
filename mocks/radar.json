@@ -1,0 +1,23 @@
+{
+  "ok": true,
+  "data": {
+    "conflicts": [
+      {
+        "id": "conf-demo-001",
+        "severity": "medium",
+        "windowStart": "2026-12-10T09:00:00Z",
+        "windowEnd": "2026-12-11T23:59:00Z",
+        "affectedCourses": ["CS-DEMO-201", "MATH-DEMO-240"],
+        "description": "Synthetic overlap between Lab 04 submission and Problem Set 05."
+      }
+    ]
+  },
+  "meta": {
+    "synthetic": true,
+    "source": "mock",
+    "provisional": true,
+    "notice": "SYNTHETIC DEVELOPMENT DATA ONLY - NO REAL STUDENT PII"
+  },
+  "error": null
+}
+

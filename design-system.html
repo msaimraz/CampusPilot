@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>Design System Showcase (Dev Only) — CampusPilot</title>
+    <link rel="icon" href="./assets/icons/favicon.svg" type="image/svg+xml" />
+
+    <link rel="stylesheet" href="./assets/vendors/fonts/fonts.css" />
+    <link rel="stylesheet" href="./assets/vendors/tabler/css/tabler.min.css" />
+    <link rel="stylesheet" href="./assets/vendors/tabler/css/tabler-themes.min.css" />
+    <link rel="stylesheet" href="./assets/vendors/tabler-icons/tabler-icons.min.css" />
+    <link rel="stylesheet" href="./assets/css/tokens.css" />
+    <link rel="stylesheet" href="./assets/css/global.css" />
+    <link rel="stylesheet" href="./assets/css/components.css" />
+    <link rel="stylesheet" href="./assets/css/responsive.css" />
+  </head>
+  <body data-cp-page="design-system">
+    <a href="#content" class="visually-hidden-focusable skip-link">Skip to main content</a>
+    <script src="./assets/vendors/tabler/js/tabler-theme.min.js"></script>
+
+    <div class="page">
+      <div id="cp-sidebar-mount"></div>
+
+      <div class="page-wrapper">
+        <div id="cp-topbar-mount"></div>
+
+        <main id="content" class="d-flex flex-column flex-fill">
+          <div class="page-header d-print-none">
+            <div class="container-xl">
+              <div class="row g-2 align-items-center">
+                <div class="col">
+                  <div class="page-pretitle">Development-Only Reference</div>
+                  <h1 class="page-title h2 mb-1">CampusPilot Design System</h1>
+                  <p class="cp-text-secondary small mb-0">
+                    Tokenized visual grammar, typography scale, and reusable UI primitives for Phase 02+.
+                  </p>
+                </div>
+                <div class="col-auto ms-auto d-flex gap-2">
+                  <button type="button" class="cp-btn cp-btn-secondary cp-btn-sm" id="cp-ds-theme-btn">
+                    <i class="ti ti-contrast" aria-hidden="true"></i>
+                    <span>Toggle Light / Dark</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="page-body">
+            <div class="container-xl d-flex flex-column gap-4">
+              <div class="cp-alert-card cp-alert-card--warning" role="note">
+                <i class="ti ti-flask cp-alert-card-icon" aria-hidden="true"></i>
+                <div class="small">
+                  <strong>Development-Only Showcase:</strong>
+                  <span class="cp-text-secondary">
+                    This page demonstrates design system primitives using synthetic placeholder content and is excluded from production navigation.
+                  </span>
+                </div>
+              </div>
+
+              <!-- 1. Color Tokens -->
+              <section class="card cp-card cp-card-body" aria-labelledby="ds-colors">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                  <h2 id="ds-colors" class="h3 mb-0">1. Color Tokens</h2>
+                  <span class="cp-status-pill cp-status-pill--primary">Dark-First Palette</span>
+                </div>
+                <div class="row g-3">
+                  <div class="col-6 col-md-3">
+                    <div class="cp-swatch-chip cp-swatch--canvas"></div>
+                    <div class="fw-semibold small">Main Background</div>
+                    <code class="cp-mono small cp-text-secondary">#090E1A</code>
+                  </div>
+                  <div class="col-6 col-md-3">
+                    <div class="cp-swatch-chip cp-swatch--surface"></div>
+                    <div class="fw-semibold small">Primary Surface</div>
+                    <code class="cp-mono small cp-text-secondary">#111827</code>
+                  </div>
+                  <div class="col-6 col-md-3">
+                    <div class="cp-swatch-chip cp-swatch--secondary"></div>
+                    <div class="fw-semibold small">Secondary Surface</div>
+                    <code class="cp-mono small cp-text-secondary">#1E293B</code>
+                  </div>
+                  <div class="col-6 col-md-3">
+                    <div class="cp-swatch-chip cp-swatch--primary"></div>
+                    <div class="fw-semibold small">Primary Accent</div>
+                    <code class="cp-mono small cp-text-secondary">#6366F1</code>
+                  </div>
+                  <div class="col-6 col-md-3">
+                    <div class="cp-swatch-chip cp-swatch--info"></div>
+                    <div class="fw-semibold small">Information Accent</div>
+                    <code class="cp-mono small cp-text-secondary">#38BDF8</code>
+                  </div>
+                  <div class="col-6 col-md-3">
+                    <div class="cp-swatch-chip cp-swatch--success"></div>
+                    <div class="fw-semibold small">Success</div>
+                    <code class="cp-mono small cp-text-secondary">#10B981</code>
+                  </div>
+                  <div class="col-6 col-md-3">
+                    <div class="cp-swatch-chip cp-swatch--warning"></div>
+                    <div class="fw-semibold small">Warning</div>
+                    <code class="cp-mono small cp-text-secondary">#F59E0B</code>
+                  </div>
+                  <div class="col-6 col-md-3">
+                    <div class="cp-swatch-chip cp-swatch--danger"></div>
+                    <div class="fw-semibold small">Danger</div>
+                    <code class="cp-mono small cp-text-secondary">#EF4444</code>
+                  </div>
+                </div>
+              </section>
+
+              <!-- 2. Typography -->
+              <section class="card cp-card cp-card-body" aria-labelledby="ds-typography">
+                <h2 id="ds-typography" class="h3 mb-3">2. Typography Hierarchy</h2>
+                <div class="d-flex flex-column gap-3">
+                  <div>
+                    <span class="page-pretitle">Plus Jakarta Sans &bull; Display / H1</span>
+                    <div class="h1 mb-0">Intelligence without intrusion.</div>
+                  </div>
+                  <div>
+                    <span class="page-pretitle">Plus Jakarta Sans &bull; Section Heading / H2</span>
+                    <div class="h2 mb-0">Academic Command Center</div>
+                  </div>
+                  <div>
+                    <span class="page-pretitle">Inter &bull; Body Copy</span>
+                    <p class="mb-0 cp-text-secondary">
+                      Designed for long-form reading comprehension, structured course schedules, and calm focus without visual noise.
+                    </p>
+                  </div>
+                  <div>
+                    <span class="page-pretitle">Monospace &bull; Identifiers &amp; Shortcuts</span>
+                    <div><code class="cp-mono small">CS-DEMO-201</code> <span class="cp-kbd ms-2">Ctrl + K</span></div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- 3. Buttons, Icon Buttons & Inputs -->
+              <section class="cp-bento-grid" aria-label="Buttons and Form Inputs">
+                <div class="cp-bento-6 card cp-card cp-card-body">
+                  <h2 class="h3 mb-3">3. Buttons &amp; Icon Buttons</h2>
+                  <div class="d-flex flex-wrap gap-2 mb-3">
+                    <button type="button" class="cp-btn cp-btn-primary">Primary Action</button>
+                    <button type="button" class="cp-btn cp-btn-secondary">Secondary</button>
+                    <button type="button" class="cp-btn cp-btn-ghost">Ghost</button>
+                    <button type="button" class="cp-btn cp-btn-danger">Destructive</button>
+                  </div>
+                  <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+                    <button type="button" class="cp-btn cp-btn-primary cp-btn-sm">Small</button>
+                    <button type="button" class="cp-btn cp-btn-primary">Default</button>
+                    <button type="button" class="cp-btn cp-btn-primary cp-btn-lg">Large</button>
+                  </div>
+                  <div class="d-flex flex-wrap align-items-center gap-2">
+                    <button type="button" class="cp-icon-btn" data-bs-toggle="tooltip" title="Refresh analysis" aria-label="Refresh analysis">
+                      <i class="ti ti-refresh" aria-hidden="true"></i>
+                    </button>
+                    <button type="button" class="cp-icon-btn" data-bs-toggle="tooltip" title="Filter courses" aria-label="Filter courses">
+                      <i class="ti ti-adjustments-horizontal" aria-hidden="true"></i>
+                    </button>
+                    <button type="button" class="cp-icon-btn" data-bs-toggle="tooltip" title="Pin briefing" aria-label="Pin briefing">
+                      <i class="ti ti-pin" aria-hidden="true"></i>
+                    </button>
+                    <span class="cp-text-secondary small ms-2">Hover or focus icon buttons for tooltips</span>
+                  </div>
+                </div>
+
+                <div class="cp-bento-6 card cp-card cp-card-body">
+                  <h2 class="h3 mb-3">4. Form Inputs, Select &amp; Search</h2>
+                  <div class="mb-3">
+                    <label class="cp-form-label" for="ds-search-input">Search Field</label>
+                    <div class="cp-search-field">
+                      <i class="ti ti-search cp-search-field-icon" aria-hidden="true"></i>
+                      <input id="ds-search-input" type="search" class="cp-input" placeholder="Search courses, concepts, or citations..." />
+                      <span class="cp-kbd cp-search-field-kbd">Ctrl+K</span>
+                    </div>
+                  </div>
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <label class="cp-form-label" for="ds-text-input">Course Title</label>
+                      <input id="ds-text-input" type="text" class="cp-input" value="Data Structures (Synthetic)" />
+                      <div class="cp-form-hint">Synced with local term configuration.</div>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="cp-form-label" for="ds-select-input">Academic Term</label>
+                      <select id="ds-select-input" class="cp-select">
+                        <option selected>Fall 2026</option>
+                        <option>Spring 2027</option>
+                      </select>
+                    </div>
+                    <div class="col-12">
+                      <label class="cp-form-label" for="ds-error-input">Validation Error State</label>
+                      <input id="ds-error-input" type="text" class="cp-input is-invalid" value="Invalid syllabus URL" />
+                      <div class="cp-form-error">Enter a valid HTTPS resource path.</div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- 5. Asymmetric Bento: Stat Cards, Course Cards, Briefing & Citations -->
+              <section aria-labelledby="ds-cards">
+                <h2 id="ds-cards" class="h3 mb-3">5. Domain Cards &amp; Asymmetric Bento Layout</h2>
+                <div class="cp-bento-grid">
+                  <div class="cp-bento-4 card cp-card cp-card-interactive cp-stat-card">
+                    <div class="cp-stat-header">
+                      <span class="cp-stat-label">Study Readiness</span>
+                      <span class="cp-stat-icon"><i class="ti ti-brain" aria-hidden="true"></i></span>
+                    </div>
+                    <div class="cp-stat-value">86%</div>
+                    <div class="cp-stat-meta">
+                      <span class="cp-status-pill cp-status-pill--success">
+                        <span class="cp-status-dot" aria-hidden="true"></span>
+                        <span>+6% vs last week</span>
+                      </span>
+                    </div>
+                  </div>
+
+                  <div class="cp-bento-4 card cp-card cp-card-interactive cp-stat-card">
+                    <div class="cp-stat-header">
+                      <span class="cp-stat-label">Deadline Overlap</span>
+                      <span class="cp-stat-icon"><i class="ti ti-radar-2" aria-hidden="true"></i></span>
+                    </div>
+                    <div class="cp-stat-value">2</div>
+                    <div class="cp-stat-meta">
+                      <span class="cp-status-pill cp-status-pill--warning">
+                        <span class="cp-status-dot" aria-hidden="true"></span>
+                        <span>Next 7 days</span>
+                      </span>
+                    </div>
+                  </div>
+
+                  <div class="cp-bento-4 card cp-card cp-card-interactive cp-stat-card">
+                    <div class="cp-stat-header">
+                      <span class="cp-stat-label">Privacy Scope</span>
+                      <span class="cp-stat-icon"><i class="ti ti-shield-lock" aria-hidden="true"></i></span>
+                    </div>
+                    <div class="cp-stat-value">Isolated</div>
+                    <div class="cp-stat-meta">
+                      <span class="cp-status-pill cp-status-pill--info">
+                        <span class="cp-status-dot" aria-hidden="true"></span>
+                        <span>Zero training retention</span>
+                      </span>
+                    </div>
+                  </div>
+
+                  <div class="cp-bento-7 card cp-card cp-briefing-card">
+                    <div class="cp-briefing-header">
+                      <span class="cp-briefing-tag">
+                        <i class="ti ti-sparkles" aria-hidden="true"></i>
+                        <span>Intelligence Briefing</span>
+                      </span>
+                      <span class="cp-status-pill cp-status-pill--muted">Updated 12m ago</span>
+                    </div>
+                    <h3 class="h4 mb-2">Prioritize Dijkstra Priority Queue Complexity before Lab 04</h3>
+                    <p class="cp-text-secondary mb-3">
+                      Diagnostic checks indicate a 48% retention score on binary-heap decrease-key operations, while Lab 04 and Problem Set 05 overlap in a 48-hour window.
+                    </p>
+                    <div class="d-flex flex-wrap gap-2">
+                      <button type="button" class="cp-btn cp-btn-primary cp-btn-sm">Adjust Study Plan</button>
+                      <button type="button" class="cp-btn cp-btn-ghost cp-btn-sm">Inspect Reasoning</button>
+                    </div>
+                  </div>
+
+                  <div class="cp-bento-5 card cp-card cp-card-interactive cp-course-card">
+                    <div class="d-flex align-items-center justify-content-between">
+                      <span class="cp-course-code">CS-DEMO-201</span>
+                      <span class="cp-status-pill cp-status-pill--primary">4 Credits</span>
+                    </div>
+                    <h3 class="cp-course-title">Data Structures &amp; Algorithms</h3>
+                    <div class="cp-course-meta">
+                      <span><i class="ti ti-user me-1" aria-hidden="true"></i>Synthetic Instructor A</span>
+                      <span><i class="ti ti-notebook me-1" aria-hidden="true"></i>6 Notebooks</span>
+                    </div>
+                    <div>
+                      <div class="d-flex justify-content-between small mb-1">
+                        <span class="cp-text-secondary">Syllabus Mastery</span>
+                        <span class="fw-semibold">68%</span>
+                      </div>
+                      <div class="cp-progress">
+                        <div class="cp-progress-bar cp-w-68" role="progressbar" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100"></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="cp-bento-6 card cp-card cp-card-body">
+                    <h3 class="h4 mb-3">Source Citation Card</h3>
+                    <div class="cp-citation-card">
+                      <div class="d-flex align-items-center justify-content-between gap-2">
+                        <span class="fw-semibold small">
+                          <i class="ti ti-file-text me-1 text-info" aria-hidden="true"></i>
+                          Lecture 07 Slides (Synthetic).pdf
+                        </span>
+                        <span class="cp-mono small cp-text-muted">p. 14</span>
+                      </div>
+                      <blockquote class="cp-citation-quote">
+                        &ldquo;Using a binary heap yields O((V + E) log V) time for sparse graphs when edge relaxations dominate.&rdquo;
+                      </blockquote>
+                      <div class="d-flex justify-content-end">
+                        <a href="./notebook.html?id=nb-demo-001" class="cp-btn cp-btn-ghost cp-btn-sm">Open Source</a>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="cp-bento-6 card cp-card cp-card-body d-flex flex-column gap-2">
+                    <h3 class="h4 mb-1">Alert Cards</h3>
+                    <div class="cp-alert-card cp-alert-card--info">
+                      <i class="ti ti-info-circle cp-alert-card-icon" aria-hidden="true"></i>
+                      <div class="small"><strong>Info:</strong> Study plan synchronized with Fall 2026 term calendar.</div>
+                    </div>
+                    <div class="cp-alert-card cp-alert-card--success">
+                      <i class="ti ti-circle-check cp-alert-card-icon" aria-hidden="true"></i>
+                      <div class="small"><strong>Success:</strong> Privacy vault isolation verified.</div>
+                    </div>
+                    <div class="cp-alert-card cp-alert-card--warning">
+                      <i class="ti ti-alert-triangle cp-alert-card-icon" aria-hidden="true"></i>
+                      <div class="small"><strong>Warning:</strong> Two graded deliverables fall within 36 hours.</div>
+                    </div>
+                    <div class="cp-alert-card cp-alert-card--danger">
+                      <i class="ti ti-alert-circle cp-alert-card-icon" aria-hidden="true"></i>
+                      <div class="small"><strong>Danger:</strong> Exam readiness below 50% threshold on Graph Proofs.</div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- 6. Status Indicators, Progress Bars, Tabs, Dropdowns, Modals, Toasts, Confirm -->
+              <section class="cp-bento-grid" aria-label="Interactive Primitives">
+                <div class="cp-bento-6 card cp-card cp-card-body">
+                  <h2 class="h3 mb-3">6. Status Indicators &amp; Progress Bars</h2>
+                  <div class="d-flex flex-wrap gap-2 mb-4">
+                    <span class="cp-status-pill cp-status-pill--primary"><span class="cp-status-dot"></span>Active</span>
+                    <span class="cp-status-pill cp-status-pill--info"><span class="cp-status-dot"></span>Indexing</span>
+                    <span class="cp-status-pill cp-status-pill--success"><span class="cp-status-dot"></span>Verified</span>
+                    <span class="cp-status-pill cp-status-pill--warning"><span class="cp-status-dot"></span>Conflict</span>
+                    <span class="cp-status-pill cp-status-pill--danger"><span class="cp-status-dot"></span>At Risk</span>
+                    <span class="cp-status-pill cp-status-pill--muted"><span class="cp-status-dot"></span>Archived</span>
+                  </div>
+                  <div class="d-flex flex-column gap-3">
+                    <div>
+                      <div class="d-flex justify-content-between small mb-1"><span>Mastery Target</span><span>86%</span></div>
+                      <div class="cp-progress cp-progress-lg"><div class="cp-progress-bar cp-progress-bar--success cp-w-86"></div></div>
+                    </div>
+                    <div>
+                      <div class="d-flex justify-content-between small mb-1"><span>Retention Check</span><span>48%</span></div>
+                      <div class="cp-progress"><div class="cp-progress-bar cp-progress-bar--warning cp-w-48"></div></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="cp-bento-6 card cp-card cp-card-body">
+                  <h2 class="h3 mb-3">7. Tabs &amp; Dropdowns</h2>
+                  <ul class="nav cp-tabs mb-3" role="tablist">
+                    <li class="nav-item" role="presentation">
+                      <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#ds-tab-summary" type="button" role="tab">Summary</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                      <button class="nav-link" data-bs-toggle="tab" data-bs-target="#ds-tab-sources" type="button" role="tab">Sources</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                      <button class="nav-link" data-bs-toggle="tab" data-bs-target="#ds-tab-audit" type="button" role="tab">Audit</button>
+                    </li>
+                  </ul>
+                  <div class="tab-content mb-3">
+                    <div class="tab-pane fade show active small cp-text-secondary" id="ds-tab-summary" role="tabpanel">
+                      Summary tab panel demonstrating clean contrast and restrained surface hierarchy.
+                    </div>
+                    <div class="tab-pane fade small cp-text-secondary" id="ds-tab-sources" role="tabpanel">
+                      Sources tab panel showing grounded lecture citations and page anchors.
+                    </div>
+                    <div class="tab-pane fade small cp-text-secondary" id="ds-tab-audit" role="tabpanel">
+                      Audit tab panel showing scope-restricted agent executions.
+                    </div>
+                  </div>
+
+                  <div class="dropdown">
+                    <button type="button" class="cp-btn cp-btn-secondary dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                      Scope Actions
+                    </button>
+                    <div class="dropdown-menu cp-dropdown-menu">
+                      <button type="button" class="dropdown-item">Export Study Plan</button>
+                      <button type="button" class="dropdown-item">Inspect Agent Scope</button>
+                      <div class="dropdown-divider"></div>
+                      <button type="button" class="dropdown-item text-danger">Revoke Access</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="cp-bento-12 card cp-card cp-card-body">
+                  <h2 class="h3 mb-3">8. Modals, Confirmation Dialogs &amp; Toast Notifications</h2>
+                  <div class="d-flex flex-wrap gap-2">
+                    <button type="button" class="cp-btn cp-btn-primary" data-bs-toggle="modal" data-bs-target="#ds-sample-modal">
+                      Open Sample Modal
+                    </button>
+                    <button type="button" class="cp-btn cp-btn-danger" id="cp-ds-confirm-btn">
+                      Open Confirmation Dialog
+                    </button>
+                    <button type="button" class="cp-btn cp-btn-secondary" data-cp-ds-toast="success">Success Toast</button>
+                    <button type="button" class="cp-btn cp-btn-secondary" data-cp-ds-toast="info">Info Toast</button>
+                    <button type="button" class="cp-btn cp-btn-secondary" data-cp-ds-toast="warning">Warning Toast</button>
+                    <button type="button" class="cp-btn cp-btn-secondary" data-cp-ds-toast="danger">Error Toast</button>
+                  </div>
+                </div>
+              </section>
+
+              <!-- 9. Skeletons, Empty States & Error States -->
+              <section class="cp-bento-grid" aria-label="System States">
+                <div class="cp-bento-4 card cp-card cp-card-body">
+                  <h2 class="h4 mb-3">9. Loading Skeleton</h2>
+                  <div class="d-flex align-items-center gap-3 mb-3">
+                    <div class="cp-skeleton cp-skeleton-avatar"></div>
+                    <div class="flex-fill d-flex flex-column gap-2">
+                      <div class="cp-skeleton cp-skeleton-title"></div>
+                      <div class="cp-skeleton cp-skeleton-line cp-skeleton-line-sm"></div>
+                    </div>
+                  </div>
+                  <div class="d-flex flex-column gap-2">
+                    <div class="cp-skeleton cp-skeleton-line"></div>
+                    <div class="cp-skeleton cp-skeleton-line cp-skeleton-line-md"></div>
+                  </div>
+                </div>
+
+                <div class="cp-bento-4 cp-empty-state">
+                  <div class="cp-state-icon"><i class="ti ti-notebook" aria-hidden="true"></i></div>
+                  <h3 class="h4 mb-1">No notebooks yet</h3>
+                  <p class="cp-text-secondary small mb-3">
+                    Attach a course syllabus or lecture deck to generate grounded study guides.
+                  </p>
+                  <button type="button" class="cp-btn cp-btn-primary cp-btn-sm">Create Notebook</button>
+                </div>
+
+                <div class="cp-bento-4 cp-error-state">
+                  <div class="cp-state-icon"><i class="ti ti-alert-circle" aria-hidden="true"></i></div>
+                  <h3 class="h4 mb-1">Unable to sync schedule</h3>
+                  <p class="cp-text-secondary small mb-3">
+                    The backend service did not respond within the timeout window.
+                  </p>
+                  <button type="button" class="cp-btn cp-btn-secondary cp-btn-sm">Retry Request</button>
+                </div>
+              </section>
+            </div>
+          </div>
+        </main>
+
+        <div id="cp-footer-mount"></div>
+      </div>
+    </div>
+
+    <!-- Sample Modal -->
+    <div class="modal modal-blur fade cp-modal" id="ds-sample-modal" tabindex="-1" aria-labelledby="ds-sample-modal-title" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="ds-sample-modal-title">Scoped Privacy Authorization</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <p class="cp-text-secondary mb-0">
+              Confirm which course notebooks the backend scheduler may inspect when resolving your Fall 2026 deadline conflicts.
+            </p>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="cp-btn cp-btn-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="button" class="cp-btn cp-btn-primary" data-bs-dismiss="modal">Save Scope</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="./assets/vendors/jquery/jquery.min.js"></script>
+    <script src="./assets/vendors/tabler/js/tabler.min.js"></script>
+    <script src="./assets/vendors/supabase/supabase.js"></script>
+    <script src="./assets/js/config.js"></script>
+    <script src="./assets/js/utils.js"></script>
+    <script src="./assets/js/ui.js"></script>
+    <script src="./assets/js/auth.js"></script>
+    <script src="./assets/js/api.js"></script>
+    <script src="./assets/js/layout.js"></script>
+    <script src="./assets/js/modules/design-system.js"></script>
+  </body>
+</html>
+

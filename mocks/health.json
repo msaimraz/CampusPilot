@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "data": {
+    "service": "campuspilot-api",
+    "status": "healthy",
+    "version": "0.1.0-phase1",
+    "mode": "synthetic-mock"
+  },
+  "meta": {
+    "synthetic": true,
+    "source": "mock",
+    "provisional": true,
+    "notice": "SYNTHETIC DEVELOPMENT DATA ONLY - NO REAL STUDENT PII"
+  },
+  "error": null
+}
+

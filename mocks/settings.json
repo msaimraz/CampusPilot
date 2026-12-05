@@ -1,0 +1,20 @@
+{
+  "ok": true,
+  "data": {
+    "theme": "light",
+    "dailyStudyTargetMinutes": 120,
+    "conflictLeadDays": 5,
+    "notifications": {
+      "deadlineAlerts": true,
+      "weeklyDigest": true
+    }
+  },
+  "meta": {
+    "synthetic": true,
+    "source": "mock",
+    "provisional": true,
+    "notice": "SYNTHETIC DEVELOPMENT DATA ONLY - NO REAL STUDENT PII"
+  },
+  "error": null
+}
+

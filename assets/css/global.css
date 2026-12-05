@@ -1,0 +1,121 @@
+/* ==========================================================================
+   CampusPilot Design System — Global Foundation & Typography
+   ========================================================================== */
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: var(--cp-font-sans);
+  font-size: var(--cp-text-base);
+  line-height: 1.55;
+  background-color: var(--cp-bg-canvas);
+  color: var(--cp-text-primary);
+  min-height: 100vh;
+}
+
+/* Heading Hierarchy (Plus Jakarta Sans) */
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6,
+.page-title,
+.card-title,
+.cp-heading {
+  font-family: var(--cp-font-heading);
+  color: var(--cp-text-primary);
+  letter-spacing: -0.02em;
+}
+
+h1, .h1 { font-weight: 700; line-height: 1.2; }
+h2, .h2, .page-title { font-weight: 600; line-height: 1.25; }
+h3, .h3, .card-title { font-weight: 600; line-height: 1.35; }
+h4, .h4 { font-weight: 600; line-height: 1.4; }
+
+.page-pretitle {
+  font-family: var(--cp-font-sans);
+  letter-spacing: 0.08em;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--cp-text-muted);
+}
+
+.cp-text-secondary { color: var(--cp-text-secondary); }
+.cp-text-muted { color: var(--cp-text-muted); }
+.cp-mono { font-family: var(--cp-font-mono); }
+
+/* Accessible Focus Indicators */
+:focus-visible {
+  outline: 2px solid var(--cp-primary);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 2000;
+  padding: 0.5rem 0.875rem;
+  background-color: var(--cp-primary);
+  color: var(--cp-text-on-accent);
+  border-radius: var(--cp-radius-sm);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Subtle Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--cp-border-strong);
+  border-radius: var(--cp-radius-pill);
+}
+
+/* Loading State */
+[data-cp-loading="true"] {
+  opacity: 0.65;
+  pointer-events: none;
+  transition: opacity var(--cp-transition-fast);
+}
+
+/* Centered Auth & Landing Shells (restrained surface contrast, no noisy gradients) */
+.cp-auth-shell,
+.cp-landing-hero {
+  min-height: 100vh;
+  background-color: var(--cp-bg-canvas);
+  background-image: radial-gradient(ellipse 80% 45% at 50% -10%, rgba(99, 102, 241, 0.1), transparent 70%);
+}
+
+/* Asymmetric Bento Grid Grammar */
+.cp-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--cp-space-4);
+}
+
+.cp-bento-4 { grid-column: span 4; }
+.cp-bento-5 { grid-column: span 5; }
+.cp-bento-6 { grid-column: span 6; }
+.cp-bento-7 { grid-column: span 7; }
+.cp-bento-8 { grid-column: span 8; }
+.cp-bento-12 { grid-column: span 12; }
+
+/* Reduced Motion Guarantee */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

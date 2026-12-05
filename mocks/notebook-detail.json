@@ -1,0 +1,21 @@
+{
+  "ok": true,
+  "data": {
+    "id": "nb-demo-001",
+    "courseCode": "CS-DEMO-201",
+    "title": "Graph Traversal & Shortest Paths (Synthetic)",
+    "sources": [
+      { "id": "src-001", "title": "Lecture 07 Slides (Synthetic).pdf", "pageCount": 24 },
+      { "id": "src-002", "title": "Lab 04 Spec (Synthetic).md", "pageCount": 4 }
+    ],
+    "summaryPlainText": "Synthetic placeholder summary for Phase 01 foundation verification."
+  },
+  "meta": {
+    "synthetic": true,
+    "source": "mock",
+    "provisional": true,
+    "notice": "SYNTHETIC DEVELOPMENT DATA ONLY - NO REAL STUDENT PII"
+  },
+  "error": null
+}
+

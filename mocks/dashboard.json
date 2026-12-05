@@ -1,0 +1,20 @@
+{
+  "ok": true,
+  "data": {
+    "term": "Fall 2026",
+    "summaryCards": [
+      { "id": "active-courses", "label": "Active Courses", "value": 4, "unit": "courses" },
+      { "id": "upcoming-deadlines", "label": "Deadlines (7d)", "value": 3, "unit": "items" },
+      { "id": "conflict-alerts", "label": "Conflict Alerts", "value": 1, "unit": "warning" },
+      { "id": "readiness-index", "label": "Study Readiness", "value": 78, "unit": "%" }
+    ]
+  },
+  "meta": {
+    "synthetic": true,
+    "source": "mock",
+    "provisional": true,
+    "notice": "SYNTHETIC DEVELOPMENT DATA ONLY - NO REAL STUDENT PII"
+  },
+  "error": null
+}
+

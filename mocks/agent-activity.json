@@ -1,0 +1,23 @@
+{
+  "ok": true,
+  "data": {
+    "events": [
+      {
+        "id": "evt-demo-001",
+        "agentName": "DeadlineConflictDetector (Synthetic)",
+        "action": "Scanned 2 synthetic course calendars",
+        "scopeUsed": "scope-syllabi",
+        "timestamp": "2026-12-05T11:00:00Z",
+        "status": "completed"
+      }
+    ]
+  },
+  "meta": {
+    "synthetic": true,
+    "source": "mock",
+    "provisional": true,
+    "notice": "SYNTHETIC DEVELOPMENT DATA ONLY - NO REAL STUDENT PII"
+  },
+  "error": null
+}
+

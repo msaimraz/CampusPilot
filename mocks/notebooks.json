@@ -1,0 +1,29 @@
+{
+  "ok": true,
+  "data": {
+    "notebooks": [
+      {
+        "id": "nb-demo-001",
+        "courseId": "crs-demo-001",
+        "title": "Graph Traversal & Shortest Paths (Synthetic)",
+        "sourceCount": 3,
+        "updatedAt": "2026-12-01T10:00:00Z"
+      },
+      {
+        "id": "nb-demo-002",
+        "courseId": "crs-demo-002",
+        "title": "Eigenvalues & Diagonalization (Synthetic)",
+        "sourceCount": 2,
+        "updatedAt": "2026-12-02T14:30:00Z"
+      }
+    ]
+  },
+  "meta": {
+    "synthetic": true,
+    "source": "mock",
+    "provisional": true,
+    "notice": "SYNTHETIC DEVELOPMENT DATA ONLY - NO REAL STUDENT PII"
+  },
+  "error": null
+}
+

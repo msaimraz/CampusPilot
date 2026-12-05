@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <title>CampusPilot — Intelligence without intrusion.</title>
+    <meta name="description" content="Privacy-first academic intelligence operating system for university students." />
+    <link rel="icon" href="./assets/icons/favicon.svg" type="image/svg+xml" />
+
+    <link rel="stylesheet" href="./assets/vendors/fonts/fonts.css" />
+    <link rel="stylesheet" href="./assets/vendors/tabler/css/tabler.min.css" />
+    <link rel="stylesheet" href="./assets/vendors/tabler/css/tabler-themes.min.css" />
+    <link rel="stylesheet" href="./assets/vendors/tabler-icons/tabler-icons.min.css" />
+    <link rel="stylesheet" href="./assets/css/tokens.css" />
+    <link rel="stylesheet" href="./assets/css/global.css" />
+    <link rel="stylesheet" href="./assets/css/components.css" />
+    <link rel="stylesheet" href="./assets/css/responsive.css" />
+  </head>
+  <body data-cp-page="landing" class="cp-landing-hero">
+    <a href="#content" class="visually-hidden-focusable skip-link">Skip to main content</a>
+    <script src="./assets/vendors/tabler/js/tabler-theme.min.js"></script>
+
+    <div class="page">
+      <header class="navbar navbar-expand-md cp-topbar d-print-none">
+        <div class="container-xl">
+          <a href="./index.html" class="cp-brand">
+            <img src="./assets/icons/campuspilot-mark.svg" width="32" height="32" alt="CampusPilot" />
+            <span>CampusPilot</span>
+          </a>
+
+          <div class="navbar-nav flex-row ms-auto align-items-center gap-2">
+            <a href="./design-system.html" class="cp-btn cp-btn-ghost cp-btn-sm">Design System</a>
+            <a href="./login.html" class="cp-btn cp-btn-ghost">Sign in</a>
+            <a href="./register.html" class="cp-btn cp-btn-primary">Get Started</a>
+          </div>
+        </div>
+      </header>
+
+      <main id="content" class="page-wrapper">
+        <div class="page-body">
+          <div class="container-xl py-5">
+            <div class="row align-items-center g-5">
+              <div class="col-lg-6">
+                <span class="cp-privacy-pill mb-3 cp-hero-animate">
+                  <i class="ti ti-shield-lock" aria-hidden="true"></i>
+                  <span>Privacy-First Academic Operating System</span>
+                </span>
+                <h1 class="display-5 fw-bold mb-3 cp-hero-animate">
+                  Intelligence without intrusion.
+                </h1>
+                <p class="text-secondary fs-3 mb-4 cp-hero-animate">
+                  Understand course materials, detect deadline conflicts early, surface learning gaps,
+                  and adapt your study schedule &mdash; without surrendering your academic privacy.
+                </p>
+                <div class="btn-list cp-hero-animate">
+                  <a href="./dashboard.html" class="cp-btn cp-btn-primary cp-btn-lg">
+                    <i class="ti ti-layout-dashboard" aria-hidden="true"></i>
+                    <span>Open Workspace Shell</span>
+                  </a>
+                  <a href="./login.html" class="cp-btn cp-btn-secondary cp-btn-lg">
+                    <span>Student Sign In</span>
+                  </a>
+                </div>
+                <div class="mt-4 text-secondary small cp-hero-animate" id="cp-landing-status">
+                  Initializing CampusPilot environment...
+                </div>
+              </div>
+
+              <div class="col-lg-6 cp-hero-animate">
+                <div class="card cp-card p-3">
+                  <img
+                    src="./assets/images/academic-grid.svg"
+                    class="img-fluid rounded"
+                    alt="CampusPilot academic intelligence workspace preview"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="footer footer-transparent d-print-none">
+          <div class="container-xl">
+            <div class="row align-items-center justify-content-between">
+              <div class="col-auto text-secondary small">
+                <strong>CampusPilot</strong> &mdash; Phase 01 Frontend Foundation
+              </div>
+              <div class="col-auto">
+                <a href="./privacy.html" class="link-secondary small">Privacy Architecture</a>
+              </div>
+            </div>
+          </div>
+        </footer>
+      </main>
+    </div>
+
+    <script src="./assets/vendors/jquery/jquery.min.js"></script>
+    <script src="./assets/vendors/tabler/js/tabler.min.js"></script>
+    <script src="./assets/vendors/gsap/gsap.min.js"></script>
+    <script src="./assets/js/config.js"></script>
+    <script src="./assets/js/utils.js"></script>
+    <script src="./assets/js/ui.js"></script>
+    <script src="./assets/js/auth.js"></script>
+    <script src="./assets/js/api.js"></script>
+    <script src="./assets/js/modules/landing.js"></script>
+  </body>
+</html>
+

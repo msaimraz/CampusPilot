@@ -1,0 +1,22 @@
+{
+  "ok": true,
+  "data": {
+    "gaps": [
+      {
+        "id": "gap-demo-001",
+        "courseCode": "CS-DEMO-201",
+        "topic": "Dijkstra Priority Queue Complexity (Synthetic)",
+        "masteryScore": 0.48,
+        "recommendedMinutes": 45
+      }
+    ]
+  },
+  "meta": {
+    "synthetic": true,
+    "source": "mock",
+    "provisional": true,
+    "notice": "SYNTHETIC DEVELOPMENT DATA ONLY - NO REAL STUDENT PII"
+  },
+  "error": null
+}
+

@@ -1,0 +1,152 @@
+/* ==========================================================================
+   CampusPilot Design System — Design Tokens
+   "Intelligence without intrusion."
+   Default Theme: Premium Dark (#090E1A) | Optional Light Theme Supported
+   ========================================================================== */
+
+:root,
+[data-bs-theme="dark"] {
+  /* Core Surfaces */
+  --cp-bg-canvas: #090E1A;
+  --cp-bg-surface: #111827;
+  --cp-bg-surface-secondary: #1E293B;
+  --cp-bg-surface-elevated: #162033;
+  --cp-bg-sidebar: #0B1120;
+
+  /* Borders & Dividers */
+  --cp-border-color: rgba(148, 163, 184, 0.15);
+  --cp-border-strong: rgba(148, 163, 184, 0.28);
+  --cp-border-focus: rgba(99, 102, 241, 0.7);
+
+  /* Brand & Semantic Accents */
+  --cp-primary: #6366F1;
+  --cp-primary-hover: #4F46E5;
+  --cp-primary-soft: rgba(99, 102, 241, 0.14);
+  --cp-info: #38BDF8;
+  --cp-info-soft: rgba(56, 189, 248, 0.14);
+  --cp-success: #10B981;
+  --cp-success-soft: rgba(16, 185, 129, 0.14);
+  --cp-warning: #F59E0B;
+  --cp-warning-soft: rgba(245, 158, 11, 0.14);
+  --cp-danger: #EF4444;
+  --cp-danger-soft: rgba(239, 68, 68, 0.14);
+
+  /* Typography Colors */
+  --cp-text-primary: #F8FAFC;
+  --cp-text-secondary: #94A3B8;
+  --cp-text-muted: #64748B;
+  --cp-text-on-accent: #FFFFFF;
+
+  /* Typography Families & Scale */
+  --cp-font-heading: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --cp-font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --cp-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --cp-text-xs: 0.75rem;
+  --cp-text-sm: 0.8125rem;
+  --cp-text-base: 0.875rem;
+  --cp-text-md: 0.9375rem;
+  --cp-text-lg: 1.125rem;
+  --cp-text-xl: 1.375rem;
+  --cp-text-2xl: 1.75rem;
+
+  /* Spacing Scale */
+  --cp-space-1: 0.25rem;
+  --cp-space-2: 0.5rem;
+  --cp-space-3: 0.75rem;
+  --cp-space-4: 1rem;
+  --cp-space-5: 1.25rem;
+  --cp-space-6: 1.5rem;
+  --cp-space-8: 2rem;
+
+  /* Radii (10px to 16px system) */
+  --cp-radius-sm: 10px;
+  --cp-radius-md: 12px;
+  --cp-radius-lg: 16px;
+  --cp-radius-pill: 9999px;
+
+  /* Subtle Elevation (No neon glows) */
+  --cp-shadow-xs: 0 1px 2px rgba(2, 6, 23, 0.35);
+  --cp-shadow-sm: 0 4px 12px rgba(2, 6, 23, 0.32);
+  --cp-shadow-md: 0 12px 32px rgba(2, 6, 23, 0.45);
+  --cp-focus-ring: 0 0 0 3px rgba(99, 102, 241, 0.28);
+
+  /* Layout Dimensions */
+  --cp-sidebar-width: 15.75rem;
+  --cp-topbar-height: 3.75rem;
+
+  /* Motion */
+  --cp-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --cp-transition-fast: 140ms var(--cp-ease);
+  --cp-transition-base: 220ms var(--cp-ease);
+
+  /* Tabler / Bootstrap 5 Token Alignment */
+  --tblr-primary: #6366F1;
+  --tblr-primary-rgb: 99, 102, 241;
+  --tblr-info: #38BDF8;
+  --tblr-success: #10B981;
+  --tblr-warning: #F59E0B;
+  --tblr-danger: #EF4444;
+  --tblr-font-sans-serif: var(--cp-font-sans);
+  --tblr-font-monospace: var(--cp-font-mono);
+  --tblr-body-bg: var(--cp-bg-canvas);
+  --tblr-body-color: var(--cp-text-primary);
+  --tblr-secondary-color: var(--cp-text-secondary);
+  --tblr-muted: var(--cp-text-muted);
+  --tblr-bg-surface: var(--cp-bg-surface);
+  --tblr-bg-surface-secondary: var(--cp-bg-surface-secondary);
+  --tblr-border-color: var(--cp-border-color);
+  --tblr-border-radius: var(--cp-radius-sm);
+  --tblr-border-radius-lg: var(--cp-radius-lg);
+  --tblr-card-bg: var(--cp-bg-surface);
+  --tblr-card-border-color: var(--cp-border-color);
+  --tblr-modal-bg: var(--cp-bg-surface);
+  --tblr-dropdown-bg: var(--cp-bg-surface);
+  --tblr-dropdown-border-color: var(--cp-border-color);
+}
+
+/* Optional Light Theme Override */
+[data-bs-theme="light"] {
+  --cp-bg-canvas: #F8FAFC;
+  --cp-bg-surface: #FFFFFF;
+  --cp-bg-surface-secondary: #F1F5F9;
+  --cp-bg-surface-elevated: #FFFFFF;
+  --cp-bg-sidebar: #FFFFFF;
+
+  --cp-border-color: rgba(15, 23, 42, 0.1);
+  --cp-border-strong: rgba(15, 23, 42, 0.2);
+  --cp-border-focus: rgba(79, 70, 229, 0.65);
+
+  --cp-primary: #4F46E5;
+  --cp-primary-hover: #4338CA;
+  --cp-primary-soft: rgba(79, 70, 229, 0.1);
+  --cp-info: #0284C7;
+  --cp-info-soft: rgba(2, 132, 199, 0.1);
+  --cp-success: #059669;
+  --cp-success-soft: rgba(5, 150, 105, 0.1);
+  --cp-warning: #D97706;
+  --cp-warning-soft: rgba(217, 119, 6, 0.12);
+  --cp-danger: #DC2626;
+  --cp-danger-soft: rgba(220, 38, 38, 0.1);
+
+  --cp-text-primary: #0F172A;
+  --cp-text-secondary: #475569;
+  --cp-text-muted: #64748B;
+
+  --cp-shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --cp-shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.06);
+  --cp-shadow-md: 0 12px 30px rgba(15, 23, 42, 0.1);
+  --cp-focus-ring: 0 0 0 3px rgba(79, 70, 229, 0.2);
+
+  --tblr-primary: #4F46E5;
+  --tblr-primary-rgb: 79, 70, 229;
+  --tblr-body-bg: var(--cp-bg-canvas);
+  --tblr-body-color: var(--cp-text-primary);
+  --tblr-secondary-color: var(--cp-text-secondary);
+  --tblr-bg-surface: var(--cp-bg-surface);
+  --tblr-bg-surface-secondary: var(--cp-bg-surface-secondary);
+  --tblr-border-color: var(--cp-border-color);
+  --tblr-card-bg: var(--cp-bg-surface);
+  --tblr-modal-bg: var(--cp-bg-surface);
+  --tblr-dropdown-bg: var(--cp-bg-surface);
+}

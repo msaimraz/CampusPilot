@@ -1,0 +1,23 @@
+{
+  "ok": true,
+  "data": {
+    "timezone": "UTC",
+    "blocks": [
+      {
+        "id": "blk-demo-001",
+        "title": "CS-DEMO-201 Graph Algorithms Review (Synthetic)",
+        "start": "2026-12-06T14:00:00Z",
+        "end": "2026-12-06T15:30:00Z",
+        "adaptiveReason": "Prioritized ahead of synthetic deadline window"
+      }
+    ]
+  },
+  "meta": {
+    "synthetic": true,
+    "source": "mock",
+    "provisional": true,
+    "notice": "SYNTHETIC DEVELOPMENT DATA ONLY - NO REAL STUDENT PII"
+  },
+  "error": null
+}
+

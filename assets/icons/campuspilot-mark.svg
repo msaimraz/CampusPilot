@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" fill="none" role="img" aria-label="CampusPilot mark">
+  <defs>
+    <linearGradient id="cpGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#4338ca"/>
+    </linearGradient>
+  </defs>
+  <rect width="36" height="36" rx="9" fill="url(#cpGrad)"/>
+  <path d="M18 7.5L27 12.2L18 16.9L9 12.2L18 7.5Z" stroke="#ffffff" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M12.5 14.3V20.5C12.5 22.5 14.9 24.2 18 24.2C21.1 24.2 23.5 22.5 23.5 20.5V14.3" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+  <circle cx="26.5" cy="24.5" r="2.2" fill="#2dd4bf"/>
+  <path d="M26.5 17.5V22" stroke="#2dd4bf" stroke-width="1.6" stroke-linecap="round"/>
+</svg>
+

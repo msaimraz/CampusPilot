@@ -1,0 +1,28 @@
+{
+  "ok": true,
+  "data": {
+    "zeroTrainingRetention": true,
+    "scopes": [
+      {
+        "id": "scope-syllabi",
+        "label": "Course Syllabi & Deadlines",
+        "enabled": true,
+        "description": "Allow backend scheduling agents to inspect uploaded syllabi."
+      },
+      {
+        "id": "scope-notebooks",
+        "label": "Lecture Notes & Study Guides",
+        "enabled": true,
+        "description": "Allow backend grounded retrieval over student notebooks."
+      }
+    ]
+  },
+  "meta": {
+    "synthetic": true,
+    "source": "mock",
+    "provisional": true,
+    "notice": "SYNTHETIC DEVELOPMENT DATA ONLY - NO REAL STUDENT PII"
+  },
+  "error": null
+}
+
