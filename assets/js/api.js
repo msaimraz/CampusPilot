@@ -217,7 +217,17 @@
     const isFormData = typeof FormData !== 'undefined' && options && options.body instanceof FormData;
 
     const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), cfg.REQUEST_TIMEOUT_MS);
+    const timeoutId = setTimeout(() => controller.abort('timeout'), cfg.REQUEST_TIMEOUT_MS);
+    const externalSignal = options && options.signal;
+    const onExternalAbort = () => controller.abort('cancelled');
+
+    if (externalSignal) {
+      if (externalSignal.aborted) {
+        clearTimeout(timeoutId);
+        return buildErrorEnvelope(0, 'REQUEST_CANCELLED', 'Request was cancelled by user.', 'client');
+      }
+      externalSignal.addEventListener('abort', onExternalAbort, { once: true });
+    }
 
     const headers = Object.assign(
       { Accept: 'application/json' },
@@ -261,12 +271,18 @@
       return normalizeSuccessEnvelope(payload, response.status, 'live');
     } catch (err) {
       clearTimeout(timeoutId);
-      const code = err.name === 'AbortError' ? 'REQUEST_TIMEOUT' : 'NETWORK_ERROR';
-      const message = err.name === 'AbortError'
-        ? `Request timed out after ${cfg.REQUEST_TIMEOUT_MS}ms.`
-        : `Unable to reach backend (${err.message}).`;
+      const isCancelled = controller.signal.aborted && controller.signal.reason === 'cancelled';
+      const code = isCancelled ? 'REQUEST_CANCELLED' : (err.name === 'AbortError' ? 'REQUEST_TIMEOUT' : 'NETWORK_ERROR');
+      const message = isCancelled
+        ? 'Request was cancelled.'
+        : (err.name === 'AbortError'
+            ? `Request timed out after ${cfg.REQUEST_TIMEOUT_MS}ms.`
+            : `Unable to reach backend (${err.message}).`);
       return buildErrorEnvelope(0, code, message, 'live');
     } finally {
+      if (externalSignal) {
+        externalSignal.removeEventListener('abort', onExternalAbort);
+      }
       if (mutationKey) inFlightMutations.delete(mutationKey);
     }
   }
@@ -316,8 +332,8 @@
     reprocessDocument: (docId) => request(`/documents/${encodeURIComponent(docId)}/reprocess`, { method: 'POST' }),
 
     // AI Assistant & Notes
-    chat: (payload) => request('/chat', { method: 'POST', body: payload, readMockFile: true }),
-    queryCopilot: (payload) => request('/chat', {
+    chat: (payload, options) => request('/chat', Object.assign({}, options, { method: 'POST', body: payload, readMockFile: true })),
+    queryCopilot: (payload, options) => request('/chat', Object.assign({}, options, {
       method: 'POST',
       body: {
         message: payload && (payload.message || payload.prompt),
@@ -327,7 +343,7 @@
         conversation_id: (payload && payload.conversation_id) || null,
       },
       readMockFile: true,
-    }),
+    })),
     listConversations: (courseId) => request(`/conversations${buildQuery({ course_id: courseId })}`),
     getConversation: (convId) => request(`/conversations/${encodeURIComponent(convId)}`),
     listNotes: (courseId) => request(`/notes${buildQuery({ course_id: courseId })}`),

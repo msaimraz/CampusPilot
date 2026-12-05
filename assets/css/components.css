@@ -303,6 +303,51 @@
   color: var(--cp-text-primary);
 }
 
+.cp-copilot-history-panel {
+  border-bottom: 1px solid var(--cp-border-color);
+  background-color: var(--cp-bg-surface-secondary);
+  padding: 0.75rem 1.1rem;
+  max-height: 12rem;
+  overflow-y: auto;
+}
+
+.cp-copilot-history-item {
+  width: 100%;
+  text-align: left;
+  padding: 0.45rem 0.65rem;
+  border-radius: var(--cp-radius-sm);
+  border: 1px solid var(--cp-border-color);
+  background-color: var(--cp-bg-surface);
+  color: var(--cp-text-primary);
+  font-size: var(--cp-text-xs);
+  cursor: pointer;
+}
+
+.cp-copilot-history-item:hover {
+  border-color: var(--cp-border-strong);
+}
+
+@keyframes cpIndeterminate {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(260%); }
+}
+
+.cp-indeterminate-track {
+  width: 100%;
+  height: 3px;
+  border-radius: var(--cp-radius-pill);
+  background-color: var(--cp-bg-surface-secondary);
+  overflow: hidden;
+}
+
+.cp-indeterminate-bar {
+  width: 40%;
+  height: 100%;
+  border-radius: var(--cp-radius-pill);
+  background-color: var(--cp-primary);
+  animation: cpIndeterminate 1.2s ease-in-out infinite;
+}
+
 /* --------------------------------------------------------------------------
    2. Buttons & Icon Buttons
    -------------------------------------------------------------------------- */

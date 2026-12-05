@@ -53,13 +53,23 @@ Base URL: `https://backend-lms-gdgk.vercel.app` (prefix `/api`, **not** `/api/v1
 
 ### AI Assistant & Notes
 
-| Endpoint | Method | Request Schema | Notes |
+| Endpoint | Method | Request Schema | Confirmed Response Schema |
 |---|---|---|---|
-| `/api/chat` | `POST` | `ChatRequest`: `{ message (1..4000, req), kind ("general" \| "assignment_help" \| "notes" \| "study_plan" \| "enrollment"), course_id?, assessment_id?, conversation_id? }` | Currently backed by `stub` agent (`connected: false`) per `/api/health` |
-| `/api/conversations` | `GET` | `?course_id=uuid` | Lists conversations |
-| `/api/conversations/{conv_id}` | `GET` | `conv_id` (UUID) | Fetches conversation messages |
-| `/api/notes` | `GET` | `?course_id=uuid` | Lists generated revision notes |
-| `/api/notes` | `POST` | `NoteRequest`: `{ course_id (UUID, req), topic (2..200, req) }` | Creates study notes |
+| `/api/chat` | `POST` | `ChatRequest`: `{ message (1..4000, req), kind ("general" \| "assignment_help" \| "notes" \| "study_plan" \| "enrollment"), course_id?, assessment_id?, conversation_id? }` | `{ conversation_id, message: { id, role, content, citations: [], created_at }, agent: { name, connected }, grounded: bool }` |
+| `/api/conversations` | `GET` | `?course_id=uuid` | `[{ id, kind, title, course_id, course_code, assessment_id, updated_at }]` |
+| `/api/conversations/{conv_id}` | `GET` | `conv_id` (UUID) | `{ id, student_id, kind, course_id, assessment_id, title, messages: [{ id, role, content, citations, created_at }] }` |
+| `/api/notes` | `GET` | `?course_id=uuid` | Array of saved revision notes |
+| `/api/notes` | `POST` | `NoteRequest`: `{ course_id (UUID, req), topic (2..200, req) }` | `{ saved: bool, found: bool, message: string }` (or created note when saved) |
+
+*Notes on `/api/chat` observed behavior:* Non-streaming JSON response. Currently returns `agent: { name: "stub", connected: false }`, `grounded: false` when agent LLM is disconnected or no matching uploaded document exists.
+
+### Policy FAQ & Enrollment Recommendations (Live `200 OK`)
+
+| Endpoint | Method | Request Schema | Confirmed Response Schema |
+|---|---|---|---|
+| `/api/faqs` | `GET` | `?category=string` | `[{ id, category, question, answer, source_url, updated_at }]` |
+| `/api/faqs/ask` | `POST` | `{ question (3..500, req) }` | `{ found: bool, answer: string, sources: [{ faq_id, question, category, source_url }] }` |
+| `/api/enrollment/recommendations` | `POST` | `{ semester_id?, interests?, max_credits? }` | `{ recommended: [...], not_recommended: [...], total_credits, max_credits, semester_id, note }` |
 
 ### Planner & Deadlines
 

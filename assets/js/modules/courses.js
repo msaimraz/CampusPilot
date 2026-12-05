@@ -7,6 +7,7 @@
  * - GET /api/documents?course_id=...
  * - GET /api/notes?course_id=...
  * - GET /api/enrollment/proposals
+ * - POST /api/enrollment/recommendations
  */
 (function (global, $) {
   'use strict';
@@ -93,10 +94,122 @@
       <div class="d-flex flex-column gap-4 cp-fade-in">
         <div class="cp-bento-grid">${cardsHtml}</div>
         <div class="card cp-card cp-card-body">
+          <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+            <div>
+              <h3 class="h4 mb-1">Enrollment Recommendations (<code class="cp-mono small">POST /api/enrollment/recommendations</code>)</h3>
+              <p class="small cp-text-secondary mb-0">Request schedule-checked course recommendations based on your interests and credit cap.</p>
+            </div>
+          </div>
+          <form id="cp-rec-form" class="row g-2 align-items-end mb-3">
+            <div class="col-md-6">
+              <label for="cp-rec-interests" class="form-label small cp-text-secondary mb-1">Academic Interests (comma-separated)</label>
+              <input id="cp-rec-interests" type="text" class="form-control cp-input" placeholder="e.g. systems, algorithms, math" value="systems, algorithms">
+            </div>
+            <div class="col-md-3">
+              <label for="cp-rec-credits" class="form-label small cp-text-secondary mb-1">Max Credits</label>
+              <input id="cp-rec-credits" type="number" class="form-control cp-input" min="3" max="24" value="12">
+            </div>
+            <div class="col-md-3 d-grid">
+              <button type="submit" id="cp-rec-submit" class="cp-btn cp-btn-primary">
+                <i class="ti ti-sparkles"></i> Recommend Courses
+              </button>
+            </div>
+          </form>
+          <div id="cp-rec-results" class="small cp-text-secondary">
+            Submit interests and credit limit to query live course recommendations.
+          </div>
+        </div>
+        <div class="card cp-card cp-card-body">
           <h3 class="h4 mb-3">Enrollment Proposals (<code class="cp-mono small">GET /api/enrollment/proposals</code>)</h3>
           <div class="cp-list-stack">${proposalsHtml}</div>
         </div>
         <div id="cp-course-detail-panel"></div>
+      </div>
+    `;
+  }
+
+  async function runEnrollmentRecommendations() {
+    const api = global.CampusPilot.API;
+    const utils = global.CampusPilot.Utils;
+    const resultsEl = document.getElementById('cp-rec-results');
+    const submitBtn = document.getElementById('cp-rec-submit');
+    if (!resultsEl) return;
+
+    const rawInterests = (document.getElementById('cp-rec-interests')?.value || '').trim();
+    const interests = rawInterests
+      ? rawInterests.split(',').map((s) => s.trim()).filter(Boolean)
+      : [];
+    const maxCreditsRaw = parseInt(document.getElementById('cp-rec-credits')?.value || '12', 10);
+    const maxCredits = Number.isFinite(maxCreditsRaw) ? Math.min(24, Math.max(3, maxCreditsRaw)) : 12;
+
+    if (submitBtn) submitBtn.disabled = true;
+    resultsEl.innerHTML = `
+      <div class="cp-indeterminate-track mb-2" role="progressbar" aria-label="Fetching course recommendations">
+        <div class="cp-indeterminate-bar"></div>
+      </div>
+      <div class="small cp-text-secondary">Checking semester catalog, prerequisites, and seat availability...</div>
+    `;
+
+    const res = await api.getEnrollmentRecommendations({
+      interests: interests.length ? interests : undefined,
+      max_credits: maxCredits,
+    });
+
+    if (submitBtn) submitBtn.disabled = false;
+
+    if (!res.ok || !res.data) {
+      resultsEl.innerHTML = `
+        <div class="cp-error-banner">
+          <div class="fw-semibold text-danger">Unable to retrieve enrollment recommendations</div>
+          <div class="small cp-text-secondary mt-1">${utils.escapeHtml((res.error && res.error.message) || 'Backend error')}</div>
+        </div>
+      `;
+      return;
+    }
+
+    const d = res.data;
+    const rec = Array.isArray(d.recommended) ? d.recommended : [];
+    const notRec = Array.isArray(d.not_recommended) ? d.not_recommended : [];
+
+    resultsEl.innerHTML = `
+      <div class="d-flex flex-column gap-3 cp-fade-in">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+          <span class="small cp-text-secondary">${utils.escapeHtml(d.note || 'Recommendations computed from catalog and prerequisite rules.')}</span>
+          <span class="cp-status-pill cp-status-pill--primary">${utils.escapeHtml(`${d.total_credits ?? 0} / ${d.max_credits ?? maxCredits} Credits`)}</span>
+        </div>
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div class="small fw-semibold mb-2">Recommended (${rec.length})</div>
+            <div class="cp-list-stack">
+              ${rec.length ? rec.map((item) => `
+                <div class="cp-citation-card">
+                  <div class="d-flex justify-content-between align-items-center gap-2">
+                    <span class="fw-semibold small">${utils.escapeHtml(item.course_code || '')} &mdash; ${utils.escapeHtml(item.course_title || '')}</span>
+                    <span class="cp-status-pill cp-status-pill--success">${utils.escapeHtml(`${item.credits ?? '-'} cr`)}</span>
+                  </div>
+                  <div class="small cp-text-secondary mt-1">${utils.escapeHtml(item.reason || '')}</div>
+                  <div class="small cp-text-muted mt-1">
+                    ${item.section ? `Sec ${utils.escapeHtml(item.section)}` : ''}${item.seats_left != null ? ` &middot; ${utils.escapeHtml(String(item.seats_left))} seats left` : ''}
+                  </div>
+                </div>
+              `).join('') : '<div class="small cp-text-secondary">No matching courses within current constraints.</div>'}
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="small fw-semibold mb-2">Not Recommended / Ineligible (${notRec.length})</div>
+            <div class="cp-list-stack">
+              ${notRec.length ? notRec.map((item) => `
+                <div class="cp-citation-card">
+                  <div class="d-flex justify-content-between align-items-center gap-2">
+                    <span class="fw-semibold small">${utils.escapeHtml(item.course_code || '')} &mdash; ${utils.escapeHtml(item.course_title || '')}</span>
+                    <span class="cp-status-pill cp-status-pill--muted">${utils.escapeHtml(`${item.credits ?? '-'} cr`)}</span>
+                  </div>
+                  <div class="small cp-text-secondary mt-1">${utils.escapeHtml(item.reason || '')}</div>
+                </div>
+              `).join('') : '<div class="small cp-text-secondary">None excluded.</div>'}
+            </div>
+          </div>
+        </div>
       </div>
     `;
   }
@@ -134,7 +247,12 @@
 
     panel.innerHTML = `
       <div class="card cp-card cp-card-body cp-fade-in">
-        <h3 class="h4 mb-2">${utils.escapeHtml(detailCode)} &mdash; ${utils.escapeHtml(detailTitle)}</h3>
+        <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
+          <h3 class="h4 mb-0">${utils.escapeHtml(detailCode)} &mdash; ${utils.escapeHtml(detailTitle)}</h3>
+          <button type="button" class="cp-btn cp-btn-secondary cp-btn-sm" data-cp-ask-course-copilot="${utils.escapeHtml(courseId)}">
+            <i class="ti ti-sparkles"></i> Ask Copilot about Course
+          </button>
+        </div>
         <p class="small cp-text-secondary mb-3">${utils.escapeHtml(d.description || detailMeta || 'Retrieved from GET /api/courses/{course_id}.')}</p>
         <div class="row g-3">
           <div class="col-md-6">
@@ -157,6 +275,20 @@
     $(document).off('click.cpCoursesRetry').on('click.cpCoursesRetry', '[data-cp-module-retry]', loadCourses);
     $(document).off('click.cpCourseDetail').on('click.cpCourseDetail', '[data-cp-course-detail]', function () {
       inspectCourseDetail($(this).attr('data-cp-course-detail'));
+    });
+    $(document).off('click.cpAskCourseCopilot').on('click.cpAskCourseCopilot', '[data-cp-ask-course-copilot]', function () {
+      const courseId = $(this).attr('data-cp-ask-course-copilot');
+      if (global.CampusPilot.Copilot && typeof global.CampusPilot.Copilot.open === 'function') {
+        global.CampusPilot.Copilot.open({
+          kind: 'general',
+          courseId,
+          prompt: 'Summarize key concepts and upcoming deadlines for this course.',
+        });
+      }
+    });
+    $(document).off('submit.cpRecForm').on('submit.cpRecForm', '#cp-rec-form', function (e) {
+      e.preventDefault();
+      runEnrollmentRecommendations();
     });
 
     await loadCourses();

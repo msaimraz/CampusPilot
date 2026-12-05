@@ -11,15 +11,33 @@
       </span>
       <div class="min-w-0">
         <h2 class="h4 mb-0" id="cp-copilot-title">AI Copilot</h2>
-        <div class="small cp-text-muted text-truncate" id="cp-copilot-context-label">Context: Mission Control</div>
+        <div class="small cp-text-muted text-truncate" id="cp-copilot-context-label">Context: Workspace</div>
       </div>
     </div>
 
-    <div class="d-flex align-items-center gap-2">
+    <div class="d-flex align-items-center gap-1">
       <span class="cp-status-pill cp-status-pill--muted" id="cp-copilot-connection-pill">
         <span class="cp-status-dot" aria-hidden="true"></span>
         <span>Checking...</span>
       </span>
+      <button
+        type="button"
+        class="cp-icon-btn cp-icon-btn-sm"
+        id="cp-copilot-history-toggle"
+        title="Conversation history"
+        aria-label="Toggle conversation history"
+      >
+        <i class="ti ti-history" aria-hidden="true"></i>
+      </button>
+      <button
+        type="button"
+        class="cp-icon-btn cp-icon-btn-sm"
+        id="cp-copilot-new-thread"
+        title="New conversation"
+        aria-label="Start new conversation"
+      >
+        <i class="ti ti-plus" aria-hidden="true"></i>
+      </button>
       <button
         type="button"
         class="cp-icon-btn cp-icon-btn-sm"
@@ -31,18 +49,36 @@
     </div>
   </div>
 
+  <div class="cp-copilot-history-panel d-none" id="cp-copilot-history-panel">
+    <div class="d-flex align-items-center justify-content-between mb-2">
+      <span class="small fw-semibold">Recent Conversations</span>
+      <button type="button" class="cp-btn cp-btn-ghost cp-btn-sm" id="cp-copilot-history-refresh">Refresh</button>
+    </div>
+    <div class="d-flex flex-column gap-2" id="cp-copilot-history-list">
+      <div class="small cp-text-secondary">Loading conversations...</div>
+    </div>
+  </div>
+
   <div class="cp-copilot-body">
     <div class="cp-alert-card cp-alert-card--info" id="cp-copilot-status-banner" role="status">
       <i class="ti ti-plug-connected cp-alert-card-icon" aria-hidden="true"></i>
       <div class="small" id="cp-copilot-status-text">
-        Connected to <code class="cp-mono">POST /api/chat</code>. Checking live agent health...
+        Inspecting backend AI capabilities...
       </div>
     </div>
 
     <div class="cp-copilot-messages" id="cp-copilot-messages" aria-live="polite"></div>
 
     <div class="cp-copilot-bubble cp-copilot-bubble--system d-none" id="cp-copilot-loading" aria-busy="true">
-      <div class="small cp-text-secondary mb-2">Submitting query to FastAPI /api/chat...</div>
+      <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+        <span class="small cp-text-secondary">Processing request...</span>
+        <button type="button" class="cp-btn cp-btn-ghost cp-btn-sm text-danger" id="cp-copilot-cancel-btn">
+          Cancel
+        </button>
+      </div>
+      <div class="cp-indeterminate-track mb-2" aria-hidden="true">
+        <div class="cp-indeterminate-bar"></div>
+      </div>
       <div class="d-flex flex-column gap-2">
         <div class="cp-skeleton cp-skeleton-line"></div>
         <div class="cp-skeleton cp-skeleton-line cp-skeleton-line-md"></div>
@@ -51,16 +87,52 @@
   </div>
 
   <div class="cp-copilot-footer">
+    <div class="d-flex flex-wrap gap-1 mb-2" aria-label="Suggested academic questions">
+      <button
+        type="button"
+        class="cp-copilot-prompt-chip"
+        data-cp-copilot-preset-kind="faq_policy"
+        data-cp-copilot-chip="What is the minimum attendance requirement?"
+      >
+        Attendance policy (FAQ)
+      </button>
+      <button
+        type="button"
+        class="cp-copilot-prompt-chip"
+        data-cp-copilot-preset-kind="assignment_help"
+        data-cp-copilot-chip="Give me guidance on Assignment 2: Binary Search Tree."
+      >
+        Assignment 2 guidance
+      </button>
+      <button
+        type="button"
+        class="cp-copilot-prompt-chip"
+        data-cp-copilot-preset-kind="faq_policy"
+        data-cp-copilot-chip="Can I use AI tools for assignments?"
+      >
+        AI policy (FAQ)
+      </button>
+    </div>
+
     <form id="cp-copilot-form" class="d-flex flex-column gap-2">
-      <div class="d-flex align-items-center gap-2">
-        <label class="small cp-text-muted text-nowrap" for="cp-copilot-kind">Mode:</label>
-        <select id="cp-copilot-kind" class="cp-select cp-btn-sm" aria-label="Copilot request kind">
-          <option value="general" selected>General Academic</option>
-          <option value="assignment_help">Assignment Help</option>
-          <option value="notes">Revision Notes</option>
-          <option value="study_plan">Study Plan</option>
-          <option value="enrollment">Enrollment</option>
-        </select>
+      <div class="row g-2">
+        <div class="col-6">
+          <label class="visually-hidden" for="cp-copilot-kind">Mode</label>
+          <select id="cp-copilot-kind" class="cp-select cp-btn-sm" aria-label="Copilot mode">
+            <option value="general" selected>General Tutor</option>
+            <option value="assignment_help">Assignment Help</option>
+            <option value="notes">Revision Notes</option>
+            <option value="study_plan">Study Plan</option>
+            <option value="enrollment">Enrollment</option>
+            <option value="faq_policy">University FAQ</option>
+          </select>
+        </div>
+        <div class="col-6">
+          <label class="visually-hidden" for="cp-copilot-course">Course Context</label>
+          <select id="cp-copilot-course" class="cp-select cp-btn-sm" aria-label="Course context">
+            <option value="">All Courses</option>
+          </select>
+        </div>
       </div>
 
       <label class="visually-hidden" for="cp-copilot-input">Ask CampusPilot Copilot</label>
@@ -69,12 +141,12 @@
         class="cp-input"
         rows="2"
         maxlength="4000"
-        placeholder="Ask an academic question via POST /api/chat..."
+        placeholder="Ask an academic question or policy query..."
         required
       ></textarea>
 
       <div class="d-flex align-items-center justify-content-between gap-2">
-        <span class="small cp-text-muted">Server-mediated &bull; No client AI keys</span>
+        <span class="small cp-text-muted">Server-mediated &bull; Escaped output</span>
         <button type="submit" class="cp-btn cp-btn-primary cp-btn-sm" id="cp-copilot-send-btn">
           <i class="ti ti-send" aria-hidden="true"></i>
           <span>Send</span>
