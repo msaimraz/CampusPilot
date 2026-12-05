@@ -252,8 +252,7 @@
     const displayName = (liveMe && (liveMe.display_name || liveMe.full_name || liveMe.name)) ||
       (user && user.user_metadata && user.user_metadata.display_name) ||
       'Demo Student';
-    const label = (liveMe && (liveMe.email || liveMe.term || liveMe.activeTerm)) ||
-      (user && user.email) ||
+    const label = (liveMe && (liveMe.semester || liveMe.program_name || liveMe.activeTerm)) ||
       'Public Demo Workspace';
     const initials = displayName
       .split(/\s+/)
@@ -265,7 +264,7 @@
     $('[data-cp-user-name]').each(function () {
       Utils.setSafeText(this, displayName);
     });
-    $('[data-cp-user-email]').each(function () {
+    $('[data-cp-user-role], [data-cp-user-email]').each(function () {
       Utils.setSafeText(this, label);
     });
     $('[data-cp-user-initials]').each(function () {

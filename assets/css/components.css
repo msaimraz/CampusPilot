@@ -574,6 +574,12 @@
   gap: 0.625rem;
 }
 
+.cp-stat-card:hover {
+  border-color: var(--cp-border-strong);
+  transform: translateY(-1px);
+  box-shadow: var(--cp-shadow-sm);
+}
+
 .cp-stat-header {
   display: flex;
   align-items: center;
@@ -593,8 +599,14 @@
   font-family: var(--cp-font-heading);
   font-size: var(--cp-text-2xl);
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
   line-height: 1.15;
   color: var(--cp-text-primary);
+}
+
+.cp-stat-value--compact {
+  font-size: 1.25rem;
+  line-height: 1.35;
 }
 
 .cp-stat-meta {
@@ -749,6 +761,8 @@
   font-size: var(--cp-text-xs);
   font-weight: 500;
   border: 1px solid transparent;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .cp-status-dot {
@@ -1061,7 +1075,22 @@
   position: relative;
   padding: var(--cp-space-6);
   border-inline-start: 3px solid var(--cp-primary);
-  background: linear-gradient(180deg, rgba(99, 102, 241, 0.06), transparent 65%), var(--cp-bg-surface);
+  background:
+    radial-gradient(ellipse 65% 55% at 0% 0%, rgba(99, 102, 241, 0.12), transparent 70%),
+    radial-gradient(ellipse 45% 45% at 100% 0%, rgba(56, 189, 248, 0.08), transparent 65%),
+    var(--cp-bg-surface);
+  box-shadow: var(--cp-shadow-sm);
+}
+
+.cp-schedule-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 1.5rem;
+  border-radius: var(--cp-radius-md);
+  border: 1px dashed var(--cp-border-strong);
+  background-color: var(--cp-bg-surface-secondary);
 }
 
 .cp-briefing-issue {

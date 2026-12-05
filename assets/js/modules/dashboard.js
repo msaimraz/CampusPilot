@@ -241,11 +241,15 @@
           </div>
         </div>
 
-        <div class="d-flex flex-wrap gap-2">
+        <div class="d-flex flex-wrap gap-2 mt-auto">
           ${proposalBtn}
           <button type="button" class="cp-btn cp-btn-secondary cp-btn-sm" data-cp-open-evidence>
             <i class="ti ti-file-search" aria-hidden="true"></i>
             <span>View Supporting Evidence</span>
+          </button>
+          <button type="button" class="cp-btn cp-btn-ghost cp-btn-sm" data-cp-copilot-open>
+            <i class="ti ti-sparkles text-primary" aria-hidden="true"></i>
+            <span>Ask AI Copilot</span>
           </button>
         </div>
       </section>
@@ -254,12 +258,12 @@
 
   function buildQuickActionsHtml() {
     return `
-      <section class="cp-bento-4 card cp-card cp-card-body" aria-labelledby="cp-quick-actions-heading">
+      <section class="cp-bento-4 card cp-card cp-card-body d-flex flex-column" aria-labelledby="cp-quick-actions-heading">
         <div class="d-flex align-items-center justify-content-between mb-3">
           <h2 id="cp-quick-actions-heading" class="h4 mb-0">Quick Actions</h2>
-          <span class="small cp-text-muted">Workspace</span>
+          <span class="cp-status-pill cp-status-pill--muted">Workspace</span>
         </div>
-        <div class="cp-quick-actions-grid">
+        <div class="cp-quick-actions-grid my-auto">
           <button type="button" class="cp-btn cp-btn-secondary cp-quick-action-btn" data-cp-action="add-deadline">
             <span><i class="ti ti-calendar-plus me-2 text-warning" aria-hidden="true"></i>Add deadline</span>
             <i class="ti ti-plus cp-text-muted" aria-hidden="true"></i>
@@ -285,12 +289,19 @@
     const utils = global.CampusPilot.Utils;
     const o = overview || {};
     const tasks = o.completedTasks || { completed: 0, total: 0, caption: '' };
+    const hasTasks = Number(tasks.total) > 0;
+    const tasksDisplay = hasTasks ? `${tasks.completed}/${tasks.total}` : 'Not scheduled';
+    const tasksCaption = hasTasks
+      ? (tasks.caption || 'Scheduled study blocks')
+      : 'Ready to generate plan';
+    const conflictMetric = o.deadlineConflicts || o.diagnosticGaps || { value: 0, caption: '48h overlapping windows' };
+
     const cards = [
-      { label: 'Active Courses', value: (o.activeCourses && o.activeCourses.value) ?? 0, caption: o.activeCourses?.caption || '', icon: 'ti-books' },
-      { label: 'Upcoming Deadlines', value: (o.upcomingDeadlines && o.upcomingDeadlines.value) ?? 0, caption: o.upcomingDeadlines?.caption || '', icon: 'ti-clock-exclamation' },
-      { label: 'Diagnostic Gaps', value: (o.diagnosticGaps && o.diagnosticGaps.value) ?? 0, caption: o.diagnosticGaps?.caption || '', icon: 'ti-chart-dots' },
-      { label: 'Completed Tasks', value: `${tasks.completed}/${tasks.total}`, caption: tasks.caption || '', icon: 'ti-circle-check' },
-      { label: 'Available Study Time', value: (o.availableStudyHours && o.availableStudyHours.value) || '0h', caption: o.availableStudyHours?.caption || '', icon: 'ti-hourglass' },
+      { label: 'Active Courses', value: (o.activeCourses && o.activeCourses.value) ?? 0, caption: o.activeCourses?.caption || 'Current semester', icon: 'ti-books', compact: false },
+      { label: 'Upcoming Deadlines', value: (o.upcomingDeadlines && o.upcomingDeadlines.value) ?? 0, caption: o.upcomingDeadlines?.caption || 'Tracked deliverables', icon: 'ti-clock-exclamation', compact: false },
+      { label: 'Deadline Conflicts', value: conflictMetric.value ?? 0, caption: conflictMetric.caption || '48h overlapping windows', icon: 'ti-alert-triangle', compact: false },
+      { label: 'Study Sessions', value: tasksDisplay, caption: tasksCaption, icon: 'ti-circle-check', compact: !hasTasks },
+      { label: 'Available Study Time', value: (o.availableStudyHours && o.availableStudyHours.value) || '0h', caption: o.availableStudyHours?.caption || 'Weekly availability', icon: 'ti-hourglass', compact: false },
     ];
 
     return `
@@ -301,7 +312,7 @@
               <span class="cp-stat-label">${utils.escapeHtml(c.label)}</span>
               <span class="cp-stat-icon"><i class="ti ${c.icon}" aria-hidden="true"></i></span>
             </div>
-            <div class="cp-stat-value">${utils.escapeHtml(c.value)}</div>
+            <div class="cp-stat-value ${c.compact ? 'cp-stat-value--compact' : ''}">${utils.escapeHtml(c.value)}</div>
             <div class="cp-stat-meta">${utils.escapeHtml(c.caption)}</div>
           </div>
         `).join('')}
@@ -352,7 +363,25 @@
     const utils = global.CampusPilot.Utils;
     const list = Array.isArray(sessions) ? sessions : [];
     const body = list.length === 0
-      ? '<div class="small cp-text-secondary">No study blocks scheduled for today.</div>'
+      ? `<div class="cp-schedule-empty">
+           <div class="d-flex align-items-center gap-2 mb-1">
+             <i class="ti ti-calendar-stats text-info" aria-hidden="true"></i>
+             <h3 class="h4 mb-0">Ready to plan your day?</h3>
+           </div>
+           <p class="small cp-text-secondary mb-3">
+             Build focused study sessions from your weekly availability and upcoming deadlines.
+           </p>
+           <div class="d-flex flex-wrap gap-2">
+             <button type="button" class="cp-btn cp-btn-primary cp-btn-sm" data-cp-action="generate-plan">
+               <i class="ti ti-wand" aria-hidden="true"></i>
+               <span>Generate Study Plan</span>
+             </button>
+             <a href="./planner.html" class="cp-btn cp-btn-secondary cp-btn-sm">
+               <span>Open Smart Planner</span>
+               <i class="ti ti-arrow-right" aria-hidden="true"></i>
+             </a>
+           </div>
+         </div>`
       : `<div class="cp-list-stack">
           ${list.map((s) => {
             const isDone = s.status === 'completed' || Boolean(s.is_done);
@@ -440,32 +469,39 @@
     const total = tasks.completed + tasks.remaining;
     const pct = total > 0 ? Math.round((tasks.completed / total) * 100) : 0;
 
+    const taskSummaryHtml = total > 0
+      ? `<div class="pt-2 border-top">
+           <div class="d-flex justify-content-between small mb-1">
+             <span class="cp-text-secondary">Scheduled Study Blocks</span>
+             <span class="fw-semibold">${tasks.completed} / ${total} completed (${pct}%)</span>
+           </div>
+           <div class="cp-progress cp-progress-lg">
+             <div class="cp-progress-bar cp-progress-bar--success" id="cp-weekly-task-bar"></div>
+           </div>
+         </div>`
+      : `<div class="pt-2 border-top d-flex align-items-center justify-content-between flex-wrap gap-2 small">
+           <span class="cp-text-secondary">No study blocks scheduled yet for this week.</span>
+           <a href="./planner.html" class="link-primary text-decoration-none fw-medium">Configure Planner &rarr;</a>
+         </div>`;
+
     return `
       <section class="cp-bento-6 card cp-card cp-card-body d-flex flex-column gap-3" aria-labelledby="cp-progress-heading">
         <div class="d-flex align-items-center justify-content-between">
           <div>
-            <h2 id="cp-progress-heading" class="h4 mb-0">Academic Progress</h2>
-            <div class="small cp-text-muted">${utils.escapeHtml(p.diagnosticNote || 'Based on backend study records.')}</div>
+            <h2 id="cp-progress-heading" class="h4 mb-0">Assessment Weight Distribution</h2>
+            <div class="small cp-text-muted">${utils.escapeHtml(p.diagnosticNote || 'Course grade weight across upcoming assessments.')}</div>
           </div>
-          <a href="./learning.html" class="cp-btn cp-btn-ghost cp-btn-sm">
-            <span>Learning Hub</span>
+          <a href="./courses.html" class="cp-btn cp-btn-ghost cp-btn-sm">
+            <span>My Courses</span>
             <i class="ti ti-arrow-right" aria-hidden="true"></i>
           </a>
         </div>
 
         <div class="cp-chart-container">
-          <canvas id="cp-dashboard-progress-chart" aria-label="Diagnostic accuracy by topic"></canvas>
+          <canvas id="cp-dashboard-progress-chart" aria-label="Assessment weight distribution by deliverable"></canvas>
         </div>
 
-        <div class="pt-2 border-top">
-          <div class="d-flex justify-content-between small mb-1">
-            <span class="cp-text-secondary">Weekly Task Completion</span>
-            <span class="fw-semibold">${tasks.completed} / ${total} completed (${pct}%)</span>
-          </div>
-          <div class="cp-progress cp-progress-lg">
-            <div class="cp-progress-bar cp-progress-bar--success" id="cp-weekly-task-bar"></div>
-          </div>
-        </div>
+        ${taskSummaryHtml}
       </section>
     `;
   }
@@ -597,29 +633,29 @@
       term: student.semester || 'Active Term',
       intelligenceState: {
         state: agentConnected ? 'completed' : 'idle',
-        label: agentConnected ? 'Live Data Loaded' : 'Idle (Stub Agent)',
-        detail: `Database connected (${student.institution_name || 'Demo University'}). Agent: ${(healthData && healthData.agent && healthData.agent.name) || 'stub'}.`,
+        label: agentConnected ? 'Live Data Loaded' : 'Workspace Ready',
+        detail: `${student.program_name || 'Demo Program'} (${student.semester || 'Active Term'}). Agent: ${(healthData && healthData.agent && healthData.agent.name) || 'stub'}.`,
       },
       briefing: {
         greeting: 'Welcome back',
-        situation: `${student.program_name || 'Program'} • ${student.semester || 'Current Term'} at ${student.institution_name || 'Demo University'}. Tracking ${courses.length} active course(s), ${deadlines.length} upcoming assessment(s), and ${availHours}/week availability.`,
+        situation: `${student.program_name || 'Program'} • ${student.semester || 'Current Term'}. Tracking ${courses.length} active course(s), ${deadlines.length} upcoming assessment(s), and ${availHours}/week study availability.`,
         primaryIssue: nextDl
-          ? `Next deliverable: ${nextDl.course_code || ''} ${nextDl.title} (${formatRelativeRemaining(nextDl.due_at)}, ${nextDl.weight_percent ?? 0}% weight).`
-          : 'No upcoming deadlines reported by backend.',
+          ? `Next deliverable: ${nextDl.course_code || ''} ${nextDl.title || ''} (${formatRelativeRemaining(nextDl.due_at)}, ${nextDl.weight_percent ?? 0}% course weight).`
+          : 'No upcoming deadlines reported.',
         recommendedAction: planItems.length === 0
-          ? 'No active study plan scheduled for today. Use Smart Planner or Generate Study Plan to build sessions from your availability.'
-          : `${studyProgress.done} of ${studyProgress.total} scheduled study tasks completed.`,
+          ? 'No active study plan scheduled for today. Use Generate Study Plan to build sessions around your availability.'
+          : `${studyProgress.done} of ${studyProgress.total} scheduled study sessions completed.`,
         evidence: sortedDeadlines.slice(0, 3).map((d) => ({
           sourceTitle: `${d.course_code || 'COURSE'} — ${d.title}`,
           locator: `${d.type || 'assessment'} • ${d.weight_percent ?? 0}% weight`,
-          excerpt: `Due ${global.CampusPilot.Utils.formatDateShort(d.due_at)} (source: ${d.source || 'lms'}).`,
+          excerpt: `Due ${global.CampusPilot.Utils.formatDateShort(d.due_at)}`,
         })),
       },
       overview: {
-        activeCourses: { value: courses.length, caption: courses.map((c) => c.course_code).join(', ') || 'Enrolled' },
-        upcomingDeadlines: { value: deadlines.length, caption: 'From /api/dashboard' },
-        diagnosticGaps: { value: derivedAlerts.length, caption: '48h deadline cluster alerts' },
-        completedTasks: { completed: studyProgress.done || 0, total: studyProgress.total || 0, caption: 'From /api/dashboard' },
+        activeCourses: { value: courses.length, caption: courses.map((c) => c.course_code).join(', ') || 'Current semester' },
+        upcomingDeadlines: { value: deadlines.length, caption: nextDl ? `Next: ${formatRelativeRemaining(nextDl.due_at)}` : 'Tracked deliverables' },
+        deadlineConflicts: { value: derivedAlerts.length, caption: '48h overlapping windows' },
+        completedTasks: { completed: studyProgress.done || 0, total: studyProgress.total || 0, caption: studyProgress.total ? 'Scheduled study blocks' : 'Ready to plan' },
         availableStudyHours: { value: availHours, caption: 'Weekly availability slots' },
       },
       radarAlerts: derivedAlerts,
@@ -641,7 +677,7 @@
         priority: (d.weight_percent >= 20 || d.type === 'midterm' || d.type === 'final') ? 'high' : (d.weight_percent >= 10 ? 'medium' : 'low'),
       })),
       progress: {
-        diagnosticNote: 'Assessment weight (%) across upcoming course deliverables (from /api/dashboard).',
+        diagnosticNote: 'Share of course grade weight across upcoming deliverables.',
         chartTitle: 'Assessment Weight (%)',
         diagnosticTopics: sortedDeadlines.map((d) => ({
           label: `${d.course_code || ''} ${d.title}`.trim().slice(0, 26),
@@ -950,16 +986,23 @@
       if (action === 'add-deadline') openAddDeadlineModal();
       else if (action === 'upload-resource') openUploadResourceModal();
       else if (action === 'generate-plan') {
-        setIntelligenceState('planning', 'Requesting study plan...');
+        setIntelligenceState('planning', 'Generating study plan...');
         const res = await global.CampusPilot.API.createStudyPlan({});
         setIntelligenceState(res.ok ? 'completed' : 'idle', 'Plan request finished.');
-        global.CampusPilot.UI.toast({
-          title: res.ok ? 'Study Plan Generated' : 'Planner Unavailable',
-          message: res.ok
-            ? 'Study plan created on backend.'
-            : (res.error && res.error.message) || 'Unable to reach study planner.',
-          variant: res.ok ? 'success' : 'danger',
-        });
+        if (res.ok) {
+          global.CampusPilot.UI.toast({
+            title: 'Study Plan Generated',
+            message: 'Study sessions scheduled from your availability.',
+            variant: 'success',
+          });
+          await loadDashboard();
+        } else {
+          global.CampusPilot.UI.toast({
+            title: 'Unable to Generate Plan',
+            message: (res.error && res.error.message) || 'Study planner could not create a schedule right now.',
+            variant: 'danger',
+          });
+        }
       }
     });
 

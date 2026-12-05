@@ -2,6 +2,11 @@
    CampusPilot Design System — Responsive Shell & Layout Rules
    ========================================================================== */
 
+html,
+body {
+  overflow-x: clip;
+}
+
 .page,
 .page-wrapper {
   overflow-x: clip;
@@ -9,6 +14,11 @@
 
 /* Desktop Sidebar (~240px) & Collapsible Rail (68px) */
 @media (min-width: 992px) {
+  #cp-sidebar-mount {
+    flex: 0 0 auto;
+    width: 0;
+  }
+
   .navbar-vertical.navbar-expand-lg.cp-sidebar {
     position: fixed;
     top: 0;
@@ -21,9 +31,13 @@
     padding: 0;
   }
 
+  #cp-sidebar-mount ~ .page-wrapper,
   .navbar-vertical.navbar-expand-lg.cp-sidebar ~ .page-wrapper {
-    margin-inline-start: var(--cp-sidebar-width);
-    transition: margin-inline-start var(--cp-transition-base);
+    margin-inline-start: var(--cp-sidebar-width) !important;
+    width: calc(100% - var(--cp-sidebar-width)) !important;
+    max-width: none !important;
+    min-width: 0;
+    transition: margin-inline-start var(--cp-transition-base), width var(--cp-transition-base);
   }
 
   /* Collapsed Sidebar State */
@@ -31,8 +45,17 @@
     width: var(--cp-sidebar-collapsed-width);
   }
 
+  html[data-cp-sidebar="collapsed"] #cp-sidebar-mount ~ .page-wrapper,
   html[data-cp-sidebar="collapsed"] .navbar-vertical.navbar-expand-lg.cp-sidebar ~ .page-wrapper {
-    margin-inline-start: var(--cp-sidebar-collapsed-width);
+    margin-inline-start: var(--cp-sidebar-collapsed-width) !important;
+    width: calc(100% - var(--cp-sidebar-collapsed-width)) !important;
+  }
+
+  .page-wrapper .container-xl {
+    max-width: 1440px;
+    width: 100%;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 2.2vw, 1.75rem);
   }
 
   html[data-cp-sidebar="collapsed"] .cp-sidebar-brand-text,
@@ -68,6 +91,18 @@
 
 /* Tablet & Mobile (< 992px): Accessible Slide-Over Drawer */
 @media (max-width: 991.98px) {
+  #cp-sidebar-mount ~ .page-wrapper,
+  .page-wrapper {
+    margin-inline-start: 0 !important;
+    width: 100% !important;
+    min-width: 0;
+  }
+
+  .page-wrapper .container-xl {
+    max-width: 100%;
+    padding-inline: 1rem;
+  }
+
   .navbar-vertical.navbar-expand-lg.cp-sidebar {
     position: fixed;
     top: 0;
