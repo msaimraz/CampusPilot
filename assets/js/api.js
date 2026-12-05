@@ -21,9 +21,14 @@
     '/me': 'user-profile.json',
     '/dashboard': 'dashboard.json',
     '/courses': 'courses.json',
+    '/enrollment/proposals': 'courses.json',
     '/deadlines': 'radar.json',
     '/study-plans/current': 'planner.json',
     '/study-plans/replan': 'planner.json',
+    '/availability': 'planner.json',
+    '/documents': 'notebooks.json',
+    '/notes': 'notebooks.json',
+    '/notebooklm/status': 'health.json',
     '/chat': 'copilot.json',
     '/notebooks': 'notebooks.json',
     '/notebooks/detail': 'notebook-detail.json',
@@ -305,8 +310,10 @@
 
     // Documents
     listDocuments: (courseId) => request(`/documents${buildQuery({ course_id: courseId })}`),
+    getDocument: (docId) => request(`/documents/${encodeURIComponent(docId)}`),
     uploadDocument: (formData) => request('/documents', { method: 'POST', body: formData }),
     deleteDocument: (docId) => request(`/documents/${encodeURIComponent(docId)}`, { method: 'DELETE' }),
+    reprocessDocument: (docId) => request(`/documents/${encodeURIComponent(docId)}/reprocess`, { method: 'POST' }),
 
     // AI Assistant & Notes
     chat: (payload) => request('/chat', { method: 'POST', body: payload, readMockFile: true }),
@@ -326,22 +333,40 @@
     listNotes: (courseId) => request(`/notes${buildQuery({ course_id: courseId })}`),
     createNotes: (payload) => request('/notes', { method: 'POST', body: payload }),
 
-    // Deadlines & Study Planner
+    // Deadlines, Availability & Study Planner
     listDeadlines: (params) => request(`/deadlines${buildQuery(params)}`),
     createDeadline: (payload) => request('/deadlines', { method: 'POST', body: payload }),
     updateDeadline: (id, payload) => request(`/deadlines/${encodeURIComponent(id)}`, { method: 'PATCH', body: payload }),
     deleteDeadline: (id) => request(`/deadlines/${encodeURIComponent(id)}`, { method: 'DELETE' }),
+    getAvailability: () => request('/availability'),
+    putAvailability: (slots) => request('/availability', { method: 'PUT', body: { slots } }),
+    listStudyPlans: () => request('/study-plans'),
     getCurrentStudyPlan: () => request('/study-plans/current'),
     createStudyPlan: (payload) => request('/study-plans', { method: 'POST', body: payload || {} }),
     reviseStudyPlan: (planId, payload) => request(`/study-plans/${encodeURIComponent(planId)}/revise`, { method: 'POST', body: payload || {} }),
     updatePlanItem: (itemId, payload) => request(`/study-plans/items/${encodeURIComponent(itemId)}`, { method: 'PATCH', body: payload }),
 
-    // Enrollment & FAQs & NotebookLM
+    // Enrollment (Mock LMS) & FAQs & NotebookLM
     listSemesters: () => request('/semesters'),
     getCatalog: (semesterId) => request(`/catalog${buildQuery({ semester_id: semesterId })}`),
+    getEnrollmentRecommendations: (payload) => request('/enrollment/recommendations', { method: 'POST', body: payload || {} }),
+    listEnrollmentProposals: () => request('/enrollment/proposals'),
+    createEnrollmentProposal: (payload) => request('/enrollment/proposals', { method: 'POST', body: payload }),
+    getEnrollmentProposal: (proposalId) => request(`/enrollment/proposals/${encodeURIComponent(proposalId)}`),
+    replaceEnrollmentItems: (proposalId, items) => request(`/enrollment/proposals/${encodeURIComponent(proposalId)}/items`, { method: 'PUT', body: { items } }),
+    validateEnrollmentProposal: (proposalId) => request(`/enrollment/proposals/${encodeURIComponent(proposalId)}/validate`, { method: 'POST' }),
+    approveEnrollmentProposal: (proposalId) => request(`/enrollment/proposals/${encodeURIComponent(proposalId)}/approve`, { method: 'POST' }),
+    submitEnrollmentProposal: (proposalId, idempotencyKey) => request(`/enrollment/proposals/${encodeURIComponent(proposalId)}/submit`, {
+      method: 'POST',
+      headers: {
+        'Idempotency-Key': idempotencyKey || (global.crypto && typeof global.crypto.randomUUID === 'function' ? global.crypto.randomUUID() : `cp-${Date.now()}`),
+      },
+    }),
     listFaqs: (category) => request(`/faqs${buildQuery({ category })}`),
     askFaq: (question) => request('/faqs/ask', { method: 'POST', body: { question } }),
     getNotebookLmStatus: () => request('/notebooklm/status'),
+    syncCourseNotebook: (courseId) => request(`/courses/${encodeURIComponent(courseId)}/notebook/sync`, { method: 'POST' }),
+    generateNotebookAudioOverview: (courseId, focus) => request(`/courses/${encodeURIComponent(courseId)}/notebook/audio-overview${buildQuery({ focus })}`, { method: 'POST' }),
 
     // Unimplemented Backend Modules (return explicit 501 in live mode)
     getNotebooks: () => request('/notebooks'),

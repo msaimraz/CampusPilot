@@ -15,17 +15,15 @@ During read-only inspection of `https://backend-lms-gdgk.vercel.app`:
 
 - `GET /` returned `200 OK`: `{"name":"CampusPilot API","docs":"/docs","health":"/api/health"}`
 - `GET /api/health` returned `200 OK`:
-  - `database`: `"error: Could not connect to the database: failed to resolve host '#$LMS!@#$@aws-0-ap-northeast-1.pooler.supabase.com': [Errno 16] Device or resource busy"` *(previously `DATABASE_URL is not set`; currently failing DNS/URI parsing due to unescaped special characters in `DATABASE_URL` password)*
+  - `database`: `"ok"` (connected to Supabase PostgreSQL seeded demo dataset)
   - `storage_mode`: `"supabase"`
   - `embeddings`: `"off (keyword search)"`
   - `agent`: `{"name": "stub", "connected": false}`
   - `notebooklm`: `{"status": "not_configured", ...}`
   - `lms`: `{"connector": "mock", "label": "Simulated university registration (demo)"}`
-- Database-dependent `GET` routes (`/api/me`, `/api/dashboard`, `/api/courses`, `/api/deadlines`, `/api/study-plans/current`, `/api/documents`, `/api/conversations`, `/api/notes`, `/api/faqs`, `/api/semesters`) currently return **HTTP 503**:
-  ```json
-  { "error": { "code": "database_unavailable", "message": "Could not connect to the database: failed to resolve host '#$LMS!@#$@aws-0-ap-northeast-1.pooler.supabase.com': [Errno 16] Device or resource busy" } }
-  ```
-- `/api/notebooklm/status` returned `200 OK` with `{"status": "not_configured", ...}`.
+- Live database `GET` endpoints verified at `200 OK`: `/api/me`, `/api/dashboard`, `/api/courses`, `/api/deadlines`, `/api/availability`, `/api/documents` (`[]`), `/api/notes` (`[]`), `/api/enrollment/proposals` (`[]`), `/api/semesters`, `/api/faqs`.
+- `/api/study-plans/current` returns `404 {"error":{"code":"not_found","message":"Active study plan not found"}}` until a plan is generated for the seeded demo student.
+- `/api/notebooklm/status` returns `200 OK` with `{"status": "not_configured", ...}`.
 
 ---
 
@@ -113,3 +111,12 @@ The following Phase 01–04 provisional endpoints do **not** exist in the deploy
 - `/api/v1/learning/diagnostics` and `/api/v1/knowledge-map/graph` (no backend endpoints exist yet)
 - `/api/v1/privacy/controls`, `/api/v1/agents/activity`, `/api/v1/settings/preferences` (no backend endpoints exist yet)
 - `/api/v1/notifications` (no backend endpoint exists yet)
+
+---
+
+## 4. Public Demo Safety & Write-Isolation Limitations
+
+Per the OpenAPI specification (`"No login: every call acts as the seeded demo student"`), the deployed backend does not isolate sessions or writes per visitor:
+- **Read-Only First:** The frontend prioritizes read-only `GET` endpoints across `dashboard.html`, `courses.html`, `radar.html`, `planner.html`, `notebooks.html`, and `notebook.html`.
+- **Destructive Endpoints Disabled:** `DELETE /api/documents/{doc_id}` and `DELETE /api/deadlines/{deadline_id}` are exposed in `api.js` for completeness but intentionally omitted from public UI controls so visitors cannot delete shared seeded demo records.
+- **Recommended Backend Hardening:** Scope public mutations to resettable sandbox sessions or rate-limited demo tokens before enabling unrestricted public writes.

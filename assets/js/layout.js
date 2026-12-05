@@ -246,11 +246,21 @@
     $('[data-cp-mock-indicator]').toggleClass('d-none', !isMock);
   }
 
-  function hydrateDemoWorkspaceUser(session) {
+  function hydrateDemoWorkspaceUser(session, liveMe) {
     const Utils = global.CampusPilot.Utils;
     const user = session && session.user ? session.user : null;
-    const displayName = (user && user.user_metadata && user.user_metadata.display_name) || 'Demo Student';
-    const label = (user && user.email) || 'Public Demo Workspace';
+    const displayName = (liveMe && (liveMe.display_name || liveMe.full_name || liveMe.name)) ||
+      (user && user.user_metadata && user.user_metadata.display_name) ||
+      'Demo Student';
+    const label = (liveMe && (liveMe.email || liveMe.term || liveMe.activeTerm)) ||
+      (user && user.email) ||
+      'Public Demo Workspace';
+    const initials = displayName
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((part) => part[0].toUpperCase())
+      .join('') || 'DS';
 
     $('[data-cp-user-name]').each(function () {
       Utils.setSafeText(this, displayName);
@@ -259,8 +269,81 @@
       Utils.setSafeText(this, label);
     });
     $('[data-cp-user-initials]').each(function () {
-      Utils.setSafeText(this, 'DS');
+      Utils.setSafeText(this, initials);
     });
+  }
+
+  function renderModuleLoading(containerSelector, label) {
+    const container = document.querySelector(containerSelector);
+    if (!container) return;
+    const Utils = global.CampusPilot.Utils;
+    container.innerHTML = `
+      <div class="card cp-card cp-card-body d-flex flex-column gap-3" aria-busy="true" aria-label="${Utils.escapeHtml(label || 'Loading')}">
+        <div class="cp-skeleton cp-skeleton-title"></div>
+        <div class="cp-skeleton cp-skeleton-line"></div>
+        <div class="cp-skeleton cp-skeleton-line cp-skeleton-line-md"></div>
+      </div>
+    `;
+  }
+
+  function renderModuleError(containerSelector, options) {
+    const container = document.querySelector(containerSelector);
+    if (!container) return;
+    const Utils = global.CampusPilot.Utils;
+    const title = Utils.escapeHtml((options && options.title) || 'Backend Endpoint Unavailable');
+    const endpoint = Utils.escapeHtml((options && options.endpoint) || '/api');
+    const code = Utils.escapeHtml((options && options.code) || 'ERROR');
+    const message = Utils.escapeHtml((options && options.message) || 'Unable to fetch data from backend.');
+    const mockHref = Utils.escapeHtml((options && options.mockHref) || `${global.location.pathname}?mock=1`);
+
+    container.innerHTML = `
+      <div class="cp-error-state text-start cp-fade-in" role="alert">
+        <div class="d-flex align-items-start gap-3 flex-wrap">
+          <div class="cp-state-icon m-0 flex-shrink-0"><i class="ti ti-database-off" aria-hidden="true"></i></div>
+          <div class="flex-fill min-w-0">
+            <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2">
+              <h2 class="h3 mb-0">${title}</h2>
+              <span class="cp-status-pill cp-status-pill--danger">
+                <span class="cp-status-dot" aria-hidden="true"></span>
+                <span>${code}</span>
+              </span>
+            </div>
+            <p class="cp-text-secondary mb-3">
+              Endpoint <code class="cp-mono">${endpoint}</code> returned: <strong>${message}</strong>
+            </p>
+            <div class="d-flex flex-wrap gap-2">
+              <button type="button" class="cp-btn cp-btn-primary" data-cp-module-retry>
+                <i class="ti ti-refresh" aria-hidden="true"></i>
+                <span>Retry Request</span>
+              </button>
+              <a href="${mockHref}" class="cp-btn cp-btn-secondary">
+                <i class="ti ti-flask" aria-hidden="true"></i>
+                <span>Open Explicit Offline Preview (?mock=1)</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderModuleEmpty(containerSelector, options) {
+    const container = document.querySelector(containerSelector);
+    if (!container) return;
+    const Utils = global.CampusPilot.Utils;
+    const title = Utils.escapeHtml((options && options.title) || 'No records available');
+    const message = Utils.escapeHtml((options && options.message) || 'The backend returned an empty list for this workspace.');
+    container.innerHTML = `
+      <div class="cp-empty-state cp-fade-in">
+        <div class="cp-state-icon"><i class="ti ti-inbox" aria-hidden="true"></i></div>
+        <h2 class="h3 mb-2">${title}</h2>
+        <p class="cp-text-secondary mb-3">${message}</p>
+        <button type="button" class="cp-btn cp-btn-secondary" data-cp-module-retry>
+          <i class="ti ti-refresh" aria-hidden="true"></i>
+          <span>Refresh</span>
+        </button>
+      </div>
+    `;
   }
 
   function renderFoundationCard(containerSelector, options) {
@@ -345,37 +428,42 @@
     if (api && global.CampusPilot.UI) {
       const cfg = global.CampusPilot.Config;
       if (cfg.USE_MOCKS) {
-        const notifRes = await api.getNotifications();
-        const items = notifRes.ok && notifRes.data && Array.isArray(notifRes.data.notifications)
-          ? notifRes.data.notifications
-          : [];
-        global.CampusPilot.UI.renderNotifications(items);
+        api.getNotifications().then((notifRes) => {
+          const items = notifRes.ok && notifRes.data && Array.isArray(notifRes.data.notifications)
+            ? notifRes.data.notifications
+            : [];
+          global.CampusPilot.UI.renderNotifications(items);
+        });
       } else {
-        const healthRes = await api.health();
-        const items = [];
-        if (healthRes.ok && healthRes.data) {
-          if (typeof healthRes.data.database === 'string' && healthRes.data.database.startsWith('error:')) {
+        Promise.all([api.health(), api.getMe()]).then(([healthRes, meRes]) => {
+          if (meRes.ok && meRes.data) {
+            hydrateDemoWorkspaceUser(session, meRes.data);
+          }
+          const items = [];
+          if (healthRes.ok && healthRes.data) {
+            if (typeof healthRes.data.database === 'string' && healthRes.data.database.startsWith('error:')) {
+              items.push({
+                title: 'Backend Database Error',
+                message: healthRes.data.database,
+                read: false,
+              });
+            }
+            if (healthRes.data.agent && healthRes.data.agent.connected === false) {
+              items.push({
+                title: `AI Agent: ${healthRes.data.agent.name || 'stub'}`,
+                message: 'Live agent service is not yet connected on backend.',
+                read: true,
+              });
+            }
+          } else {
             items.push({
-              title: 'Backend Database Not Configured',
-              message: healthRes.data.database,
+              title: 'Backend Health Check Failed',
+              message: (healthRes.error && healthRes.error.message) || 'Unable to reach backend.',
               read: false,
             });
           }
-          if (healthRes.data.agent && healthRes.data.agent.connected === false) {
-            items.push({
-              title: `AI Agent: ${healthRes.data.agent.name || 'stub'}`,
-              message: 'Live agent service is not yet connected on backend.',
-              read: true,
-            });
-          }
-        } else {
-          items.push({
-            title: 'Backend Health Check Failed',
-            message: (healthRes.error && healthRes.error.message) || 'Unable to reach backend.',
-            read: false,
-          });
-        }
-        global.CampusPilot.UI.renderNotifications(items);
+          global.CampusPilot.UI.renderNotifications(items);
+        });
       }
     }
 
@@ -395,5 +483,8 @@
     setMobileDrawerOpen,
     highlightActiveNav,
     renderFoundationCard,
+    renderModuleLoading,
+    renderModuleError,
+    renderModuleEmpty,
   });
 })(window, window.jQuery);

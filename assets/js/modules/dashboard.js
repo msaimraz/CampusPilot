@@ -39,6 +39,11 @@
   };
 
   function getDisplayName() {
+    if (state.data && (state.data.student_name || state.data.display_name)) {
+      return state.data.student_name || state.data.display_name;
+    }
+    const domName = (document.querySelector('[data-cp-user-name]') || {}).textContent;
+    if (domName && domName.trim()) return domName.trim();
     const user = state.session && state.session.user;
     return (user && user.user_metadata && user.user_metadata.display_name) || 'Demo Student';
   }
@@ -490,9 +495,9 @@
       data: {
         labels: topics.map((t) => t.label),
         datasets: [{
-          label: 'Diagnostic Accuracy (%)',
+          label: (progress && progress.chartTitle) || 'Score (%)',
           data: topics.map((t) => t.accuracyPercent),
-          backgroundColor: topics.map((t) => (t.accuracyPercent < 60 ? '#F59E0B' : '#6366F1')),
+          backgroundColor: topics.map((t) => (t.accuracyPercent >= 20 ? '#F59E0B' : '#6366F1')),
           borderRadius: 6,
           barThickness: 18,
         }],
@@ -505,7 +510,7 @@
           legend: { display: false },
           tooltip: {
             callbacks: {
-              label: (ctx) => `${ctx.parsed.x}% diagnostic accuracy`,
+              label: (ctx) => `${ctx.parsed.x}%`,
             },
           },
         },
@@ -525,61 +530,124 @@
     });
   }
 
-  // Adapt either mock dashboard fixture or live FastAPI /api/dashboard response
-  function adaptDashboardPayload(raw) {
+  // Adapt either explicit mock fixture or live FastAPI /api/dashboard response
+  function computeWeeklyAvailabilityHours(slots) {
+    if (!Array.isArray(slots) || slots.length === 0) return '0h';
+    let totalMinutes = 0;
+    slots.forEach((s) => {
+      if (!s.start_time || !s.end_time) return;
+      const [sh, sm] = s.start_time.split(':').map(Number);
+      const [eh, em] = s.end_time.split(':').map(Number);
+      if (!Number.isNaN(sh) && !Number.isNaN(eh)) {
+        totalMinutes += Math.max(0, (eh * 60 + (em || 0)) - (sh * 60 + (sm || 0)));
+      }
+    });
+    const hrs = Math.round((totalMinutes / 60) * 10) / 10;
+    return `${hrs}h`;
+  }
+
+  function formatRelativeRemaining(dueIso) {
+    if (!dueIso) return 'Upcoming';
+    const diffMs = new Date(dueIso).getTime() - Date.now();
+    if (Number.isNaN(diffMs)) return 'Upcoming';
+    const days = Math.ceil(diffMs / 86400000);
+    if (days < 0) return `${Math.abs(days)}d ago`;
+    if (days === 0) return 'Due today';
+    if (days === 1) return '1 day left';
+    return `${days} days left`;
+  }
+
+  function adaptDashboardPayload(raw, availabilitySlots, healthData) {
     if (raw && raw.briefing && raw.overview) {
       return raw;
     }
+    const student = (raw && raw.student) || {};
     const courses = Array.isArray(raw && raw.courses) ? raw.courses : [];
-    const deadlines = Array.isArray(raw && raw.deadlines) ? raw.deadlines : [];
-    const planItems = Array.isArray(raw && raw.today_items) ? raw.today_items : [];
-    const doneCount = planItems.filter((i) => i.is_done).length;
+    const deadlines = Array.isArray(raw && raw.upcoming_deadlines)
+      ? raw.upcoming_deadlines
+      : (Array.isArray(raw && raw.deadlines) ? raw.deadlines : []);
+    const planItems = Array.isArray(raw && raw.today_schedule) ? raw.today_schedule : [];
+    const studyProgress = (raw && raw.study_progress) || { total: 0, done: 0, percent: 0 };
+    const availHours = computeWeeklyAvailabilityHours(availabilitySlots);
+
+    // Derive real deadline proximity alerts from actual upcoming_deadlines
+    const sortedDeadlines = deadlines.slice().sort((a, b) => new Date(a.due_at) - new Date(b.due_at));
+    const derivedAlerts = [];
+    for (let i = 0; i < sortedDeadlines.length - 1; i++) {
+      const curr = sortedDeadlines[i];
+      const next = sortedDeadlines[i + 1];
+      const gapHours = (new Date(next.due_at) - new Date(curr.due_at)) / 3600000;
+      if (!Number.isNaN(gapHours) && gapHours <= 48) {
+        derivedAlerts.push({
+          id: `proximity-${curr.assessment_id || i}`,
+          severity: gapHours <= 24 ? 'warning' : 'info',
+          courseCode: `${curr.course_code || 'COURSE'} / ${next.course_code || 'COURSE'}`,
+          description: `"${curr.title}" and "${next.title}" fall within ${Math.round(gapHours)} hours.`,
+          evidence: `Due ${global.CampusPilot.Utils.formatDateShort(curr.due_at)} and ${global.CampusPilot.Utils.formatDateShort(next.due_at)}.`,
+          recommendedAction: 'Start preparation ahead of the earlier assessment window.',
+        });
+      }
+    }
+
+    const nextDl = sortedDeadlines[0];
+    const agentConnected = healthData && healthData.agent && healthData.agent.connected;
 
     return {
-      term: (raw && raw.term) || 'Active Term',
+      student_name: student.full_name || 'Demo Student',
+      term: student.semester || 'Active Term',
       intelligenceState: {
-        state: 'completed',
-        label: 'Live Data Loaded',
-        detail: 'Retrieved from deployed FastAPI backend.',
+        state: agentConnected ? 'completed' : 'idle',
+        label: agentConnected ? 'Live Data Loaded' : 'Idle (Stub Agent)',
+        detail: `Database connected (${student.institution_name || 'Demo University'}). Agent: ${(healthData && healthData.agent && healthData.agent.name) || 'stub'}.`,
       },
       briefing: {
         greeting: 'Welcome back',
-        situation: `Loaded ${courses.length} course(s), ${deadlines.length} upcoming deadline(s), and ${planItems.length} study item(s) from the backend.`,
-        primaryIssue: deadlines[0]
-          ? `Next deliverable: ${deadlines[0].title}`
-          : 'No immediate deadline conflicts reported by backend.',
-        recommendedAction: 'Use AI Copilot or Smart Planner to organize upcoming study blocks.',
-        evidence: [],
+        situation: `${student.program_name || 'Program'} • ${student.semester || 'Current Term'} at ${student.institution_name || 'Demo University'}. Tracking ${courses.length} active course(s), ${deadlines.length} upcoming assessment(s), and ${availHours}/week availability.`,
+        primaryIssue: nextDl
+          ? `Next deliverable: ${nextDl.course_code || ''} ${nextDl.title} (${formatRelativeRemaining(nextDl.due_at)}, ${nextDl.weight_percent ?? 0}% weight).`
+          : 'No upcoming deadlines reported by backend.',
+        recommendedAction: planItems.length === 0
+          ? 'No active study plan scheduled for today. Use Smart Planner or Generate Study Plan to build sessions from your availability.'
+          : `${studyProgress.done} of ${studyProgress.total} scheduled study tasks completed.`,
+        evidence: sortedDeadlines.slice(0, 3).map((d) => ({
+          sourceTitle: `${d.course_code || 'COURSE'} — ${d.title}`,
+          locator: `${d.type || 'assessment'} • ${d.weight_percent ?? 0}% weight`,
+          excerpt: `Due ${global.CampusPilot.Utils.formatDateShort(d.due_at)} (source: ${d.source || 'lms'}).`,
+        })),
       },
       overview: {
-        activeCourses: { value: courses.length, caption: 'From /api/dashboard' },
+        activeCourses: { value: courses.length, caption: courses.map((c) => c.course_code).join(', ') || 'Enrolled' },
         upcomingDeadlines: { value: deadlines.length, caption: 'From /api/dashboard' },
-        diagnosticGaps: { value: 0, caption: 'No diagnostic gap endpoint yet' },
-        completedTasks: { completed: doneCount, total: planItems.length, caption: 'Study plan items' },
-        availableStudyHours: { value: '—', caption: 'Configure via /api/availability' },
+        diagnosticGaps: { value: derivedAlerts.length, caption: '48h deadline cluster alerts' },
+        completedTasks: { completed: studyProgress.done || 0, total: studyProgress.total || 0, caption: 'From /api/dashboard' },
+        availableStudyHours: { value: availHours, caption: 'Weekly availability slots' },
       },
-      radarAlerts: [],
+      radarAlerts: derivedAlerts,
       todaySchedule: planItems.map((it) => ({
-        id: it.id,
+        id: it.id || it.item_id,
         startTime: it.starts_at ? new Date(it.starts_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '',
         endTime: it.ends_at ? new Date(it.ends_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '',
         courseCode: it.course_code || 'STUDY',
         topic: it.title || it.topic || 'Study block',
         status: it.is_done ? 'completed' : 'scheduled',
       })),
-      upcomingDeadlines: deadlines.map((d) => ({
-        id: d.id,
+      upcomingDeadlines: sortedDeadlines.map((d) => ({
+        id: d.assessment_id || d.id,
         title: d.title,
         courseCode: d.course_code || 'COURSE',
         dueDate: d.due_at,
-        remainingLabel: d.type || 'deadline',
-        estimatedEffort: '—',
-        priority: 'medium',
+        remainingLabel: formatRelativeRemaining(d.due_at),
+        estimatedEffort: d.weight_percent != null ? `${d.weight_percent}% weight` : '—',
+        priority: (d.weight_percent >= 20 || d.type === 'midterm' || d.type === 'final') ? 'high' : (d.weight_percent >= 10 ? 'medium' : 'low'),
       })),
       progress: {
-        diagnosticNote: 'Live backend task completion status.',
-        diagnosticTopics: [],
-        weeklyTasks: { completed: doneCount, remaining: Math.max(0, planItems.length - doneCount) },
+        diagnosticNote: 'Assessment weight (%) across upcoming course deliverables (from /api/dashboard).',
+        chartTitle: 'Assessment Weight (%)',
+        diagnosticTopics: sortedDeadlines.map((d) => ({
+          label: `${d.course_code || ''} ${d.title}`.trim().slice(0, 26),
+          accuracyPercent: Number(d.weight_percent || 0),
+        })),
+        weeklyTasks: { completed: studyProgress.done || 0, remaining: Math.max(0, (studyProgress.total || 0) - (studyProgress.done || 0)) },
       },
     };
   }
@@ -840,9 +908,10 @@
     const cfg = global.CampusPilot.Config;
     const api = global.CampusPilot.API;
 
-    const [healthRes, dashRes] = await Promise.all([
+    const [healthRes, dashRes, availRes] = await Promise.all([
       api.health(),
       api.getDashboardSummary(),
+      api.getAvailability(),
     ]);
 
     state.health = healthRes.ok ? healthRes.data : null;
@@ -856,7 +925,8 @@
       return;
     }
 
-    const adapted = adaptDashboardPayload(dashRes.data);
+    const availSlots = availRes.ok && Array.isArray(availRes.data) ? availRes.data : [];
+    const adapted = adaptDashboardPayload(dashRes.data, availSlots, state.health);
     const hasData = adapted.briefing ||
       (adapted.upcomingDeadlines && adapted.upcomingDeadlines.length > 0) ||
       (adapted.todaySchedule && adapted.todaySchedule.length > 0);
