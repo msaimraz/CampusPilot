@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta http-equiv="X-UA-Compatible" content="ie=edge" />
     <title>CampusPilot — Intelligence without intrusion.</title>
-    <meta name="description" content="Privacy-first academic intelligence operating system for university students." />
+    <meta name="description" content="CampusPilot connects academic knowledge, learning intelligence and adaptive planning into one privacy-first workspace." />
     <link rel="icon" href="./assets/icons/favicon.svg" type="image/svg+xml" />
 
     <link rel="stylesheet" href="./assets/vendors/fonts/fonts.css" />
@@ -15,85 +15,671 @@
     <link rel="stylesheet" href="./assets/css/tokens.css" />
     <link rel="stylesheet" href="./assets/css/global.css" />
     <link rel="stylesheet" href="./assets/css/components.css" />
+    <link rel="stylesheet" href="./assets/css/landing.css" />
     <link rel="stylesheet" href="./assets/css/responsive.css" />
   </head>
-  <body data-cp-page="landing" class="cp-landing-hero">
+  <body data-cp-page="landing" class="cp-lp-body">
     <a href="#content" class="visually-hidden-focusable skip-link">Skip to main content</a>
     <script src="./assets/vendors/tabler/js/tabler-theme.min.js"></script>
 
-    <div class="page">
-      <header class="navbar navbar-expand-md cp-topbar d-print-none">
+    <!-- Section 01: Premium Sticky Navigation (No login/register buttons) -->
+    <header class="navbar navbar-expand-lg cp-lp-nav d-print-none" id="cp-lp-header">
+      <div class="container-xl py-2">
+        <a href="./index.html" class="cp-brand">
+          <img src="./assets/icons/campuspilot-mark.svg" width="32" height="32" alt="CampusPilot" />
+          <span>CampusPilot</span>
+        </a>
+
+        <button
+          class="cp-icon-btn d-lg-none"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#cp-lp-nav-collapse"
+          aria-controls="cp-lp-nav-collapse"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <i class="ti ti-menu-2" aria-hidden="true"></i>
+        </button>
+
+        <div class="collapse navbar-collapse" id="cp-lp-nav-collapse">
+          <nav class="navbar-nav mx-lg-auto gap-1 py-2 py-lg-0" aria-label="Primary">
+            <a class="cp-lp-nav-link" href="#features">Features</a>
+            <a class="cp-lp-nav-link" href="#how-it-works">How it works</a>
+            <a class="cp-lp-nav-link" href="#intelligence">AI Intelligence</a>
+            <a class="cp-lp-nav-link" href="#security">Security</a>
+            <a class="cp-lp-nav-link" href="#technology">Technology</a>
+          </nav>
+          <div class="d-flex align-items-center gap-2 pt-2 pt-lg-0">
+            <button
+              type="button"
+              class="cp-icon-btn"
+              id="cp-lp-theme-toggle"
+              aria-label="Toggle color theme"
+              title="Toggle light/dark theme"
+            >
+              <i class="ti ti-moon" data-cp-theme-icon="moon" aria-hidden="true"></i>
+              <i class="ti ti-sun d-none" data-cp-theme-icon="sun" aria-hidden="true"></i>
+            </button>
+            <a href="./dashboard.html" class="cp-btn cp-btn-primary">
+              <span>Launch Demo</span>
+              <i class="ti ti-arrow-right" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="content">
+      <!-- Section 02: Hero -->
+      <section class="cp-lp-section-hero cp-lp-grid-bg">
         <div class="container-xl">
-          <a href="./index.html" class="cp-brand">
-            <img src="./assets/icons/campuspilot-mark.svg" width="32" height="32" alt="CampusPilot" />
-            <span>CampusPilot</span>
-          </a>
-
-          <div class="navbar-nav flex-row ms-auto align-items-center gap-2">
-            <a href="./design-system.html" class="cp-btn cp-btn-ghost cp-btn-sm">Design System</a>
-            <a href="./login.html" class="cp-btn cp-btn-ghost">Sign in</a>
-            <a href="./register.html" class="cp-btn cp-btn-primary">Get Started</a>
-          </div>
-        </div>
-      </header>
-
-      <main id="content" class="page-wrapper">
-        <div class="page-body">
-          <div class="container-xl py-5">
-            <div class="row align-items-center g-5">
-              <div class="col-lg-6">
-                <span class="cp-privacy-pill mb-3 cp-hero-animate">
+          <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+              <div class="d-flex flex-wrap align-items-center gap-2 mb-3 cp-hero-animate">
+                <span class="cp-privacy-pill">
                   <i class="ti ti-shield-lock" aria-hidden="true"></i>
-                  <span>Privacy-First Academic Operating System</span>
+                  <span>Intelligence without intrusion.</span>
                 </span>
-                <h1 class="display-5 fw-bold mb-3 cp-hero-animate">
-                  Intelligence without intrusion.
-                </h1>
-                <p class="text-secondary fs-3 mb-4 cp-hero-animate">
-                  Understand course materials, detect deadline conflicts early, surface learning gaps,
-                  and adapt your study schedule &mdash; without surrendering your academic privacy.
-                </p>
-                <div class="btn-list cp-hero-animate">
-                  <a href="./dashboard.html" class="cp-btn cp-btn-primary cp-btn-lg">
-                    <i class="ti ti-layout-dashboard" aria-hidden="true"></i>
-                    <span>Open Workspace Shell</span>
-                  </a>
-                  <a href="./login.html" class="cp-btn cp-btn-secondary cp-btn-lg">
-                    <span>Student Sign In</span>
-                  </a>
-                </div>
-                <div class="mt-4 text-secondary small cp-hero-animate" id="cp-landing-status">
-                  Initializing CampusPilot environment...
-                </div>
+                <span class="cp-status-pill cp-status-pill--muted" id="cp-lp-backend-pill">
+                  <span class="cp-status-dot" aria-hidden="true"></span>
+                  <span>Checking backend...</span>
+                </span>
               </div>
 
-              <div class="col-lg-6 cp-hero-animate">
-                <div class="card cp-card p-3">
-                  <img
-                    src="./assets/images/academic-grid.svg"
-                    class="img-fluid rounded"
-                    alt="CampusPilot academic intelligence workspace preview"
-                  />
+              <h1 class="cp-lp-hero-title mb-3 cp-hero-animate">
+                University life is complicated. Your intelligence shouldn&apos;t be.
+              </h1>
+              <p class="cp-lp-hero-subtitle mb-4 cp-hero-animate">
+                CampusPilot connects academic knowledge, learning intelligence and adaptive planning into one privacy-first workspace.
+              </p>
+
+              <div class="d-flex flex-wrap align-items-center gap-3 mb-3 cp-hero-animate">
+                <a href="./dashboard.html" class="cp-btn cp-btn-primary cp-btn-lg">
+                  <i class="ti ti-layout-dashboard" aria-hidden="true"></i>
+                  <span>Explore Live Demo</span>
+                </a>
+                <a href="#how-it-works" class="cp-btn cp-btn-secondary cp-btn-lg">
+                  <span>Discover How It Works</span>
+                </a>
+              </div>
+
+              <div class="small cp-text-muted d-flex align-items-center gap-2 cp-hero-animate">
+                <i class="ti ti-circle-check text-success" aria-hidden="true"></i>
+                <span>No account required &mdash; direct access to the public demo workspace.</span>
+              </div>
+            </div>
+
+            <!-- Hero Product Preview mirroring Mission Control -->
+            <div class="col-lg-6 cp-hero-animate">
+              <div class="cp-lp-browser">
+                <div class="cp-lp-browser-bar">
+                  <div class="cp-lp-dots" aria-hidden="true">
+                    <span class="cp-lp-dot"></span>
+                    <span class="cp-lp-dot"></span>
+                    <span class="cp-lp-dot"></span>
+                  </div>
+                  <span class="cp-lp-url-pill">campuspilot / dashboard.html</span>
+                  <span class="cp-status-pill cp-status-pill--info">Mission Control</span>
+                </div>
+                <div class="p-3 p-md-4 d-flex flex-column gap-3">
+                  <div class="card cp-card cp-briefing-hero p-3">
+                    <div class="d-flex align-items-center justify-content-between mb-2">
+                      <span class="cp-briefing-tag"><i class="ti ti-sparkles" aria-hidden="true"></i>Academic Briefing</span>
+                      <span class="cp-status-pill cp-status-pill--warning">Awaiting Review</span>
+                    </div>
+                    <div class="fw-semibold mb-1">Prioritize CS-201 Heap Drill before Dec 10 overlap</div>
+                    <div class="small cp-text-secondary">
+                      Two graded deliverables converge within 36 hours while binary-heap diagnostic accuracy is 48%.
+                    </div>
+                  </div>
+                  <div class="row g-2">
+                    <div class="col-4">
+                      <div class="card cp-card p-3">
+                        <div class="small cp-text-muted">Courses</div>
+                        <div class="h3 mb-0">4</div>
+                      </div>
+                    </div>
+                    <div class="col-4">
+                      <div class="card cp-card p-3">
+                        <div class="small cp-text-muted">Deadlines</div>
+                        <div class="h3 mb-0 text-warning">3</div>
+                      </div>
+                    </div>
+                    <div class="col-4">
+                      <div class="card cp-card p-3">
+                        <div class="small cp-text-muted">Study Free</div>
+                        <div class="h3 mb-0 text-info">14.5h</div>
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
         </div>
+      </section>
 
-        <footer class="footer footer-transparent d-print-none">
-          <div class="container-xl">
-            <div class="row align-items-center justify-content-between">
-              <div class="col-auto text-secondary small">
-                <strong>CampusPilot</strong> &mdash; Phase 01 Frontend Foundation
+      <!-- Section 03: Product Demonstration -->
+      <section class="cp-lp-section" id="demo-preview">
+        <div class="container-xl cp-reveal">
+          <div class="row align-items-end g-3 mb-4">
+            <div class="col-lg-8">
+              <div class="cp-lp-eyebrow"><i class="ti ti-device-desktop" aria-hidden="true"></i>Product Demonstration</div>
+              <h2 class="h1 mb-2">One coherent command center for your semester</h2>
+              <p class="cp-text-secondary mb-0">
+                Inspect how Mission Control brings together briefings, deadlines, course overview, Academic Radar, and Smart Planner.
+              </p>
+            </div>
+            <div class="col-lg-4 text-lg-end">
+              <ul class="nav cp-tabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#lp-demo-mission" type="button" role="tab">Mission Control</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link" data-bs-toggle="tab" data-bs-target="#lp-demo-radar" type="button" role="tab">Radar</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                  <button class="nav-link" data-bs-toggle="tab" data-bs-target="#lp-demo-planner" type="button" role="tab">Planner</button>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="cp-lp-browser">
+            <div class="cp-lp-browser-bar">
+              <div class="cp-lp-dots" aria-hidden="true">
+                <span class="cp-lp-dot"></span><span class="cp-lp-dot"></span><span class="cp-lp-dot"></span>
               </div>
-              <div class="col-auto">
-                <a href="./privacy.html" class="link-secondary small">Privacy Architecture</a>
+              <span class="cp-lp-url-pill">Preview Frame &bull; Synthetic Demo Workspace</span>
+              <a href="./dashboard.html" class="cp-btn cp-btn-primary cp-btn-sm">Open Interactive Demo</a>
+            </div>
+            <div class="tab-content p-4">
+              <div class="tab-pane fade show active" id="lp-demo-mission" role="tabpanel">
+                <div class="cp-bento-grid">
+                  <div class="cp-bento-7 card cp-card cp-card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                      <span class="fw-semibold">Academic Briefing &amp; Evidence</span>
+                      <span class="cp-status-pill cp-status-pill--primary">UI Implemented</span>
+                    </div>
+                    <p class="small cp-text-secondary mb-2">
+                      Surfaces the highest-impact academic bottleneck, supporting evidence citations, and proposal review modals without clutter.
+                    </p>
+                    <div class="cp-citation-card">
+                      <div class="small fw-semibold">Fall 2026 Syllabi &bull; Dec 10–11 Window</div>
+                      <div class="small cp-text-secondary">Lab 04 (CS-DEMO-201) and Problem Set 05 (MATH-DEMO-240) overlap within 36 hours.</div>
+                    </div>
+                  </div>
+                  <div class="cp-bento-5 card cp-card cp-card-body">
+                    <div class="fw-semibold mb-2">Learning Intelligence &amp; Deadlines</div>
+                    <div class="d-flex flex-column gap-2">
+                      <div class="cp-deadline-item d-flex justify-content-between align-items-center">
+                        <span class="small fw-medium">Lab 04: Shortest Path Routing</span>
+                        <span class="cp-status-pill cp-status-pill--danger">High</span>
+                      </div>
+                      <div class="cp-deadline-item d-flex justify-content-between align-items-center">
+                        <span class="small fw-medium">Problem Set 05: Eigenvalues</span>
+                        <span class="cp-status-pill cp-status-pill--warning">High</span>
+                      </div>
+                      <div class="cp-deadline-item d-flex justify-content-between align-items-center">
+                        <span class="small fw-medium">Wave Optics Pre-Lab</span>
+                        <span class="cp-status-pill cp-status-pill--muted">Medium</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="tab-pane fade" id="lp-demo-radar" role="tabpanel">
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <div class="cp-radar-item">
+                      <div class="d-flex justify-content-between mb-1">
+                        <span class="cp-course-code">CS-DEMO-201</span>
+                        <span class="cp-status-pill cp-status-pill--warning">Warning</span>
+                      </div>
+                      <div class="small fw-medium">Overlapping submission window detected</div>
+                      <div class="small cp-text-secondary">Backed by /api/deadlines schedule window analysis.</div>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="cp-radar-item">
+                      <div class="d-flex justify-content-between mb-1">
+                        <span class="cp-course-code">PHYS-DEMO-110</span>
+                        <span class="cp-status-pill cp-status-pill--info">Info</span>
+                      </div>
+                      <div class="small fw-medium">Pre-lab reading check ahead of Thursday lab</div>
+                      <div class="small cp-text-secondary">Recommended 35-minute evening preparation block.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="tab-pane fade" id="lp-demo-planner" role="tabpanel">
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <div class="cp-schedule-item">
+                      <div class="cp-schedule-time mb-1">09:30 &ndash; 10:45 &bull; MATH-DEMO-240</div>
+                      <div class="small fw-medium">Characteristic Polynomials &amp; Diagonalization</div>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <div class="cp-schedule-item">
+                      <div class="cp-schedule-time mb-1">14:00 &ndash; 15:30 &bull; CS-DEMO-201</div>
+                      <div class="small fw-medium">Dijkstra Binary-Heap Decrease-Key Drill</div>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
-        </footer>
-      </main>
-    </div>
+        </div>
+      </section>
+
+      <!-- Section 04: The Problem -->
+      <section class="cp-lp-section">
+        <div class="container-xl cp-reveal">
+          <div class="row g-5">
+            <div class="col-lg-5">
+              <div class="cp-lp-eyebrow"><i class="ti ti-layers-off" aria-hidden="true"></i>The Problem</div>
+              <h2 class="h1 mb-3">Why student workflows break down mid-semester</h2>
+              <p class="cp-text-secondary">
+                University students juggle disconnected syllabi, LMS announcements, static calendars, and generic AI chats that lack course context or privacy boundaries.
+              </p>
+            </div>
+            <div class="col-lg-7 d-flex flex-column gap-3">
+              <div class="cp-lp-problem-row">
+                <span class="cp-lp-num">01</span>
+                <div>
+                  <h3 class="h4 mb-1">Scattered learning materials</h3>
+                  <p class="small cp-text-secondary mb-0">Lecture slides, problem sets, and syllabi live across separate folders without unified search or grounding.</p>
+                </div>
+              </div>
+              <div class="cp-lp-problem-row">
+                <span class="cp-lp-num">02</span>
+                <div>
+                  <h3 class="h4 mb-1">Multiple academic deadlines</h3>
+                  <p class="small cp-text-secondary mb-0">Overlapping midterms, labs, and essays collide silently until the week they are due.</p>
+                </div>
+              </div>
+              <div class="cp-lp-problem-row">
+                <span class="cp-lp-num">03</span>
+                <div>
+                  <h3 class="h4 mb-1">Difficulty identifying learning gaps</h3>
+                  <p class="small cp-text-secondary mb-0">Students spend equal hours reviewing mastered topics instead of isolating weak concepts.</p>
+                </div>
+              </div>
+              <div class="cp-lp-problem-row">
+                <span class="cp-lp-num">04</span>
+                <div>
+                  <h3 class="h4 mb-1">Unrealistic study schedules</h3>
+                  <p class="small cp-text-secondary mb-0">Rigid calendar blocks break the moment a lab runs late or a new assessment is posted.</p>
+                </div>
+              </div>
+              <div class="cp-lp-problem-row">
+                <span class="cp-lp-num">05</span>
+                <div>
+                  <h3 class="h4 mb-1">Repetitive academic questions</h3>
+                  <p class="small cp-text-secondary mb-0">Course policies, syllabus dates, and foundational concepts get re-searched repeatedly across tabs.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 05: Core Capabilities (Asymmetric Bento Grid) -->
+      <section class="cp-lp-section" id="features">
+        <div class="container-xl cp-reveal">
+          <div class="mb-4">
+            <div class="cp-lp-eyebrow"><i class="ti ti-grid-dots" aria-hidden="true"></i>Core Capabilities</div>
+            <h2 class="h1 mb-2">Designed as an academic operating system</h2>
+            <p class="cp-text-secondary mb-0">Clear separation between implemented frontend workflows, backend API routes, and planned modules.</p>
+          </div>
+
+          <div class="cp-bento-grid">
+            <div class="cp-bento-6 card cp-card cp-card-body">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <h3 class="h4 mb-0">Academic Mission Control</h3>
+                <span class="cp-status-pill cp-status-pill--success">Implemented &bull; API-Wired</span>
+              </div>
+              <p class="small cp-text-secondary mb-0">
+                Centralized command screen combining academic briefings, overview counts, today&apos;s sessions, deadlines, and Chart.js progress tracking via <code class="cp-mono">/api/dashboard</code>.
+              </p>
+            </div>
+
+            <div class="cp-bento-6 card cp-card cp-card-body">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <h3 class="h4 mb-0">AI Academic Copilot</h3>
+                <span class="cp-status-pill cp-status-pill--info">API-Wired &bull; Stub Agent</span>
+              </div>
+              <p class="small cp-text-secondary mb-0">
+                Contextual right-side drawer integrated with <code class="cp-mono">POST /api/chat</code> across 5 modes (<code class="cp-mono">general</code>, <code class="cp-mono">assignment_help</code>, <code class="cp-mono">notes</code>, <code class="cp-mono">study_plan</code>, <code class="cp-mono">enrollment</code>).
+              </p>
+            </div>
+
+            <div class="cp-bento-4 card cp-card cp-card-body">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <h3 class="h4 mb-0">Academic Radar</h3>
+                <span class="cp-status-pill cp-status-pill--info">Deadlines API</span>
+              </div>
+              <p class="small cp-text-secondary mb-0">
+                Tracks upcoming assessments via <code class="cp-mono">/api/deadlines</code>; standalone conflict-scoring engine is planned.
+              </p>
+            </div>
+
+            <div class="cp-bento-4 card cp-card cp-card-body">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <h3 class="h4 mb-0">Smart Planner</h3>
+                <span class="cp-status-pill cp-status-pill--info">Planner API</span>
+              </div>
+              <p class="small cp-text-secondary mb-0">
+                Connects to <code class="cp-mono">/api/study-plans</code>, <code class="cp-mono">/api/availability</code>, and item completion updates.
+              </p>
+            </div>
+
+            <div class="cp-bento-4 card cp-card cp-card-body">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <h3 class="h4 mb-0">Academic Notebooks</h3>
+                <span class="cp-status-pill cp-status-pill--muted">Docs &amp; Notes API</span>
+              </div>
+              <p class="small cp-text-secondary mb-0">
+                Backends expose <code class="cp-mono">/api/documents</code> and <code class="cp-mono">/api/notes</code>; rich notebook UI is planned.
+              </p>
+            </div>
+
+            <div class="cp-bento-6 card cp-card cp-card-body">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <h3 class="h4 mb-0">Learning Diagnostics</h3>
+                <span class="cp-status-pill cp-status-pill--warning">Planned Module</span>
+              </div>
+              <p class="small cp-text-secondary mb-0">
+                Topic-level diagnostic accuracy charts are ready in the UI; dedicated backend diagnostic endpoints are planned.
+              </p>
+            </div>
+
+            <div class="cp-bento-6 card cp-card cp-card-body">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <h3 class="h4 mb-0">Privacy-First Intelligence</h3>
+                <span class="cp-status-pill cp-status-pill--success">Architecture Enforced</span>
+              </div>
+              <p class="small cp-text-secondary mb-0">
+                Zero direct client calls to Gemini or database services; all inference and storage sit behind FastAPI boundaries.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 06: How CampusPilot Works -->
+      <section class="cp-lp-section" id="how-it-works">
+        <div class="container-xl cp-reveal">
+          <div class="mb-4">
+            <div class="cp-lp-eyebrow"><i class="ti ti-route" aria-hidden="true"></i>Workflow</div>
+            <h2 class="h1 mb-2">How CampusPilot works</h2>
+          </div>
+
+          <div class="row g-3">
+            <div class="col-md-6 col-lg-3">
+              <div class="cp-lp-step">
+                <span class="cp-lp-num mb-3 d-inline-block">Step 01</span>
+                <h3 class="h4">Connect or add academic information</h3>
+                <p class="small cp-text-secondary mb-0">
+                  Submit courses, deadlines (<code class="cp-mono">/api/deadlines</code>), and course documents (<code class="cp-mono">/api/documents</code>) into the workspace.
+                </p>
+              </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+              <div class="cp-lp-step">
+                <span class="cp-lp-num mb-3 d-inline-block">Step 02</span>
+                <h3 class="h4">Understand approved learning material</h3>
+                <p class="small cp-text-secondary mb-0">
+                  Query the backend assistant (<code class="cp-mono">/api/chat</code>) and generate revision notes (<code class="cp-mono">/api/notes</code>) over approved materials.
+                </p>
+              </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+              <div class="cp-lp-step">
+                <span class="cp-lp-num mb-3 d-inline-block">Step 03</span>
+                <h3 class="h4">Identify academic priorities</h3>
+                <p class="small cp-text-secondary mb-0">
+                  Mission Control surfaces upcoming deliverables, remaining tasks, and priority alerts from backend records.
+                </p>
+              </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+              <div class="cp-lp-step">
+                <span class="cp-lp-num mb-3 d-inline-block">Step 04</span>
+                <h3 class="h4">Adapt study plans</h3>
+                <p class="small cp-text-secondary mb-0">
+                  Create or revise study blocks (<code class="cp-mono">/api/study-plans</code>) and check off completed sessions in real time.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 07: AI-Powered Academic Intelligence -->
+      <section class="cp-lp-section" id="intelligence">
+        <div class="container-xl cp-reveal">
+          <div class="row align-items-center g-4">
+            <div class="col-lg-6">
+              <div class="cp-lp-eyebrow"><i class="ti ti-sparkles" aria-hidden="true"></i>AI-Powered Intelligence</div>
+              <h2 class="h1 mb-3">Controlled academic AI mediated by FastAPI</h2>
+              <p class="cp-text-secondary mb-3">
+                Confirmed backend routes (<code class="cp-mono">POST /api/chat</code>, <code class="cp-mono">POST /api/notes</code>, <code class="cp-mono">POST /api/faqs/ask</code>) support structured academic modes:
+              </p>
+              <div class="d-flex flex-wrap gap-2 mb-3">
+                <span class="cp-status-pill cp-status-pill--primary">general</span>
+                <span class="cp-status-pill cp-status-pill--info">assignment_help</span>
+                <span class="cp-status-pill cp-status-pill--success">notes</span>
+                <span class="cp-status-pill cp-status-pill--warning">study_plan</span>
+                <span class="cp-status-pill cp-status-pill--muted">enrollment</span>
+              </div>
+              <div class="cp-alert-card cp-alert-card--warning">
+                <i class="ti ti-info-circle cp-alert-card-icon" aria-hidden="true"></i>
+                <div class="small">
+                  <strong>Live Backend Note:</strong> <code class="cp-mono">/api/health</code> currently reports
+                  <code class="cp-mono">agent: { name: "stub", connected: false }</code> until the AI agent service is enabled.
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-6">
+              <div class="card cp-card cp-card-body d-flex flex-column gap-3">
+                <div class="d-flex justify-content-between align-items-center border-bottom pb-2">
+                  <span class="fw-semibold small"><i class="ti ti-sparkles text-primary me-1" aria-hidden="true"></i>Copilot Contract Preview</span>
+                  <span class="cp-mono small cp-text-muted">POST /api/chat</span>
+                </div>
+                <div class="cp-copilot-bubble cp-copilot-bubble--user">
+                  <div class="small fw-semibold cp-text-muted mb-1">Student (assignment_help)</div>
+                  <div>Break down the decrease-key step in Dijkstra&apos;s algorithm for Lab 04.</div>
+                </div>
+                <div class="cp-copilot-bubble cp-copilot-bubble--system">
+                  <div class="small fw-semibold cp-text-muted mb-1">Backend Response (Sanitized Plain Text)</div>
+                  <div>Responses and citations returned from FastAPI are escaped and rendered safely without raw HTML injection.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 08: Academic Radar & Smart Planner -->
+      <section class="cp-lp-section">
+        <div class="container-xl cp-reveal">
+          <div class="mb-4">
+            <div class="cp-lp-eyebrow"><i class="ti ti-calendar-stats" aria-hidden="true"></i>Radar &amp; Smart Planner</div>
+            <h2 class="h1 mb-2">Turn deadline pressure into balanced study blocks</h2>
+            <p class="cp-text-secondary mb-0">
+              Adaptive plan creation and revision (<code class="cp-mono">POST /api/study-plans</code>, <code class="cp-mono">POST /api/study-plans/{plan_id}/revise</code>) are defined in the backend API contract (pending <code class="cp-mono">DATABASE_URL</code> configuration).
+            </p>
+          </div>
+
+          <div class="row g-3">
+            <div class="col-md-6">
+              <div class="card cp-card cp-card-body h-100">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <h3 class="h4 mb-0">Unbalanced Original Schedule</h3>
+                  <span class="cp-status-pill cp-status-pill--danger">36h Crunch</span>
+                </div>
+                <div class="cp-list-stack">
+                  <div class="cp-schedule-item">
+                    <div class="cp-schedule-time">Dec 10 &bull; 19:00&ndash;23:30</div>
+                    <div class="small fw-medium">CS-DEMO-201 Lab 04 (Last-minute rush)</div>
+                  </div>
+                  <div class="cp-schedule-item">
+                    <div class="cp-schedule-time">Dec 11 &bull; 09:00&ndash;15:00</div>
+                    <div class="small fw-medium">MATH-DEMO-240 Problem Set 05 (Back-to-back)</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="card cp-card cp-card-body h-100">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <h3 class="h4 mb-0">Proposed Revised Schedule (Concept)</h3>
+                  <span class="cp-status-pill cp-status-pill--success">Balanced</span>
+                </div>
+                <div class="cp-list-stack">
+                  <div class="cp-schedule-item">
+                    <div class="cp-schedule-time">Dec 06 &bull; 14:00&ndash;15:30</div>
+                    <div class="small fw-medium">CS-DEMO-201 Heap Decrease-Key Drill</div>
+                  </div>
+                  <div class="cp-schedule-item">
+                    <div class="cp-schedule-time">Dec 07 &amp; 08 &bull; 18:00&ndash;19:00</div>
+                    <div class="small fw-medium">MATH-DEMO-240 Split Proof Sessions</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 09: Privacy and Security -->
+      <section class="cp-lp-section" id="security">
+        <div class="container-xl cp-reveal">
+          <div class="mb-4">
+            <div class="cp-lp-eyebrow"><i class="ti ti-shield-lock" aria-hidden="true"></i>Privacy &amp; Security Architecture</div>
+            <h2 class="h1 mb-2">Strict separation between student workspace and AI</h2>
+            <p class="cp-text-secondary mb-0">
+              Architectural design requirement: AI services never receive client credentials, database connection strings, or unrestricted database access.
+            </p>
+          </div>
+
+          <div class="row g-3 align-items-stretch">
+            <div class="col-md-4">
+              <div class="cp-lp-arch-box">
+                <div class="cp-state-icon"><i class="ti ti-browser" aria-hidden="true"></i></div>
+                <h3 class="h4">1. Frontend Client</h3>
+                <p class="small cp-text-secondary mb-0">
+                  Static HTML/JS communicates exclusively with FastAPI over CORS REST. Contains zero AI keys or DB credentials.
+                </p>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="cp-lp-arch-box cp-lp-arch-box--accent">
+                <div class="cp-state-icon"><i class="ti ti-server" aria-hidden="true"></i></div>
+                <h3 class="h4">2. FastAPI Gateway</h3>
+                <p class="small cp-text-secondary mb-0">
+                  Validates schemas (Pydantic), isolates demo/student context, and mediates every database or AI call.
+                </p>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="cp-lp-arch-box">
+                <div class="cp-state-icon"><i class="ti ti-database" aria-hidden="true"></i></div>
+                <h3 class="h4">3. Controlled DB &amp; AI</h3>
+                <p class="small cp-text-secondary mb-0">
+                  Supabase PostgreSQL and controlled AI services remain server-side behind FastAPI endpoints.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 10: Technology -->
+      <section class="cp-lp-section" id="technology">
+        <div class="container-xl cp-reveal">
+          <div class="mb-4">
+            <div class="cp-lp-eyebrow"><i class="ti ti-code" aria-hidden="true"></i>Technology Stack</div>
+            <h2 class="h1 mb-2">Built with lean, verifiable web and cloud tools</h2>
+          </div>
+
+          <div class="row g-3">
+            <div class="col-6 col-md-3">
+              <div class="card cp-card cp-card-body">
+                <div class="fw-semibold">HTML5 / CSS3 / ES6+</div>
+                <div class="small cp-text-secondary">Zero-build modular frontend</div>
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="card cp-card cp-card-body">
+                <div class="fw-semibold">Tabler &amp; Chart.js</div>
+                <div class="small cp-text-secondary">UI kit &amp; diagnostic charts</div>
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="card cp-card cp-card-body">
+                <div class="fw-semibold">FastAPI &amp; Vercel</div>
+                <div class="small cp-text-secondary">REST API &amp; OpenAPI 3.1</div>
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="card cp-card cp-card-body">
+                <div class="fw-semibold">Supabase &amp; Gemini</div>
+                <div class="small cp-text-secondary">Server-side DB &amp; AI layer</div>
+              </div>
+            </div>
+          </div>
+          <div class="mt-3 small cp-text-muted">
+            Note: NotebookLM Enterprise integration endpoints exist in the backend API but currently report <code class="cp-mono">not_configured</code> in <code class="cp-mono">/api/health</code>.
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 11: Final CTA -->
+      <section class="cp-lp-section cp-lp-grid-bg">
+        <div class="container-xl text-center cp-reveal">
+          <h2 class="display-6 fw-bold mb-3">Your academic journey, reimagined.</h2>
+          <p class="cp-text-secondary mx-auto mb-4">
+            Open Mission Control immediately &mdash; no sign-up or account setup required.
+          </p>
+          <a href="./dashboard.html" class="cp-btn cp-btn-primary cp-btn-lg">
+            <span>Launch CampusPilot Demo</span>
+            <i class="ti ti-arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Section 12: Footer -->
+    <footer class="footer footer-transparent border-top py-4 d-print-none">
+      <div class="container-xl">
+        <div class="row g-4 align-items-center justify-content-between">
+          <div class="col-md-6">
+            <div class="d-flex align-items-center gap-2 mb-1">
+              <img src="./assets/icons/campuspilot-mark.svg" width="24" height="24" alt="CampusPilot" />
+              <strong>CampusPilot</strong>
+              <span class="cp-text-muted small">&mdash; Intelligence without intrusion.</span>
+            </div>
+            <div class="small cp-text-muted">
+              Six-person buildathon project: Frontend (2), Backend (2), and AI Agents (2). Public MVP Demo.
+            </div>
+          </div>
+          <div class="col-md-6 text-md-end">
+            <ul class="list-inline list-inline-dots mb-0 small">
+              <li class="list-inline-item"><a href="#features" class="link-secondary">Features</a></li>
+              <li class="list-inline-item"><a href="#how-it-works" class="link-secondary">How it works</a></li>
+              <li class="list-inline-item"><a href="#security" class="link-secondary">Security</a></li>
+              <li class="list-inline-item"><a href="./dashboard.html" class="link-secondary">Launch Demo</a></li>
+              <li class="list-inline-item"><a href="https://backend-lms-gdgk.vercel.app/docs" target="_blank" rel="noopener noreferrer" class="link-secondary">Backend Docs</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
 
     <script src="./assets/vendors/jquery/jquery.min.js"></script>
     <script src="./assets/vendors/tabler/js/tabler.min.js"></script>
@@ -106,4 +692,3 @@
     <script src="./assets/js/modules/landing.js"></script>
   </body>
 </html>
-

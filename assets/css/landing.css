@@ -1,0 +1,220 @@
+/* ==========================================================================
+   CampusPilot Public Landing Page Styles
+   ========================================================================== */
+
+.cp-lp-body {
+  background-color: var(--cp-bg-canvas);
+  color: var(--cp-text-primary);
+  overflow-x: clip;
+}
+
+/* Subtle architectural dot/grid backdrop */
+.cp-lp-grid-bg {
+  position: relative;
+  background-image:
+    radial-gradient(ellipse 75% 45% at 50% -12%, rgba(99, 102, 241, 0.16), transparent 70%),
+    linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+  background-size: 100% 100%, 48px 48px, 48px 48px;
+}
+
+/* Sticky Section 01 Navigation */
+.cp-lp-nav {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  background-color: rgba(9, 14, 26, 0.78);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid transparent;
+  transition: background-color var(--cp-transition-base), border-color var(--cp-transition-base);
+}
+
+.cp-lp-nav.is-scrolled {
+  background-color: rgba(9, 14, 26, 0.94);
+  border-bottom-color: var(--cp-border-color);
+}
+
+[data-bs-theme="light"] .cp-lp-nav {
+  background-color: rgba(248, 250, 252, 0.85);
+}
+
+[data-bs-theme="light"] .cp-lp-nav.is-scrolled {
+  background-color: rgba(248, 250, 252, 0.96);
+}
+
+.cp-lp-nav-link {
+  color: var(--cp-text-secondary);
+  font-size: var(--cp-text-sm);
+  font-weight: 500;
+  text-decoration: none;
+  padding: 0.4rem 0.65rem;
+  border-radius: var(--cp-radius-sm);
+  transition: color var(--cp-transition-fast), background-color var(--cp-transition-fast);
+}
+
+.cp-lp-nav-link:hover {
+  color: var(--cp-text-primary);
+  background-color: var(--cp-bg-surface-secondary);
+}
+
+/* Section Rhythm */
+.cp-lp-section {
+  padding: 5.25rem 0;
+  border-top: 1px solid var(--cp-border-color);
+}
+
+.cp-lp-section-hero {
+  padding: 4.5rem 0 5rem;
+}
+
+.cp-lp-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--cp-info);
+  margin-bottom: 0.75rem;
+}
+
+.cp-lp-hero-title {
+  font-family: var(--cp-font-heading);
+  font-size: clamp(2.15rem, 4.4vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--cp-text-primary);
+}
+
+.cp-lp-hero-subtitle {
+  font-size: clamp(1rem, 1.5vw, 1.1875rem);
+  line-height: 1.6;
+  color: var(--cp-text-secondary);
+  max-width: 40rem;
+}
+
+/* Browser Product Frame */
+.cp-lp-browser {
+  border-radius: var(--cp-radius-lg);
+  border: 1px solid var(--cp-border-strong);
+  background-color: var(--cp-bg-surface);
+  box-shadow: var(--cp-shadow-md);
+  overflow: hidden;
+}
+
+.cp-lp-browser-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 1rem;
+  background-color: var(--cp-bg-sidebar);
+  border-bottom: 1px solid var(--cp-border-color);
+}
+
+.cp-lp-dots {
+  display: inline-flex;
+  gap: 0.4rem;
+}
+
+.cp-lp-dot {
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 50%;
+  background-color: var(--cp-border-strong);
+}
+
+.cp-lp-url-pill {
+  padding: 0.2rem 0.75rem;
+  border-radius: var(--cp-radius-pill);
+  background-color: var(--cp-bg-surface-secondary);
+  border: 1px solid var(--cp-border-color);
+  font-family: var(--cp-font-mono);
+  font-size: 0.7rem;
+  color: var(--cp-text-secondary);
+}
+
+/* Editorial Problem List */
+.cp-lp-problem-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.15rem 1.25rem;
+  border-radius: var(--cp-radius-md);
+  border: 1px solid var(--cp-border-color);
+  background-color: var(--cp-bg-surface);
+  transition: border-color var(--cp-transition-fast);
+}
+
+.cp-lp-problem-row:hover {
+  border-color: var(--cp-border-strong);
+}
+
+.cp-lp-num {
+  font-family: var(--cp-font-mono);
+  font-size: var(--cp-text-xs);
+  font-weight: 600;
+  color: var(--cp-primary);
+  padding: 0.25rem 0.5rem;
+  border-radius: var(--cp-radius-sm);
+  background-color: var(--cp-primary-soft);
+  flex-shrink: 0;
+}
+
+/* Workflow Step Card */
+.cp-lp-step {
+  position: relative;
+  padding: 1.5rem;
+  border-radius: var(--cp-radius-lg);
+  border: 1px solid var(--cp-border-color);
+  background-color: var(--cp-bg-surface);
+  height: 100%;
+}
+
+/* Architecture Flow */
+.cp-lp-arch-box {
+  padding: 1.25rem;
+  border-radius: var(--cp-radius-md);
+  border: 1px solid var(--cp-border-color);
+  background-color: var(--cp-bg-surface);
+  text-align: center;
+  height: 100%;
+}
+
+.cp-lp-arch-box--accent {
+  border-color: rgba(99, 102, 241, 0.45);
+  background-color: rgba(99, 102, 241, 0.08);
+}
+
+/* Scroll Reveal */
+.cp-reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 420ms var(--cp-ease), transform 420ms var(--cp-ease);
+}
+
+.cp-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cp-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .cp-lp-section {
+    padding: 3.5rem 0;
+  }
+
+  .cp-lp-section-hero {
+    padding: 3rem 0 3.5rem;
+  }
+}
+

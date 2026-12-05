@@ -79,15 +79,21 @@ npx --yes serve -l 5500 .
 
 ---
 
-## Configuration & Switching to Live FastAPI
+## Configuration & Live Backend Integration
 
 Edit `assets/js/config.js`:
 
-- `USE_MOCKS`: Set to `true` during frontend development to load `mocks/*.json`. Set to `false` to route requests to FastAPI.
-- `API_BASE_URL`: Base URL of the FastAPI service (default `http://127.0.0.1:8000`).
-- `SUPABASE_URL` / `SUPABASE_PUBLISHABLE_KEY`: Replace placeholders with your Supabase project URL and **publishable (anon)** key.
+- `API_BASE_URL`: Set to `https://backend-lms-gdgk.vercel.app` (with `API_PREFIX: '/api'`, confirmed via `/openapi.json`).
+- `USE_MOCKS`: Defaults to `false` (live backend mode). Append `?mock=1` to any page URL for an explicit offline synthetic UI preview.
+- **No Login Required:** Public MVP demo operates directly via the backend's seeded demo student context without client-side login or Supabase authentication.
 
-See [docs/api-contract.md](./docs/api-contract.md) for all provisional endpoint contracts.
+See [docs/api-contract.md](./docs/api-contract.md) for the confirmed endpoint inventory and current backend status.
+
+---
+
+## Static Deployment
+
+CampusPilot Frontend is a zero-build static web application. Deploy the repository root directly to any static host (Vercel, Netlify, Cloudflare Pages, or GitHub Pages) with no build command or output directory transformation needed. Ensure the backend CORS policy allows your deployed frontend origin.
 
 ---
 

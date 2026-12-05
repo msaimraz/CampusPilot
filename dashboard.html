@@ -32,7 +32,21 @@
               <div class="row g-2 align-items-center">
                 <div class="col">
                   <div class="page-pretitle">Workspace</div>
-                  <h2 class="page-title">Mission Control</h2>
+                  <h1 class="page-title h2 mb-0">Mission Control</h1>
+                </div>
+                <div class="col-auto ms-auto d-flex align-items-center flex-wrap gap-2">
+                  <div id="cp-intel-indicator-mount"></div>
+                  <div class="d-none" data-cp-mock-indicator>
+                    <select
+                      id="cp-dashboard-state-select"
+                      class="cp-select cp-btn-sm"
+                      aria-label="Preview dashboard state (dev only)"
+                    >
+                      <option value="loaded" selected>State: Loaded</option>
+                      <option value="empty">State: Empty</option>
+                      <option value="error">State: Error</option>
+                    </select>
+                  </div>
                 </div>
               </div>
             </div>
@@ -44,6 +58,7 @@
               <div id="cp-page-mount"></div>
             </div>
           </div>
+          <div id="cp-dashboard-modal-mount"></div>
         </main>
 
         <div id="cp-footer-mount"></div>
@@ -53,7 +68,6 @@
 
     <script src="./assets/vendors/jquery/jquery.min.js"></script>
     <script src="./assets/vendors/tabler/js/tabler.min.js"></script>
-    <script src="./assets/vendors/supabase/supabase.js"></script>
     <script src="./assets/vendors/chartjs/chart.umd.min.js"></script>
     <script src="./assets/js/config.js"></script>
     <script src="./assets/js/utils.js"></script>

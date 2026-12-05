@@ -4,9 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta http-equiv="X-UA-Compatible" content="ie=edge" />
-    <title>Sign In — CampusPilot</title>
+    <title>Public Demo Access — CampusPilot</title>
     <link rel="icon" href="./assets/icons/favicon.svg" type="image/svg+xml" />
-
     <link rel="stylesheet" href="./assets/vendors/fonts/fonts.css" />
     <link rel="stylesheet" href="./assets/vendors/tabler/css/tabler.min.css" />
     <link rel="stylesheet" href="./assets/vendors/tabler/css/tabler-themes.min.css" />
@@ -16,7 +15,7 @@
     <link rel="stylesheet" href="./assets/css/components.css" />
     <link rel="stylesheet" href="./assets/css/responsive.css" />
   </head>
-  <body data-cp-page="login" class="cp-auth-shell">
+  <body data-cp-page="demo-notice" class="cp-auth-shell">
     <a href="#content" class="visually-hidden-focusable skip-link">Skip to main content</a>
     <script src="./assets/vendors/tabler/js/tabler-theme.min.js"></script>
 
@@ -27,61 +26,21 @@
             <img src="./assets/icons/campuspilot-mark.svg" width="36" height="36" alt="CampusPilot" />
             <span class="fs-2">CampusPilot</span>
           </a>
-          <div class="text-secondary small mt-1">Intelligence without intrusion.</div>
+          <div class="cp-text-secondary small mt-1">Intelligence without intrusion.</div>
         </div>
 
-        <div class="card card-md cp-card">
-          <div class="card-body">
-            <h2 class="h2 text-center mb-3">Sign in to your workspace</h2>
-
-            <div class="cp-alert-card cp-alert-card--info mb-3 d-none small" id="cp-auth-notice" role="status"></div>
-            <div class="cp-alert-card cp-alert-card--danger mb-3 d-none small" id="cp-auth-error" role="alert"></div>
-
-            <form id="cp-login-form" autocomplete="on">
-              <div class="mb-3">
-                <label class="cp-form-label" for="cp-login-email">University email</label>
-                <input
-                  id="cp-login-email"
-                  type="email"
-                  class="cp-input"
-                  placeholder="student.demo@example.edu"
-                  value="student.demo@example.edu"
-                  required
-                />
-              </div>
-              <div class="mb-3">
-                <label class="cp-form-label" for="cp-login-password">Password</label>
-                <input
-                  id="cp-login-password"
-                  type="password"
-                  class="cp-input"
-                  placeholder="Enter password"
-                  value="demo-phase1-only"
-                  required
-                />
-              </div>
-              <div class="form-footer">
-                <button type="submit" class="cp-btn cp-btn-primary w-100">Sign in</button>
-              </div>
-            </form>
+        <div class="card cp-card cp-card-body text-center">
+          <div class="cp-state-icon"><i class="ti ti-sparkles" aria-hidden="true"></i></div>
+          <h1 class="h3 mb-2">No Account Required</h1>
+          <p class="cp-text-secondary small mb-4">
+            CampusPilot MVP is a publicly accessible demonstration using a seeded demo workspace. Sign-in and registration are disabled.
+          </p>
+          <div class="d-flex flex-column gap-2">
+            <a href="./dashboard.html" class="cp-btn cp-btn-primary w-100">Launch Live Demo</a>
+            <a href="./index.html" class="cp-btn cp-btn-secondary w-100">Back to Landing Page</a>
           </div>
-        </div>
-
-        <div class="text-center text-secondary mt-3">
-          New to CampusPilot? <a href="./register.html">Create an account</a>
         </div>
       </div>
     </main>
-
-    <script src="./assets/vendors/jquery/jquery.min.js"></script>
-    <script src="./assets/vendors/tabler/js/tabler.min.js"></script>
-    <script src="./assets/vendors/supabase/supabase.js"></script>
-    <script src="./assets/js/config.js"></script>
-    <script src="./assets/js/utils.js"></script>
-    <script src="./assets/js/ui.js"></script>
-    <script src="./assets/js/auth.js"></script>
-    <script src="./assets/js/api.js"></script>
-    <script src="./assets/js/modules/auth-pages.js"></script>
   </body>
 </html>
-

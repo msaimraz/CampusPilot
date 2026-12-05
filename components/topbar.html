@@ -20,9 +20,14 @@
           <span class="cp-breadcrumb-current" id="cp-topbar-breadcrumb-title">CampusPilot</span>
         </nav>
 
-        <span class="cp-mock-pill d-none d-sm-inline-flex" data-cp-mock-indicator>
+        <span class="cp-status-pill cp-status-pill--info d-none d-sm-inline-flex" title="Public MVP demo operates as seeded demo student without login">
+          <span class="cp-status-dot" aria-hidden="true"></span>
+          <span>Demo Workspace</span>
+        </span>
+
+        <span class="cp-mock-pill d-none" data-cp-mock-indicator>
           <i class="ti ti-flask" aria-hidden="true"></i>
-          <span>Mock Mode</span>
+          <span>Offline Mock Preview</span>
         </span>
       </div>
 
@@ -43,7 +48,7 @@
         <div class="cp-search-results d-none" id="cp-global-search-results" role="listbox" aria-label="Search results"></div>
       </div>
 
-      <!-- Right: Contextual AI Copilot, Notifications, Theme Toggle, Profile -->
+      <!-- Right: Contextual AI Copilot, Notifications, Theme Toggle, Demo Workspace Menu -->
       <div class="navbar-nav flex-row align-items-center gap-2">
         <button
           type="button"
@@ -74,10 +79,10 @@
           <div class="dropdown-menu dropdown-menu-end cp-dropdown-menu cp-notif-menu" aria-labelledby="cp-notif-toggle">
             <div class="d-flex align-items-center justify-content-between px-3 py-2 border-bottom">
               <span class="fw-semibold small">Notifications</span>
-              <button type="button" class="cp-btn cp-btn-ghost cp-btn-sm" id="cp-notif-mark-read">Mark all read</button>
+              <button type="button" class="cp-btn cp-btn-ghost cp-btn-sm" id="cp-notif-mark-read">Clear</button>
             </div>
             <div id="cp-notif-list">
-              <div class="p-3 small cp-text-secondary">Loading notifications...</div>
+              <div class="p-3 small cp-text-secondary">Checking workspace status...</div>
             </div>
           </div>
         </div>
@@ -100,28 +105,32 @@
             href="#"
             class="nav-link d-flex lh-1 text-reset p-0"
             data-bs-toggle="dropdown"
-            aria-label="Open student account menu"
+            aria-label="Open Demo Workspace menu"
           >
             <span class="avatar avatar-sm bg-primary-lt text-primary fw-semibold" data-cp-user-initials>DS</span>
             <div class="d-none d-xl-block ps-2">
               <div class="fw-medium small" data-cp-user-name>Demo Student</div>
-              <div class="small cp-text-muted" data-cp-user-email>student.demo@example.edu</div>
+              <div class="small cp-text-muted" data-cp-user-email>Public Demo Workspace</div>
             </div>
           </a>
           <div class="dropdown-menu dropdown-menu-end cp-dropdown-menu">
-            <a href="./onboarding.html" class="dropdown-item">
-              <i class="ti ti-sparkles me-2" aria-hidden="true"></i>Onboarding Setup
-            </a>
+            <div class="px-3 py-2 border-bottom">
+              <div class="small fw-semibold">Public MVP Demo</div>
+              <div class="small cp-text-muted">No login required</div>
+            </div>
             <a href="./privacy.html" class="dropdown-item">
               <i class="ti ti-shield-lock me-2" aria-hidden="true"></i>Privacy Shield
             </a>
             <a href="./settings.html" class="dropdown-item">
               <i class="ti ti-settings me-2" aria-hidden="true"></i>Settings
             </a>
+            <a href="https://backend-lms-gdgk.vercel.app/docs" target="_blank" rel="noopener noreferrer" class="dropdown-item">
+              <i class="ti ti-api me-2" aria-hidden="true"></i>Backend Swagger Docs
+            </a>
             <div class="dropdown-divider"></div>
-            <button type="button" class="dropdown-item text-danger" data-cp-signout>
-              <i class="ti ti-logout me-2" aria-hidden="true"></i>Logout
-            </button>
+            <a href="./index.html" class="dropdown-item">
+              <i class="ti ti-home me-2" aria-hidden="true"></i>Landing Page
+            </a>
           </div>
         </div>
       </div>

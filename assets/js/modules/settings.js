@@ -1,27 +1,17 @@
-/**
- * Settings & Preferences Module (settings.html)
- */
 (function (global, $) {
   'use strict';
-
   $(async function () {
     const layout = global.CampusPilot.Layout;
     const api = global.CampusPilot.API;
-
-    const session = await layout.initAppShell({ activePage: 'settings' });
-    if (!session) return;
-
+    await layout.initAppShell({ activePage: 'settings' });
     const response = await api.getSettings();
-
     layout.renderFoundationCard('#cp-page-mount', {
-      title: 'Workspace Settings Shell',
-      summary: 'Notification cadence, study intensity preferences, and appearance settings.',
-      endpoint: 'GET /api/v1/settings/preferences',
+      title: 'Workspace Settings',
+      summary: 'Theme and public demo workspace preferences.',
+      endpoint: 'Not in /openapi.json',
       isSynthetic: response.meta && response.meta.synthetic,
-      statusText: response.ok
-        ? 'Loaded synthetic user preferences'
-        : 'Unable to fetch user preferences',
+      isError: !response.ok,
+      statusText: response.ok ? 'Settings loaded' : (response.error && response.error.message) || 'Not implemented on backend',
     });
   });
 })(window, window.jQuery);
-

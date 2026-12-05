@@ -1,30 +1,17 @@
-/**
- * Privacy Vault & Consent Controls Module (privacy.html)
- */
 (function (global, $) {
   'use strict';
-
   $(async function () {
     const layout = global.CampusPilot.Layout;
     const api = global.CampusPilot.API;
-
-    const session = await layout.initAppShell({ activePage: 'privacy' });
-    if (!session) return;
-
+    await layout.initAppShell({ activePage: 'privacy' });
     const response = await api.getPrivacyControls();
-    const scopeCount = response.ok && response.data && Array.isArray(response.data.scopes)
-      ? response.data.scopes.length
-      : 0;
-
     layout.renderFoundationCard('#cp-page-mount', {
-      title: 'Privacy Vault & Governance Shell',
-      summary: 'Granular data-scope controls, zero-retention guarantees, and credential isolation posture.',
-      endpoint: 'GET /api/v1/privacy/controls',
+      title: 'Privacy Shield',
+      summary: 'Architectural separation between frontend, FastAPI backend, database, and AI services.',
+      endpoint: 'Not in /openapi.json',
       isSynthetic: response.meta && response.meta.synthetic,
-      statusText: response.ok
-        ? `Loaded ${scopeCount} synthetic privacy scope policies`
-        : 'Unable to fetch privacy controls',
+      isError: !response.ok,
+      statusText: response.ok ? 'Privacy controls loaded' : (response.error && response.error.message) || 'Not implemented on backend',
     });
   });
 })(window, window.jQuery);
-

@@ -1,28 +1,17 @@
-/**
- * Knowledge Map Module (knowledge-map.html)
- */
 (function (global, $) {
   'use strict';
-
   $(async function () {
     const layout = global.CampusPilot.Layout;
     const api = global.CampusPilot.API;
-
-    const session = await layout.initAppShell({ activePage: 'knowledge-map' });
-    if (!session) return;
-
+    await layout.initAppShell({ activePage: 'knowledge-map' });
     const response = await api.getKnowledgeMap();
-    const cytoReady = typeof global.cytoscape === 'function';
-
     layout.renderFoundationCard('#cp-page-mount', {
-      title: 'Interactive Knowledge Map Shell',
-      summary: 'Graph of cross-course concepts, prerequisites, and mastery links powered by Cytoscape.js.',
-      endpoint: 'GET /api/v1/knowledge-map/graph',
+      title: 'Knowledge Map',
+      summary: 'Concept relationship graph powered by Cytoscape.js.',
+      endpoint: 'Not in /openapi.json',
       isSynthetic: response.meta && response.meta.synthetic,
-      statusText: response.ok
-        ? `Mock graph loaded (Cytoscape.js ready: ${cytoReady})`
-        : 'Unable to fetch knowledge map graph',
+      isError: !response.ok,
+      statusText: response.ok ? 'Graph loaded' : (response.error && response.error.message) || 'Not implemented on backend',
     });
   });
 })(window, window.jQuery);
-

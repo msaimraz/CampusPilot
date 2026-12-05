@@ -60,6 +60,12 @@
   }
 }
 
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .cp-overview-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 /* Tablet & Mobile (< 992px): Accessible Slide-Over Drawer */
 @media (max-width: 991.98px) {
   .navbar-vertical.navbar-expand-lg.cp-sidebar {
@@ -112,6 +118,10 @@
     grid-column: span 6;
   }
 
+  .cp-overview-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .cp-graph-container {
     min-height: 300px;
   }
@@ -124,6 +134,10 @@
 @media (max-width: 575.98px) {
   .cp-bento-6 {
     grid-column: span 12;
+  }
+
+  .cp-overview-strip {
+    grid-template-columns: 1fr;
   }
 
   .page-header .page-title {

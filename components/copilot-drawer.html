@@ -18,7 +18,7 @@
     <div class="d-flex align-items-center gap-2">
       <span class="cp-status-pill cp-status-pill--muted" id="cp-copilot-connection-pill">
         <span class="cp-status-dot" aria-hidden="true"></span>
-        <span>Awaiting API</span>
+        <span>Checking...</span>
       </span>
       <button
         type="button"
@@ -32,20 +32,17 @@
   </div>
 
   <div class="cp-copilot-body">
-    <div class="cp-alert-card cp-alert-card--info" role="status">
-      <i class="ti ti-plug-connected-x cp-alert-card-icon" aria-hidden="true"></i>
-      <div class="small">
-        <strong>Development Shell:</strong>
-        <span class="cp-text-secondary">
-          Copilot UI is API-ready (<code class="cp-mono">POST /api/v1/copilot/query</code>) and does not fabricate AI answers locally.
-        </span>
+    <div class="cp-alert-card cp-alert-card--info" id="cp-copilot-status-banner" role="status">
+      <i class="ti ti-plug-connected cp-alert-card-icon" aria-hidden="true"></i>
+      <div class="small" id="cp-copilot-status-text">
+        Connected to <code class="cp-mono">POST /api/chat</code>. Checking live agent health...
       </div>
     </div>
 
     <div class="cp-copilot-messages" id="cp-copilot-messages" aria-live="polite"></div>
 
     <div class="cp-copilot-bubble cp-copilot-bubble--system d-none" id="cp-copilot-loading" aria-busy="true">
-      <div class="small cp-text-secondary mb-2">Contacting backend Copilot endpoint...</div>
+      <div class="small cp-text-secondary mb-2">Submitting query to FastAPI /api/chat...</div>
       <div class="d-flex flex-column gap-2">
         <div class="cp-skeleton cp-skeleton-line"></div>
         <div class="cp-skeleton cp-skeleton-line cp-skeleton-line-md"></div>
@@ -54,26 +51,30 @@
   </div>
 
   <div class="cp-copilot-footer">
-    <div class="d-flex flex-wrap gap-2 mb-2" aria-label="Suggested context prompts">
-      <button type="button" class="cp-copilot-prompt-chip" data-cp-copilot-chip="Summarize active context scope">
-        Context scope
-      </button>
-      <button type="button" class="cp-copilot-prompt-chip" data-cp-copilot-chip="Check backend Copilot readiness">
-        API readiness
-      </button>
-    </div>
-
     <form id="cp-copilot-form" class="d-flex flex-column gap-2">
+      <div class="d-flex align-items-center gap-2">
+        <label class="small cp-text-muted text-nowrap" for="cp-copilot-kind">Mode:</label>
+        <select id="cp-copilot-kind" class="cp-select cp-btn-sm" aria-label="Copilot request kind">
+          <option value="general" selected>General Academic</option>
+          <option value="assignment_help">Assignment Help</option>
+          <option value="notes">Revision Notes</option>
+          <option value="study_plan">Study Plan</option>
+          <option value="enrollment">Enrollment</option>
+        </select>
+      </div>
+
       <label class="visually-hidden" for="cp-copilot-input">Ask CampusPilot Copilot</label>
       <textarea
         id="cp-copilot-input"
         class="cp-input"
         rows="2"
-        placeholder="Send a scoped query via FastAPI backend..."
+        maxlength="4000"
+        placeholder="Ask an academic question via POST /api/chat..."
         required
       ></textarea>
+
       <div class="d-flex align-items-center justify-content-between gap-2">
-        <span class="small cp-text-muted">Server-mediated &bull; Zero credential forwarding</span>
+        <span class="small cp-text-muted">Server-mediated &bull; No client AI keys</span>
         <button type="submit" class="cp-btn cp-btn-primary cp-btn-sm" id="cp-copilot-send-btn">
           <i class="ti ti-send" aria-hidden="true"></i>
           <span>Send</span>
@@ -82,4 +83,3 @@
     </form>
   </div>
 </aside>
-

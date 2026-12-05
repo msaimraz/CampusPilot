@@ -2,12 +2,150 @@
   "ok": true,
   "data": {
     "term": "Fall 2026",
-    "summaryCards": [
-      { "id": "active-courses", "label": "Active Courses", "value": 4, "unit": "courses" },
-      { "id": "upcoming-deadlines", "label": "Deadlines (7d)", "value": 3, "unit": "items" },
-      { "id": "conflict-alerts", "label": "Conflict Alerts", "value": 1, "unit": "warning" },
-      { "id": "readiness-index", "label": "Study Readiness", "value": 78, "unit": "%" }
-    ]
+    "intelligenceState": {
+      "state": "awaiting_approval",
+      "label": "Awaiting Proposal Review",
+      "detail": "1 schedule adjustment proposal prepared from syllabus and diagnostic records."
+    },
+    "briefing": {
+      "greeting": "Good afternoon",
+      "situation": "You have 4 active courses, 3 deliverables due within 7 days, and 14.5 hours of open study capacity this week.",
+      "primaryIssue": "CS-DEMO-201 Lab 04 and MATH-DEMO-240 Problem Set 05 overlap inside a 36-hour submission window while your binary-heap diagnostic score sits at 48%.",
+      "recommendedAction": "Move 90 minutes of Graph Algorithms review to this afternoon and split Problem Set 05 across two evening blocks.",
+      "proposal": {
+        "id": "prop-demo-001",
+        "title": "Rebalance Lab 04 & Problem Set 05 Study Blocks",
+        "summary": "Allocates two focused blocks ahead of the overlapping Dec 10–11 submission window without exceeding your daily study target.",
+        "changes": [
+          "Insert 90m CS-DEMO-201 Decrease-Key & Dijkstra Drill today at 14:00",
+          "Split MATH-DEMO-240 Eigenvalue Proofs into two 60m blocks (Dec 07 & Dec 08)"
+        ]
+      },
+      "evidence": [
+        {
+          "id": "ev-001",
+          "sourceTitle": "CS-DEMO-201 Diagnostic Check #3 (Synthetic)",
+          "locator": "Topic: Binary Heap Decrease-Key",
+          "excerpt": "Recorded 11/23 correct on timed trace questions (48% diagnostic accuracy)."
+        },
+        {
+          "id": "ev-002",
+          "sourceTitle": "Fall 2026 Course Syllabi (Synthetic)",
+          "locator": "Dec 10 – Dec 11 Window",
+          "excerpt": "Lab 04 (CS-DEMO-201) due Dec 10 23:59; Problem Set 05 (MATH-DEMO-240) due Dec 11 17:00."
+        }
+      ]
+    },
+    "overview": {
+      "activeCourses": { "value": 4, "caption": "Enrolled this term" },
+      "upcomingDeadlines": { "value": 3, "caption": "Due within 7 days" },
+      "diagnosticGaps": { "value": 2, "caption": "Backed by quiz diagnostics" },
+      "completedTasks": { "completed": 9, "total": 12, "caption": "This week's plan" },
+      "availableStudyHours": { "value": "14.5h", "caption": "Unscheduled focus window" }
+    },
+    "radarAlerts": [
+      {
+        "id": "rad-001",
+        "severity": "warning",
+        "courseCode": "CS-DEMO-201",
+        "description": "Lab 04 overlaps with MATH-DEMO-240 Problem Set 05 within 36 hours.",
+        "evidence": "2 graded submissions due Dec 10–11; estimated combined effort 7.5h.",
+        "recommendedAction": "Start Lab 04 heap implementation today before Problem Set 05."
+      },
+      {
+        "id": "rad-002",
+        "severity": "danger",
+        "courseCode": "CS-DEMO-201",
+        "description": "Diagnostic gap detected in Dijkstra priority-queue edge relaxation.",
+        "evidence": "Diagnostic Check #3: 48% accuracy across 23 items.",
+        "recommendedAction": "Complete 3 worked trace problems in Academic Notebooks."
+      },
+      {
+        "id": "rad-003",
+        "severity": "info",
+        "courseCode": "PHYS-DEMO-110",
+        "description": "Pre-lab reading check scheduled before Thursday lab section.",
+        "evidence": "Syllabus Section 4.2 lists Wave Optics handout (12 pages).",
+        "recommendedAction": "Allocate 35 minutes on Wednesday evening."
+      }
+    ],
+    "todaySchedule": [
+      {
+        "id": "ses-001",
+        "startTime": "09:30",
+        "endTime": "10:45",
+        "courseCode": "MATH-DEMO-240",
+        "topic": "Characteristic Polynomials & Diagonalization",
+        "status": "completed"
+      },
+      {
+        "id": "ses-002",
+        "startTime": "14:00",
+        "endTime": "15:30",
+        "courseCode": "CS-DEMO-201",
+        "topic": "Dijkstra Binary-Heap Decrease-Key Drill",
+        "status": "scheduled"
+      },
+      {
+        "id": "ses-003",
+        "startTime": "17:00",
+        "endTime": "18:00",
+        "courseCode": "HIST-DEMO-105",
+        "topic": "Primary Source Synthesis Outline",
+        "status": "scheduled"
+      }
+    ],
+    "upcomingDeadlines": [
+      {
+        "id": "dl-001",
+        "title": "Lab 04: Shortest Path Routing",
+        "courseCode": "CS-DEMO-201",
+        "dueDate": "2026-12-10T23:59:00Z",
+        "remainingLabel": "5 days left",
+        "estimatedEffort": "4.5h",
+        "priority": "high"
+      },
+      {
+        "id": "dl-002",
+        "title": "Problem Set 05: Eigenvalues",
+        "courseCode": "MATH-DEMO-240",
+        "dueDate": "2026-12-11T17:00:00Z",
+        "remainingLabel": "6 days left",
+        "estimatedEffort": "3.0h",
+        "priority": "high"
+      },
+      {
+        "id": "dl-003",
+        "title": "Wave Optics Pre-Lab Worksheet",
+        "courseCode": "PHYS-DEMO-110",
+        "dueDate": "2026-12-12T13:00:00Z",
+        "remainingLabel": "7 days left",
+        "estimatedEffort": "1.0h",
+        "priority": "medium"
+      },
+      {
+        "id": "dl-004",
+        "title": "Archival Essay Draft Check-In",
+        "courseCode": "HIST-DEMO-105",
+        "dueDate": "2026-12-15T23:59:00Z",
+        "remainingLabel": "10 days left",
+        "estimatedEffort": "2.5h",
+        "priority": "low"
+      }
+    ],
+    "progress": {
+      "diagnosticNote": "Scores reflect recorded diagnostic quizzes only (synthetic fixture).",
+      "diagnosticTopics": [
+        { "label": "Graph Traversal", "accuracyPercent": 82 },
+        { "label": "Heap Decrease-Key", "accuracyPercent": 48 },
+        { "label": "Eigenvalues", "accuracyPercent": 74 },
+        { "label": "Wave Interference", "accuracyPercent": 69 }
+      ],
+      "weeklyTasks": {
+        "completed": 9,
+        "remaining": 3
+      }
+    }
   },
   "meta": {
     "synthetic": true,
@@ -17,4 +155,3 @@
   },
   "error": null
 }
-

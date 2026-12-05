@@ -1,176 +1,115 @@
-# CampusPilot API Contract (Frontend <-> FastAPI Backend)
+# CampusPilot API Contract (Confirmed Live Backend OpenAPI 3.1.0)
 
-> **Status:** Provisional Contract (Phase 01 Foundation)  
-> All endpoints, payloads, and status fields below are marked **PROVISIONAL** until confirmed jointly with the Backend and AI Agent teams.
+> **Deployed Backend:** `https://backend-lms-gdgk.vercel.app`  
+> **Swagger UI:** `https://backend-lms-gdgk.vercel.app/docs`  
+> **OpenAPI Spec:** `https://backend-lms-gdgk.vercel.app/openapi.json`  
+> **API Version:** `0.1.0`  
+> **Auth Model (MVP):** Public Demo — *No login: every call acts as the seeded demo student.*  
+> **CORS:** `Access-Control-Allow-Origin: *` confirmed on `GET /api/health` and `/`.
 
 ---
 
-## 1. Architecture & Security Boundaries
+## 1. Live Inspection Status (Observed)
 
-- **Frontend Origin:** Static HTML5 / ES6+ application (`CampusPilot.Config.API_BASE_URL` defaults to `http://127.0.0.1:8000` with prefix `/api/v1`).
-- **Authentication:** Managed by Supabase Auth in the browser using the **publishable (anon)** key only.
-- **Token Flow:** For authenticated backend routes, the frontend attaches:
-  ```http
-  Authorization: Bearer <supabase_access_token>
+During read-only inspection of `https://backend-lms-gdgk.vercel.app`:
+
+- `GET /` returned `200 OK`: `{"name":"CampusPilot API","docs":"/docs","health":"/api/health"}`
+- `GET /api/health` returned `200 OK`:
+  - `database`: `"error: DATABASE_URL is not set on the server"`
+  - `storage_mode`: `"supabase"`
+  - `embeddings`: `"off (keyword search)"`
+  - `agent`: `{"name": "stub", "connected": false}`
+  - `notebooklm`: `{"status": "not_configured", ...}`
+  - `lms`: `{"connector": "mock", "label": "Simulated university registration (demo)"}`
+- Database-dependent `GET` routes (`/api/me`, `/api/dashboard`, `/api/courses`, `/api/deadlines`, `/api/study-plans/current`, `/api/documents`, `/api/conversations`, `/api/notes`, `/api/faqs`, `/api/semesters`) currently return **HTTP 503**:
+  ```json
+  { "error": { "code": "database_not_configured", "message": "DATABASE_URL is not set on the server" } }
   ```
-- **Strict Isolation Rules:**
-  1. The frontend **never** calls Gemini or external AI providers directly.
-  2. The frontend **never** stores or forwards Supabase `service_role` keys, database credentials, or Gemini API keys.
-  3. All AI orchestration is mediated exclusively by the FastAPI backend and controlled AI services.
-  4. Any text returned from AI-assisted endpoints must be treated as untrusted plain text or strictly sanitized before DOM rendering.
+- `/api/notebooklm/status` returned `200 OK` with `{"status": "not_configured", ...}`.
 
 ---
 
-## 2. Standard Response Envelope
+## 2. Confirmed Endpoints Inventory
 
-All FastAPI endpoints and frontend mock files follow a uniform JSON envelope:
-
-```json
-{
-  "ok": true,
-  "data": {},
-  "meta": {
-    "synthetic": false,
-    "source": "live",
-    "requestId": "req_01J..."
-  },
-  "error": null
-}
-```
-
-### Error Envelope
-
-```json
-{
-  "ok": false,
-  "data": null,
-  "meta": {
-    "synthetic": false,
-    "source": "live",
-    "requestId": "req_01J..."
-  },
-  "error": {
-    "code": "UNAUTHORIZED",
-    "message": "Human-readable error description."
-  }
-}
-```
-
----
-
-## 3. Provisional Endpoints
-
-### Health & Session
-
-| Endpoint | Method | Auth | Status | Mock File |
-|---|---|---|---|---|
-| `/api/v1/health` | `GET` | Public | Provisional | `mocks/health.json` |
-| `/api/v1/auth/me` | `GET` | Bearer JWT | Provisional | `mocks/user-profile.json` |
-| `/api/v1/onboarding/status` | `GET` | Bearer JWT | Provisional | `mocks/onboarding.json` |
-| `/api/v1/onboarding/complete` | `POST` | Bearer JWT | Provisional | — |
-
-#### `GET /api/v1/auth/me` *(Provisional)*
-Returns authenticated student profile metadata (non-sensitive display attributes).
-
-```json
-{
-  "ok": true,
-  "data": {
-    "id": "uuid",
-    "displayName": "string",
-    "email": "string",
-    "institution": "string",
-    "activeTerm": "string",
-    "onboardingComplete": true
-  }
-}
-```
-
----
+Base URL: `https://backend-lms-gdgk.vercel.app` (prefix `/api`, **not** `/api/v1`).
 
 ### Dashboard & Academic Core
 
-| Endpoint | Method | Auth | Status | Mock File |
-|---|---|---|---|---|
-| `/api/v1/dashboard/summary` | `GET` | Bearer JWT | Provisional | `mocks/dashboard.json` |
-| `/api/v1/courses` | `GET` | Bearer JWT | Provisional | `mocks/courses.json` |
-| `/api/v1/courses` | `POST` | Bearer JWT | Provisional | — |
-| `/api/v1/notebooks` | `GET` | Bearer JWT | Provisional | `mocks/notebooks.json` |
-| `/api/v1/notebooks/detail?id={id}` | `GET` | Bearer JWT | Provisional | `mocks/notebook-detail.json` |
-| `/api/v1/notebooks/{id}/query` | `POST` | Bearer JWT | Provisional | — |
+| Endpoint | Method | Parameters / Body | Response Status Observed |
+|---|---|---|---|
+| `/api/health` | `GET` | None | `200 OK` |
+| `/api/me` | `GET` | None | `503` until `DATABASE_URL` set |
+| `/api/dashboard` | `GET` | None | `503` until `DATABASE_URL` set |
+| `/api/courses` | `GET` | `?include_past=bool` | `503` until `DATABASE_URL` set |
+| `/api/courses/{course_id}` | `GET` | `course_id` (UUID) | Requires `course_id` |
 
-#### `POST /api/v1/notebooks/{id}/query` *(Provisional)*
-Request body:
-```json
-{
-  "prompt": "Summarize the time complexity tradeoffs in Lecture 07.",
-  "sourceIds": ["src-001"]
-}
-```
-Response `data`:
-```json
-{
-  "answerPlainText": "Plain-text grounded answer.",
-  "citations": [
-    { "sourceId": "src-001", "page": 12, "excerpt": "Quoted plain text..." }
-  ]
-}
-```
+### Documents
 
----
+| Endpoint | Method | Parameters / Body | Notes |
+|---|---|---|---|
+| `/api/documents` | `GET` | `?course_id=uuid` | Lists uploaded documents |
+| `/api/documents` | `POST` | `multipart/form-data`: `course_id` (UUID, req), `file` (binary, req), `title` (opt) | Uploads document |
+| `/api/documents/{doc_id}` | `GET` | `doc_id` (UUID) | Fetches document metadata |
+| `/api/documents/{doc_id}` | `DELETE` | `doc_id` (UUID) | Deletes document (`204`) |
+| `/api/documents/{doc_id}/reprocess` | `POST` | `doc_id` (UUID) | Re-indexes document |
 
-### Radar, Planner, Learning & Knowledge Map
+### AI Assistant & Notes
 
-| Endpoint | Method | Auth | Status | Mock File |
-|---|---|---|---|---|
-| `/api/v1/radar/conflicts` | `GET` | Bearer JWT | Provisional | `mocks/radar.json` |
-| `/api/v1/planner/schedule` | `GET` | Bearer JWT | Provisional | `mocks/planner.json` |
-| `/api/v1/planner/replan` | `POST` | Bearer JWT | Provisional | — |
-| `/api/v1/learning/diagnostics` | `GET` | Bearer JWT | Provisional | `mocks/learning.json` |
-| `/api/v1/knowledge-map/graph` | `GET` | Bearer JWT | Provisional | `mocks/knowledge-map.json` |
+| Endpoint | Method | Request Schema | Notes |
+|---|---|---|---|
+| `/api/chat` | `POST` | `ChatRequest`: `{ message (1..4000, req), kind ("general" \| "assignment_help" \| "notes" \| "study_plan" \| "enrollment"), course_id?, assessment_id?, conversation_id? }` | Currently backed by `stub` agent (`connected: false`) per `/api/health` |
+| `/api/conversations` | `GET` | `?course_id=uuid` | Lists conversations |
+| `/api/conversations/{conv_id}` | `GET` | `conv_id` (UUID) | Fetches conversation messages |
+| `/api/notes` | `GET` | `?course_id=uuid` | Lists generated revision notes |
+| `/api/notes` | `POST` | `NoteRequest`: `{ course_id (UUID, req), topic (2..200, req) }` | Creates study notes |
 
----
+### Planner & Deadlines
 
-### Privacy, Agent Transparency & Settings
+| Endpoint | Method | Request Schema | Notes |
+|---|---|---|---|
+| `/api/deadlines` | `GET` | `?include_past=bool&course_id=uuid` | Lists deadlines |
+| `/api/deadlines` | `POST` | `DeadlineCreate`: `{ title (req), due_at (date-time, req), type?, course_id?, instructions?, weight_percent?, topics? }` | Creates deadline |
+| `/api/deadlines/{deadline_id}` | `PATCH` | `DeadlineUpdate` | Updates deadline |
+| `/api/deadlines/{deadline_id}` | `DELETE` | `deadline_id` (UUID) | Deletes deadline (`204`) |
+| `/api/availability` | `GET` | None | Fetches weekly availability slots |
+| `/api/availability` | `PUT` | `AvailabilityPut`: `{ slots: [{ day_of_week (0..6), start_time, end_time }] }` | Replaces weekly availability |
+| `/api/study-plans` | `GET` | None | Lists plan history |
+| `/api/study-plans` | `POST` | `StudyPlanRequest`: `{ starts_on?, ends_on?, block_minutes (30..180, default 60), notes? }` | Generates study plan |
+| `/api/study-plans/current` | `GET` | None | Fetches active study plan |
+| `/api/study-plans/{plan_id}/revise` | `POST` | `StudyPlanRequest` | Revises existing plan |
+| `/api/study-plans/items/{item_id}` | `PATCH` | `PlanItemUpdate`: `{ is_done?, starts_at?, ends_at? }` | Updates plan session item |
 
-| Endpoint | Method | Auth | Status | Mock File |
-|---|---|---|---|---|
-| `/api/v1/privacy/controls` | `GET` | Bearer JWT | Provisional | `mocks/privacy.json` |
-| `/api/v1/privacy/controls` | `PATCH` | Bearer JWT | Provisional | — |
-| `/api/v1/agents/activity` | `GET` | Bearer JWT | Provisional | `mocks/agent-activity.json` |
-| `/api/v1/settings/preferences` | `GET` | Bearer JWT | Provisional | `mocks/settings.json` |
-| `/api/v1/settings/preferences` | `PATCH` | Bearer JWT | Provisional | — |
-| `/api/v1/notifications` | `GET` | Bearer JWT | Provisional | `mocks/notifications.json` |
-| `/api/v1/copilot/query` | `POST` | Bearer JWT | Provisional | `mocks/copilot.json` |
+### Enrollment (Mock LMS Connector)
 
-#### `POST /api/v1/copilot/query` *(Provisional)*
-Request body:
-```json
-{
-  "page": "dashboard",
-  "contextLabel": "Mission Control",
-  "prompt": "Summarize active context scope"
-}
-```
-Response `data`:
-```json
-{
-  "connected": true,
-  "status": "ok",
-  "message": "Plain-text contextual response from controlled backend agent."
-}
-```
+| Endpoint | Method | Parameters / Body | Notes |
+|---|---|---|---|
+| `/api/semesters` | `GET` | None | Lists semesters |
+| `/api/catalog` | `GET` | `?semester_id=uuid` | Course catalog |
+| `/api/enrollment/recommendations` | `POST` | `RecommendationRequest`: `{ semester_id?, interests?, max_credits? }` | Enrollment recommendations |
+| `/api/enrollment/proposals` | `GET` / `POST` | `ProposalCreate` | Lists or creates enrollment proposals |
+| `/api/enrollment/proposals/{proposal_id}` | `GET` | `proposal_id` (UUID) | Fetches proposal |
+| `/api/enrollment/proposals/{proposal_id}/items` | `PUT` | `ProposalItemsPut` | Replaces proposal items |
+| `/api/enrollment/proposals/{proposal_id}/validate` | `POST` | `proposal_id` (UUID) | Validates proposal |
+| `/api/enrollment/proposals/{proposal_id}/approve` | `POST` | `proposal_id` (UUID) | Approves proposal |
+| `/api/enrollment/proposals/{proposal_id}/submit` | `POST` | Header `Idempotency-Key` | Submits to mock LMS |
+
+### FAQs & NotebookLM
+
+| Endpoint | Method | Parameters / Body | Notes |
+|---|---|---|---|
+| `/api/faqs` | `GET` | `?category=string` | Lists FAQs |
+| `/api/faqs/ask` | `POST` | `FaqAsk`: `{ question (3..500, req) }` | Asks FAQ |
+| `/api/notebooklm/status` | `GET` | None | Returns `200` (`not_configured`) |
+| `/api/courses/{course_id}/notebook/sync` | `POST` | `course_id` (UUID) | Syncs NotebookLM course |
+| `/api/courses/{course_id}/notebook/audio-overview` | `POST` | `course_id`, `?focus=string` | Generates audio overview |
 
 ---
 
-## 4. Switching Between Mock Mode and FastAPI
+## 3. Unsupported / Unmapped Legacy Phase 01 Concepts
 
-In `assets/js/config.js`:
-
-```js
-USE_MOCKS: false,
-API_BASE_URL: 'https://api.campuspilot.example.com',
-```
-
-Because every page module consumes `window.CampusPilot.API`, no individual HTML page or module script needs to be rewritten when transitioning to live endpoints.
-
+The following Phase 01–04 provisional endpoints do **not** exist in the deployed backend OpenAPI specification:
+- `/api/v1/*` prefix (backend uses `/api/*` directly)
+- `/api/v1/radar/conflicts` (conflict detection is not exposed as a standalone route; deadlines live at `/api/deadlines`)
+- `/api/v1/learning/diagnostics` and `/api/v1/knowledge-map/graph` (no backend endpoints exist yet)
+- `/api/v1/privacy/controls`, `/api/v1/agents/activity`, `/api/v1/settings/preferences` (no backend endpoints exist yet)
+- `/api/v1/notifications` (no backend endpoint exists yet)

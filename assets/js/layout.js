@@ -3,7 +3,7 @@
  *
  * Hydrates reusable HTML components (sidebar, topbar, footer, status banner, Copilot drawer),
  * persists desktop sidebar collapse state, manages mobile drawer accessibility,
- * global search quick-jump, notifications, theme switching, and safe user state.
+ * global search quick-jump, notifications, theme switching, and Demo Workspace state.
  */
 (function (global, $) {
   'use strict';
@@ -21,11 +21,10 @@
     { label: 'Knowledge Map', section: 'Workspace', href: './knowledge-map.html', keywords: 'graph concepts prerequisites' },
     { label: 'Agent Activity', section: 'Intelligence', href: './agent-activity.html', keywords: 'audit log runs' },
     { label: 'Privacy Shield', section: 'Intelligence', href: './privacy.html', keywords: 'vault consent scopes' },
-    { label: 'Settings', section: 'Account', href: './settings.html', keywords: 'preferences notifications theme' },
-    { label: 'Design System Showcase (Dev)', section: 'Developer', href: './design-system.html', keywords: 'tokens components ui' },
+    { label: 'Settings', section: 'Workspace Info', href: './settings.html', keywords: 'preferences notifications theme' },
+    { label: 'Product Overview', section: 'Public', href: './index.html', keywords: 'landing home features' },
   ];
 
-  // Apply persisted sidebar state immediately to avoid layout shift
   function restoreSidebarState() {
     let collapsed = false;
     try {
@@ -234,34 +233,10 @@
         global.CampusPilot.UI.renderNotifications([]);
         global.CampusPilot.UI.toast({
           title: 'Notifications Cleared',
-          message: 'All synthetic workspace alerts marked as read.',
+          message: 'Workspace notification panel cleared.',
           variant: 'info',
         });
       }
-    });
-
-    $(document).off('click.cpSignout').on('click.cpSignout', '[data-cp-signout]', async function (e) {
-      e.preventDefault();
-      const ui = global.CampusPilot.UI;
-      const auth = global.CampusPilot.Auth;
-      const cfg = global.CampusPilot.Config;
-
-      const confirmed = ui
-        ? await ui.confirm({
-            title: 'Logout of CampusPilot?',
-            message: 'Your local session token will be cleared from this browser.',
-            confirmLabel: 'Logout',
-            cancelLabel: 'Stay Signed In',
-            danger: true,
-          })
-        : true;
-
-      if (!confirmed) return;
-
-      if (auth) {
-        await auth.signOut();
-      }
-      global.location.href = cfg.ROUTES.LOGIN;
     });
   }
 
@@ -271,26 +246,20 @@
     $('[data-cp-mock-indicator]').toggleClass('d-none', !isMock);
   }
 
-  function hydrateUserDisplay(session) {
+  function hydrateDemoWorkspaceUser(session) {
     const Utils = global.CampusPilot.Utils;
     const user = session && session.user ? session.user : null;
     const displayName = (user && user.user_metadata && user.user_metadata.display_name) || 'Demo Student';
-    const email = (user && user.email) || 'student.demo@example.edu';
-    const initials = displayName
-      .split(/\s+/)
-      .filter(Boolean)
-      .slice(0, 2)
-      .map((part) => part[0].toUpperCase())
-      .join('') || 'DS';
+    const label = (user && user.email) || 'Public Demo Workspace';
 
     $('[data-cp-user-name]').each(function () {
       Utils.setSafeText(this, displayName);
     });
     $('[data-cp-user-email]').each(function () {
-      Utils.setSafeText(this, email);
+      Utils.setSafeText(this, label);
     });
     $('[data-cp-user-initials]').each(function () {
-      Utils.setSafeText(this, initials);
+      Utils.setSafeText(this, 'DS');
     });
   }
 
@@ -299,12 +268,13 @@
     const container = document.querySelector(containerSelector);
     if (!container) return;
 
-    const title = Utils.escapeHtml(options.title || 'Module Shell Ready');
-    const summary = Utils.escapeHtml(options.summary || 'Application shell initialized and connected to centralized API client.');
+    const title = Utils.escapeHtml(options.title || 'Module Status');
+    const summary = Utils.escapeHtml(options.summary || 'Connected to centralized API client.');
     const endpoint = Utils.escapeHtml(options.endpoint || '—');
-    const sourceLabel = options.isSynthetic ? 'Synthetic Mock Data' : 'Live FastAPI Endpoint';
-    const pillClass = options.isSynthetic ? 'cp-status-pill--warning' : 'cp-status-pill--success';
-    const statusText = Utils.escapeHtml(options.statusText || 'Development state: module UI pending upcoming feature phase');
+    const isError = Boolean(options.isError);
+    const pillClass = isError ? 'cp-status-pill--warning' : 'cp-status-pill--success';
+    const sourceLabel = isError ? 'Backend Unavailable / Unsupported' : (options.isSynthetic ? 'Offline Mock Preview' : 'Live FastAPI Endpoint');
+    const statusText = Utils.escapeHtml(options.statusText || 'Ready');
 
     container.innerHTML = `
       <div class="card cp-card cp-fade-in">
@@ -321,29 +291,20 @@
           </div>
         </div>
         <div class="card-body">
-          <div class="cp-alert-card cp-alert-card--info mb-3" role="note">
-            <i class="ti ti-tools cp-alert-card-icon" aria-hidden="true"></i>
-            <div class="small">
-              <strong>Development State (Phase 03 Shell):</strong>
-              <span class="cp-text-secondary">
-                Navigation, layout persistence, and API wiring are active. Full module workflows are intentionally unimplemented until their dedicated feature phase.
-              </span>
-            </div>
-          </div>
           <div class="row g-3">
             <div class="col-md-4">
-              <div class="cp-text-muted small text-uppercase fw-semibold mb-1">API Contract Endpoint</div>
+              <div class="cp-text-muted small text-uppercase fw-semibold mb-1">Backend Endpoint</div>
               <code class="cp-mono small">${endpoint}</code>
             </div>
             <div class="col-md-4">
-              <div class="cp-text-muted small text-uppercase fw-semibold mb-1">Payload Status</div>
+              <div class="cp-text-muted small text-uppercase fw-semibold mb-1">Live API Status</div>
               <div class="fw-medium">${statusText}</div>
             </div>
             <div class="col-md-4">
-              <div class="cp-text-muted small text-uppercase fw-semibold mb-1">Contextual Copilot</div>
+              <div class="cp-text-muted small text-uppercase fw-semibold mb-1">Copilot</div>
               <button type="button" class="cp-btn cp-btn-secondary cp-btn-sm" data-cp-copilot-open>
                 <i class="ti ti-sparkles text-primary" aria-hidden="true"></i>
-                <span>Open Copilot Drawer</span>
+                <span>Open AI Copilot</span>
               </button>
             </div>
           </div>
@@ -357,11 +318,7 @@
     const auth = global.CampusPilot.Auth;
     const api = global.CampusPilot.API;
 
-    let session = null;
-    if (opts.requireAuth !== false && auth) {
-      session = await auth.requireAuth();
-      if (!session) return null;
-    }
+    const session = auth ? await auth.getSession() : null;
 
     await Promise.all([
       loadPartial('#cp-sidebar-mount', './components/sidebar.html'),
@@ -376,7 +333,7 @@
     hydrateTopbarBreadcrumb();
     bindGlobalEvents();
     syncModeIndicators();
-    hydrateUserDisplay(session);
+    hydrateDemoWorkspaceUser(session);
 
     const currentTheme = document.documentElement.getAttribute('data-bs-theme') === 'light' ? 'light' : 'dark';
     updateThemeToggleIcons(currentTheme);
@@ -385,12 +342,41 @@
       global.CampusPilot.Copilot.init();
     }
 
-    if (api && typeof api.getNotifications === 'function' && global.CampusPilot.UI) {
-      const notifRes = await api.getNotifications();
-      const items = notifRes.ok && notifRes.data && Array.isArray(notifRes.data.notifications)
-        ? notifRes.data.notifications
-        : [];
-      global.CampusPilot.UI.renderNotifications(items);
+    if (api && global.CampusPilot.UI) {
+      const cfg = global.CampusPilot.Config;
+      if (cfg.USE_MOCKS) {
+        const notifRes = await api.getNotifications();
+        const items = notifRes.ok && notifRes.data && Array.isArray(notifRes.data.notifications)
+          ? notifRes.data.notifications
+          : [];
+        global.CampusPilot.UI.renderNotifications(items);
+      } else {
+        const healthRes = await api.health();
+        const items = [];
+        if (healthRes.ok && healthRes.data) {
+          if (typeof healthRes.data.database === 'string' && healthRes.data.database.startsWith('error:')) {
+            items.push({
+              title: 'Backend Database Not Configured',
+              message: healthRes.data.database,
+              read: false,
+            });
+          }
+          if (healthRes.data.agent && healthRes.data.agent.connected === false) {
+            items.push({
+              title: `AI Agent: ${healthRes.data.agent.name || 'stub'}`,
+              message: 'Live agent service is not yet connected on backend.',
+              read: true,
+            });
+          }
+        } else {
+          items.push({
+            title: 'Backend Health Check Failed',
+            message: (healthRes.error && healthRes.error.message) || 'Unable to reach backend.',
+            read: false,
+          });
+        }
+        global.CampusPilot.UI.renderNotifications(items);
+      }
     }
 
     if (global.CampusPilot.UI && typeof global.CampusPilot.UI.initTooltips === 'function') {

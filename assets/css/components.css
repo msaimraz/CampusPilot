@@ -1002,3 +1002,92 @@
 .cp-swatch--success   { background-color: #10B981; }
 .cp-swatch--warning   { background-color: #F59E0B; }
 .cp-swatch--danger    { background-color: #EF4444; }
+
+/* --------------------------------------------------------------------------
+   9. Mission Control Dashboard Components
+   -------------------------------------------------------------------------- */
+.cp-overview-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--cp-space-3);
+}
+
+.cp-briefing-hero {
+  position: relative;
+  padding: var(--cp-space-6);
+  border-inline-start: 3px solid var(--cp-primary);
+  background: linear-gradient(180deg, rgba(99, 102, 241, 0.06), transparent 65%), var(--cp-bg-surface);
+}
+
+.cp-briefing-issue {
+  padding: 0.75rem 0.95rem;
+  border-radius: var(--cp-radius-md);
+  background-color: var(--cp-bg-surface-secondary);
+  border: 1px solid var(--cp-border-color);
+}
+
+.cp-quick-actions-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.5rem;
+}
+
+.cp-quick-action-btn {
+  width: 100%;
+  justify-content: space-between;
+  padding: 0.625rem 0.85rem;
+  text-align: left;
+}
+
+.cp-radar-item,
+.cp-schedule-item,
+.cp-deadline-item {
+  padding: 0.8rem 0.95rem;
+  border-radius: var(--cp-radius-md);
+  border: 1px solid var(--cp-border-color);
+  background-color: var(--cp-bg-surface-secondary);
+  transition: border-color var(--cp-transition-fast);
+}
+
+.cp-radar-item:hover,
+.cp-schedule-item:hover,
+.cp-deadline-item:hover {
+  border-color: var(--cp-border-strong);
+}
+
+.cp-schedule-item.is-completed {
+  opacity: 0.72;
+}
+
+.cp-schedule-time {
+  font-family: var(--cp-font-mono);
+  font-size: var(--cp-text-xs);
+  color: var(--cp-info);
+  white-space: nowrap;
+}
+
+.cp-intel-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: var(--cp-radius-pill);
+  font-size: var(--cp-text-xs);
+  font-weight: 500;
+  border: 1px solid var(--cp-border-color);
+  background-color: var(--cp-bg-surface);
+  color: var(--cp-text-secondary);
+}
+
+.cp-intel-pill[data-cp-intel-state="idle"] .cp-status-dot { color: var(--cp-text-muted); }
+.cp-intel-pill[data-cp-intel-state="retrieving_sources"] .cp-status-dot,
+.cp-intel-pill[data-cp-intel-state="processing"] .cp-status-dot,
+.cp-intel-pill[data-cp-intel-state="planning"] .cp-status-dot { color: var(--cp-info); }
+.cp-intel-pill[data-cp-intel-state="awaiting_approval"] .cp-status-dot { color: var(--cp-warning); }
+.cp-intel-pill[data-cp-intel-state="completed"] .cp-status-dot { color: var(--cp-success); }
+
+.cp-list-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}

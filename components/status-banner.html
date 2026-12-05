@@ -1,16 +1,16 @@
-<div class="cp-alert-card cp-alert-card--info mb-3 d-none" role="status" data-cp-mock-indicator>
-  <i class="ti ti-info-circle cp-alert-card-icon" aria-hidden="true"></i>
+<div class="cp-alert-card cp-alert-card--warning mb-3 d-none" role="status" data-cp-mock-indicator>
+  <i class="ti ti-flask cp-alert-card-icon" aria-hidden="true"></i>
   <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 flex-fill">
     <div class="small">
-      <strong class="text-body">Development Mock Mode:</strong>
+      <strong class="text-body">Offline Synthetic Preview Active:</strong>
       <span class="cp-text-secondary">
-        Displaying synthetic placeholder data via <code class="cp-mono">assets/js/api.js</code>.
+        Displaying synthetic fixtures from <code class="cp-mono">mocks/*.json</code>. Switch back to live backend mode by removing <code class="cp-mono">?mock=1</code>.
       </span>
     </div>
     <div class="d-flex align-items-center gap-2">
-      <a href="./design-system.html" class="cp-btn cp-btn-secondary cp-btn-sm">
-        <i class="ti ti-palette" aria-hidden="true"></i>
-        <span>Design System Showcase</span>
+      <a href="./dashboard.html" class="cp-btn cp-btn-secondary cp-btn-sm">
+        <i class="ti ti-plug-connected" aria-hidden="true"></i>
+        <span>Use Live Backend</span>
       </a>
     </div>
   </div>

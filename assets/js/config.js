@@ -1,10 +1,10 @@
 /**
  * CampusPilot Application Configuration
  *
- * Centralizes environment, backend API, mock mode, and Supabase client settings.
- * SECURITY NOTE:
- * - Never place Gemini API keys, Supabase service-role keys, or DB credentials here.
- * - Only public/publishable client configuration belongs in frontend config.
+ * Public MVP Demo Configuration:
+ * - Connects directly to the deployed FastAPI backend via REST.
+ * - No frontend login or Supabase client authentication required.
+ * - Never exposes Gemini API keys, database credentials, or service-role keys.
  */
 (function (global) {
   'use strict';
@@ -26,35 +26,39 @@
     }
   });
 
+  // Allow explicit offline preview only when requested via ?mock=1 or runtimeOverrides.USE_MOCKS
+  let explicitMockQuery = false;
+  try {
+    explicitMockQuery = new URLSearchParams(global.location.search).get('mock') === '1';
+  } catch {
+    explicitMockQuery = false;
+  }
+
+  const useMocks = typeof runtimeOverrides.USE_MOCKS === 'boolean'
+    ? runtimeOverrides.USE_MOCKS
+    : explicitMockQuery;
+
   const config = Object.freeze({
     APP_NAME: 'CampusPilot',
     APP_TAGLINE: 'Intelligence without intrusion.',
-    APP_VERSION: '0.1.0-phase1',
+    APP_VERSION: '0.4.1-mvp',
 
-    // FastAPI Backend API Base URL (provisional until backend deployment URL is confirmed)
-    API_BASE_URL: runtimeOverrides.API_BASE_URL || 'http://127.0.0.1:8000',
-    API_PREFIX: '/api/v1',
-    REQUEST_TIMEOUT_MS: 12000,
+    // Deployed FastAPI Backend URL (confirmed via OpenAPI 3.1.0 at /openapi.json)
+    API_BASE_URL: runtimeOverrides.API_BASE_URL || 'https://backend-lms-gdgk.vercel.app',
+    API_PREFIX: '/api',
+    REQUEST_TIMEOUT_MS: 15000,
 
-    // Development Mock Mode:
-    // Switch USE_MOCKS to false when integrating with live FastAPI endpoints.
-    USE_MOCKS: typeof runtimeOverrides.USE_MOCKS === 'boolean' ? runtimeOverrides.USE_MOCKS : true,
+    // Public Demo Mode (no login required)
+    DEMO_MODE: true,
+    AUTH_REQUIRED: false,
+
+    // Mock mode is OFF by default in live MVP mode; never silently falls back to mock data.
+    USE_MOCKS: useMocks,
     MOCK_BASE_PATH: './mocks',
-    MOCK_DELAY_MS: 180,
-
-    // Supabase Public Auth Configuration (placeholders for local/buildathon setup)
-    // Replace with your Supabase project URL and *publishable* (anon) key only.
-    SUPABASE_URL: runtimeOverrides.SUPABASE_URL || 'https://YOUR_PROJECT_REF.supabase.co',
-    SUPABASE_PUBLISHABLE_KEY: runtimeOverrides.SUPABASE_PUBLISHABLE_KEY || 'YOUR_SUPABASE_PUBLISHABLE_KEY',
-
-    // Allow synthetic dev session only while in mock mode and Supabase placeholders are unset
-    ALLOW_MOCK_AUTH_SESSION: true,
+    MOCK_DELAY_MS: 150,
 
     ROUTES: Object.freeze({
       LANDING: 'index.html',
-      LOGIN: 'login.html',
-      REGISTER: 'register.html',
-      ONBOARDING: 'onboarding.html',
       DASHBOARD: 'dashboard.html',
       COURSES: 'courses.html',
       NOTEBOOKS: 'notebooks.html',
@@ -73,4 +77,3 @@
   global.CampusPilot = global.CampusPilot || {};
   global.CampusPilot.Config = config;
 })(window);
-

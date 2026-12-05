@@ -1,28 +1,17 @@
-/**
- * Adaptive Study Planner Module (planner.html)
- */
 (function (global, $) {
   'use strict';
-
   $(async function () {
     const layout = global.CampusPilot.Layout;
     const api = global.CampusPilot.API;
-
-    const session = await layout.initAppShell({ activePage: 'planner' });
-    if (!session) return;
-
-    const response = await api.getPlannerSchedule();
-    const fcReady = Boolean(global.FullCalendar && global.FullCalendar.Calendar);
-
+    await layout.initAppShell({ activePage: 'planner' });
+    const response = await api.getCurrentStudyPlan();
     layout.renderFoundationCard('#cp-page-mount', {
-      title: 'Adaptive Study Planner Shell',
-      summary: 'Time-blocked study schedule integrating FullCalendar and backend plan adjustments.',
-      endpoint: 'GET /api/v1/planner/schedule',
+      title: 'Smart Planner',
+      summary: 'Adaptive study plan blocks backed by /api/study-plans/current.',
+      endpoint: 'GET /api/study-plans/current',
       isSynthetic: response.meta && response.meta.synthetic,
-      statusText: response.ok
-        ? `Mock schedule loaded (FullCalendar ready: ${fcReady})`
-        : 'Unable to fetch planner schedule',
+      isError: !response.ok,
+      statusText: response.ok ? 'Active study plan retrieved' : (response.error && response.error.message) || 'Backend unavailable',
     });
   });
 })(window, window.jQuery);
-

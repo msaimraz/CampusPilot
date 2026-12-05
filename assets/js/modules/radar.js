@@ -1,30 +1,18 @@
-/**
- * Deadline Radar Module (radar.html)
- */
 (function (global, $) {
   'use strict';
-
   $(async function () {
     const layout = global.CampusPilot.Layout;
     const api = global.CampusPilot.API;
-
-    const session = await layout.initAppShell({ activePage: 'radar' });
-    if (!session) return;
-
-    const response = await api.getRadarConflicts();
-    const count = response.ok && response.data && Array.isArray(response.data.conflicts)
-      ? response.data.conflicts.length
-      : 0;
-
+    await layout.initAppShell({ activePage: 'radar' });
+    const response = await api.listDeadlines();
+    const count = response.ok && Array.isArray(response.data) ? response.data.length : 0;
     layout.renderFoundationCard('#cp-page-mount', {
-      title: 'Deadline Conflict Radar Shell',
-      summary: 'Detects overlapping exams, lab submissions, and workload bottlenecks across courses.',
-      endpoint: 'GET /api/v1/radar/conflicts',
+      title: 'Academic Radar',
+      summary: 'Deadline tracking via confirmed /api/deadlines endpoint (conflict detector endpoint not yet exposed).',
+      endpoint: 'GET /api/deadlines',
       isSynthetic: response.meta && response.meta.synthetic,
-      statusText: response.ok
-        ? `Loaded ${count} synthetic conflict alert(s)`
-        : 'Unable to fetch deadline radar data',
+      isError: !response.ok,
+      statusText: response.ok ? `Loaded ${count} deadline(s)` : (response.error && response.error.message) || 'Backend unavailable',
     });
   });
 })(window, window.jQuery);
-

@@ -4,9 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta http-equiv="X-UA-Compatible" content="ie=edge" />
-    <title>Onboarding — CampusPilot</title>
+    <title>Public Demo Access — CampusPilot</title>
     <link rel="icon" href="./assets/icons/favicon.svg" type="image/svg+xml" />
-
     <link rel="stylesheet" href="./assets/vendors/fonts/fonts.css" />
     <link rel="stylesheet" href="./assets/vendors/tabler/css/tabler.min.css" />
     <link rel="stylesheet" href="./assets/vendors/tabler/css/tabler-themes.min.css" />
@@ -16,34 +15,24 @@
     <link rel="stylesheet" href="./assets/css/components.css" />
     <link rel="stylesheet" href="./assets/css/responsive.css" />
   </head>
-  <body data-cp-page="onboarding" class="cp-auth-shell">
+  <body data-cp-page="demo-notice" class="cp-auth-shell">
     <a href="#content" class="visually-hidden-focusable skip-link">Skip to main content</a>
     <script src="./assets/vendors/tabler/js/tabler-theme.min.js"></script>
 
     <main id="content" class="page page-center">
-      <div class="container container-narrow py-4">
-        <div class="d-flex align-items-center justify-content-between mb-4">
-          <a href="./dashboard.html" class="cp-brand">
-            <img src="./assets/icons/campuspilot-mark.svg" width="32" height="32" alt="CampusPilot" />
-            <span>CampusPilot</span>
-          </a>
-          <a href="./dashboard.html" class="btn btn-outline-secondary btn-sm">Go to Dashboard</a>
+      <div class="container container-tight py-4">
+        <div class="card cp-card cp-card-body text-center">
+          <div class="cp-state-icon"><i class="ti ti-layout-dashboard" aria-hidden="true"></i></div>
+          <h1 class="h3 mb-2">Onboarding Skipped for Public Demo</h1>
+          <p class="cp-text-secondary small mb-4">
+            This MVP uses a pre-seeded demo student context on the backend. Jump straight into Mission Control.
+          </p>
+          <div class="d-flex flex-column gap-2">
+            <a href="./dashboard.html" class="cp-btn cp-btn-primary w-100">Open Mission Control</a>
+            <a href="./index.html" class="cp-btn cp-btn-secondary w-100">Back to Landing Page</a>
+          </div>
         </div>
-
-        <div id="cp-page-mount"></div>
       </div>
     </main>
-
-    <script src="./assets/vendors/jquery/jquery.min.js"></script>
-    <script src="./assets/vendors/tabler/js/tabler.min.js"></script>
-    <script src="./assets/vendors/supabase/supabase.js"></script>
-    <script src="./assets/js/config.js"></script>
-    <script src="./assets/js/utils.js"></script>
-    <script src="./assets/js/ui.js"></script>
-    <script src="./assets/js/auth.js"></script>
-    <script src="./assets/js/api.js"></script>
-    <script src="./assets/js/layout.js"></script>
-    <script src="./assets/js/modules/onboarding.js"></script>
   </body>
 </html>
-
