@@ -40,7 +40,7 @@
           }
         });
       },
-      { threshold: 0.1 }
+      { threshold: 0.08 }
     );
 
     elements.forEach((el) => observer.observe(el));

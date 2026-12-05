@@ -15,7 +15,7 @@ During read-only inspection of `https://backend-lms-gdgk.vercel.app`:
 
 - `GET /` returned `200 OK`: `{"name":"CampusPilot API","docs":"/docs","health":"/api/health"}`
 - `GET /api/health` returned `200 OK`:
-  - `database`: `"error: DATABASE_URL is not set on the server"`
+  - `database`: `"error: Could not connect to the database: failed to resolve host '#$LMS!@#$@aws-0-ap-northeast-1.pooler.supabase.com': [Errno 16] Device or resource busy"` *(previously `DATABASE_URL is not set`; currently failing DNS/URI parsing due to unescaped special characters in `DATABASE_URL` password)*
   - `storage_mode`: `"supabase"`
   - `embeddings`: `"off (keyword search)"`
   - `agent`: `{"name": "stub", "connected": false}`
@@ -23,7 +23,7 @@ During read-only inspection of `https://backend-lms-gdgk.vercel.app`:
   - `lms`: `{"connector": "mock", "label": "Simulated university registration (demo)"}`
 - Database-dependent `GET` routes (`/api/me`, `/api/dashboard`, `/api/courses`, `/api/deadlines`, `/api/study-plans/current`, `/api/documents`, `/api/conversations`, `/api/notes`, `/api/faqs`, `/api/semesters`) currently return **HTTP 503**:
   ```json
-  { "error": { "code": "database_not_configured", "message": "DATABASE_URL is not set on the server" } }
+  { "error": { "code": "database_unavailable", "message": "Could not connect to the database: failed to resolve host '#$LMS!@#$@aws-0-ap-northeast-1.pooler.supabase.com': [Errno 16] Device or resource busy" } }
   ```
 - `/api/notebooklm/status` returned `200 OK` with `{"status": "not_configured", ...}`.
 

@@ -22,7 +22,7 @@
     { label: 'Agent Activity', section: 'Intelligence', href: './agent-activity.html', keywords: 'audit log runs' },
     { label: 'Privacy Shield', section: 'Intelligence', href: './privacy.html', keywords: 'vault consent scopes' },
     { label: 'Settings', section: 'Workspace Info', href: './settings.html', keywords: 'preferences notifications theme' },
-    { label: 'Product Overview', section: 'Public', href: './index.html', keywords: 'landing home features' },
+    { label: 'Back to Website', section: 'Public', href: './index.html', keywords: 'landing home features website' },
   ];
 
   function restoreSidebarState() {
